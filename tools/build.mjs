@@ -51,8 +51,9 @@ console.log(`Cadence source: ${klick} at ${rev}`);
 
 /* ───────────── Clean output (images, video, icons and og.jpg are made by tools/encode.cjs and kept) ───────────── */
 
+// One page: index.html (and 404.html). Folders a build once wrote for other pages are cleared too.
 for (const name of fs.readdirSync(out, { withFileTypes: true })) {
-  if (name.isDirectory() && name.name === 'js') fs.rmSync(path.join(out, 'js'), { recursive: true });
+  if (name.isDirectory() && !['img', 'fonts'].includes(name.name)) fs.rmSync(path.join(out, name.name), { recursive: true });
   if (name.isFile() && /^(site-[0-9a-f]+\.css|index\.html|404\.html)$/.test(name.name)) fs.rmSync(path.join(out, name.name));
 }
 
@@ -196,55 +197,79 @@ const mainName = path.basename(mainJs);
 const images = JSON.parse(fs.readFileSync(path.join(root, 'src', 'images.json'), 'utf8'));
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-function img(name, sizes, alt, loading = 'lazy', cls = '') {
+const srcsetOf = (list, rootUrl) => list.map(f => `${rootUrl}${f.file} ${f.w}w`).join(', ');
+/** AVIF and WebP sources at every width the encoder wrote; the browser picks by format, layout width and density. */
+function sources(m, sizes, rootUrl, media = '') {
+  const at = media ? ` media="${esc(media)}"` : '';
+  return `<source type="image/avif" srcset="${srcsetOf(m.avif, rootUrl)}" sizes="${esc(sizes)}"${at}><source type="image/webp" srcset="${srcsetOf(m.webp, rootUrl)}" sizes="${esc(sizes)}"${at}>`;
+}
+
+/** A picture: AVIF, then WebP, then the JPEG (or PNG) fallback in the img. `bare` leaves out the <picture>, for one the page already opened. */
+function img(name, sizes, alt, loading = 'lazy', cls = '', rootUrl = '', bare = false) {
   const m = images[name];
-  if (!m) throw new Error(`no image named ${name}; run tools/encode.cjs`);
-  const largest = m.files[m.files.length - 1];
-  const srcset = m.files.map(f => `${f.file} ${f.w}w`).join(', ');
-  const fallback = m.files.find(f => f.w >= 1000) ?? largest;
+  if (!m?.avif) throw new Error(`no image named ${name}; run tools/encode.py`);
+  const fallback = m.fallback;
   const attrs = [
-    `src="${fallback.file}"`,
-    m.files.length > 1 ? `srcset="${srcset}"` : '',
-    m.files.length > 1 ? `sizes="${esc(sizes)}"` : '',
-    `width="${largest.w}" height="${largest.h}"`,
+    `src="${rootUrl}${fallback.file}"`,
+    `width="${m.w}" height="${m.h}"`,
     `alt="${esc(alt)}"`,
     loading === 'eager' ? 'fetchpriority="high"' : 'loading="lazy"',
     'decoding="async"',
     `data-img="${name}"`,
     cls ? `class="${cls}"` : ''
   ].filter(Boolean);
-  return `<img ${attrs.join(' ')}>`;
+  const tag = `${sources(m, sizes, rootUrl)}<img ${attrs.join(' ')}>`;
+  return bare ? tag : `<picture>${tag}</picture>`;
 }
 
-function render(file, { abs = false } = {}) {
+/** The launch film: its poster, then a video whose sources the browser picks by codec and screen. Nothing loads until it is near. */
+function video(name, label, rootUrl) {
+  const v = images[name];
+  const pick = (codec, h) => v.variants.find(x => x.codec === codec && x.h === h);
+  const heights = [...new Set(v.variants.map(x => x.h))].sort((a, b) => b - a);
+  const big = '(min-width: 1200px) and (min-resolution: 1.5dppx), (min-width: 2000px)';
+  const type = x => x.codec === 'av1' ? 'video/webm; codecs=&quot;av01.0.13M.08&quot;' : `video/mp4; codecs=&quot;avc1.6400${x.h > 1600 ? '34' : '33'}&quot;`;
+  const list = [];
+  heights.forEach((h, i) => {
+    for (const codec of ['av1', 'h264']) {
+      const x = pick(codec, h);
+      if (x) list.push(`<source src="${rootUrl}${x.file}" type="${type(x)}"${i < heights.length - 1 ? ` media="${big}"` : ''}>`);
+    }
+  });
+  const small = pick('h264', heights[heights.length - 1]);
+  const poster = img(`${name}-poster`, '(min-width: 1500px) 960px, (min-width: 1000px) 66vw, calc(100vw - 32px)', 'The Studio once its launch sequence has finished', 'lazy', 'launch-poster', rootUrl);
+  return `${poster}<video class="launch-video" width="${small.w}" height="${small.h}" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="${esc(label)}">${list.join('')}</video>`;
+}
+
+const klickDate = execFileSync('git', ['-C', klick, 'show', '-s', '--format=%cd', '--date=format:%d %B %Y', full], { encoding: 'utf8' }).trim().replace(/^0/, '');
+
+function render(file, { abs = false, rootUrl = '' } = {}) {
   let html = fs.readFileSync(path.join(root, 'src', file), 'utf8');
+  html = html.replace(/<!--include:([a-z]+)-->/g, (_, part) => fs.readFileSync(path.join(root, 'src', 'partials', `${part}.html`), 'utf8').trimEnd());
+  html = html.replaceAll('<!--rev:short-->', `<code>${rev}</code>`).replaceAll('<!--rev:date-->', klickDate);
+  html = html.replaceAll('%ROOT%', rootUrl);
   const sizesOf = {};
-  html = html.replace(/<!--img:([^|>]+)\|([^|>]*)\|([^|>]*)(?:\|([^|>]*))?(?:\|([^|>]*))?-->/g, (_, name, sizes, alt, loading, cls) => {
+  html = html.replace(/<!--img:([^|>]+)\|([^|>]*)\|([^|>]*)(?:\|([^|>]*))?(?:\|([^|>]*))?(?:\|(bare))?-->/g, (_, name, sizes, alt, loading, cls, bare) => {
     sizesOf[name] ??= sizes;
-    return img(name, sizes, alt, loading || 'lazy', cls || '');
+    return img(name, sizes, alt, loading || 'lazy', cls || '', rootUrl, Boolean(bare));
   });
   // A <source> for a <picture>: another image for a media query (the film's faint first frame).
   html = html.replace(/<!--source:([^|>]+)\|([^|>]*)\|([^|>]*)-->/g, (_, name, sizes, media) => {
     const m = images[name];
-    if (!m) throw new Error(`no image named ${name}; run tools/encode.cjs`);
+    if (!m?.avif) throw new Error(`no image named ${name}; run tools/encode.py`);
     sizesOf[name] ??= sizes;
-    return `<source media="${esc(media)}" srcset="${m.files.map(f => `${f.file} ${f.w}w`).join(', ')}" sizes="${esc(sizes)}">`;
+    return sources(m, sizes, rootUrl, media);
   });
   html = html.replace(/<!--preload:([^|>]+?)(?:\|([^>]+?))?-->/g, (_, name, media) => {
     const m = images[name];
-    const srcset = m.files.map(f => `${f.file} ${f.w}w`).join(', ');
-    return `<link rel="preload" as="image" imagesrcset="${srcset}" imagesizes="${esc(sizesOf[name] ?? '100vw')}"${media ? ` media="${esc(media)}"` : ''} fetchpriority="high">`;
+    return `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcsetOf(m.avif, rootUrl)}" imagesizes="${esc(sizesOf[name] ?? '100vw')}"${media ? ` media="${esc(media)}"` : ''} fetchpriority="high">`;
   });
-  html = html.replace(/<!--video:([^|]+)\|([^>]*?)-->/g, (_, name, label) => {
-    const v = images[name];
-    const poster = img(`${name}-poster`, '(min-width: 1000px) 66vw, calc(100vw - 32px)', 'The Studio once its launch sequence has finished', 'lazy', 'launch-poster');
-    return `${poster}<video class="launch-video" data-src="${v.file}" width="${v.w}" height="${v.h}" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="${esc(label)}"></video>`;
-  });
-  html = html.replace('<!--css-->', `<link rel="stylesheet" href="${cssName}">`);
+  html = html.replace(/<!--video:([^|]+)\|([^>]*?)-->/g, (_, name, label) => video(name, label, rootUrl));
+  html = html.replace('<!--css-->', `<link rel="stylesheet" href="${rootUrl}${cssName}">`);
   html = html.replace('<!--css:abs-->', `<link rel="stylesheet" href="${BASE}${cssName}">`);
-  html = html.replace('<!--js-->', `<script type="module" src="js/${mainName}"></script>`);
+  html = html.replace('<!--js-->', `<script type="module" src="${rootUrl}js/${mainName}"></script>`);
   if (abs) html = html.replace('<g class="lost-ticks"></g>', `<g class="lost-ticks">${ticks()}</g>`);
-  if (/<!--(img|video|preload|source|css|js)/.test(html)) throw new Error(`${file}: a placeholder was left unfilled`);
+  if (/<!--(img|video|preload|source|css|js|include|rev)\b|%ROOT%/.test(html)) throw new Error(`${file}: a placeholder was left unfilled`);
   // A content security policy that holds the page to its own files: the one inline script is allowed by its hash.
   const hashes = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), m => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
   const csp = [
@@ -278,7 +303,8 @@ function ticks() {
 }
 
 write('index.html', render('index.html'));
-write('404.html', render('404.html', { abs: true }));
+write('404.html', render('404.html', { abs: true, rootUrl: BASE }));
+
 
 /* ───────────── Fonts, icons and the small files Pages needs ───────────── */
 

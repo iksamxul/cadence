@@ -5,69 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cadence · An auto-clicker for Windows</title>
 <meta name="description" content="Cadence is an auto-clicker for Windows. Set an exact rate on a chronometer dial, place clicks in space, chain them into flows, give the timing a human hand, and stop everything with one key.">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
-<link rel="canonical" href="https://iksamxul.github.io/cadence/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Cadence">
-<meta property="og:title" content="Cadence · An auto-clicker for Windows">
-<meta property="og:description" content="Clicks at the rate you set, where you set them, with a panic stop always in reach.">
-<meta property="og:url" content="https://iksamxul.github.io/cadence/">
-<meta property="og:image" content="https://iksamxul.github.io/cadence/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Cadence Studio with its rate dial set to 10 clicks a second">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="fonts/Geist-Latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/BigShouldersDisplay-Latin.woff2" as="font" type="font/woff2" crossorigin>
 <!--preload:poster-ghost|(prefers-reduced-motion: no-preference)-->
-<script>
-/* Before the first paint: the theme, and whether the page may move. Nothing is stored. */
-(function () {
-  var d = document.documentElement, m = window.matchMedia;
-  d.dataset.theme = m && m('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  if (m && m('(prefers-reduced-motion: reduce)').matches) d.classList.add('calm-motion');
-  else d.classList.add('motion');
-  /* If the script never arrives, the page falls back to its still form and nothing stays hidden. */
-  setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('motion'); }, 2500);
-})();
-</script>
-<!--css-->
-<!--js-->
+<!--include:head-->
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="bar" role="banner">
-  <div class="bar-in">
-    <a class="brand" href="#top" aria-label="Cadence, back to the top">
-      <svg class="emblem" viewBox="2.5 2.5 19 19" width="22" height="22" aria-hidden="true"><path d="M3.5 3.5h10.5l6.5 6.5H10Z" fill="#179fd4"/><path d="M3.5 3.5L10 10v10.5L3.5 14Z" fill="#6d48d1"/><path class="emblem-gem" d="M16.2 13l3.2 3.2-3.2 3.2-3.2-3.2Z"/></svg>
-      <span>Cadence</span>
-    </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#studio">Studio</a>
-      <a href="#safety">Safety</a>
-      <a href="#looks">Looks</a>
-      <a href="#compact">Pill and orb</a>
-    </nav>
-    <div class="bar-end">
-      <button class="icon-btn theme" type="button" aria-label="Switch to light theme" data-press>
-        <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 5.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg>
-        <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 1 1 6.4 2.8a4.6 4.6 0 0 0 6.8 6.8Z"/></svg>
-      </button>
-      <a class="btn btn-sm" href="#download" data-press>Get Cadence</a>
-    </div>
-  </div>
-</header>
+<body class="home">
+<!--include:bar-->
 
 <main id="main">
   <!-- The film: ten chapters on one held stage. With motion and WebGL 2 the words are its captions and the
-       canvas draws the story as you scroll; without them each chapter is its poster frame and its words. -->
+       canvas draws the story as you scroll; without them each chapter is its poster frame and its words.
+       Everything about Cadence in depth follows the film. -->
   <section class="film look-scope" data-theme="dark" id="film" aria-label="How Cadence is built, in ten chapters" style="--film-screens: 9.4">
     <div class="film-stage">
       <div class="film-back" aria-hidden="true">
@@ -76,7 +23,7 @@
       </div>
       <ol class="chapters">
         <li class="chapter ch-0 is-on" id="top" data-len="0.8" data-name="Workshop">
-          <figure class="ch-fig"><picture><!--source:poster-ghost|100vw|(prefers-reduced-motion: no-preference)--><!--img:poster-0|(min-width: 900px) min(58vw, 1400px), 100vw|A blueprint of the Cadence rate dial, drawn in thin cyan lines in a dark workshop|eager|ch-img--></picture></figure>
+          <figure class="ch-fig"><picture><!--source:poster-ghost|100vw|(prefers-reduced-motion: no-preference)--><!--img:poster-0|(min-width: 900px) min(58vw, 1400px), 100vw|A blueprint of the Cadence rate dial, drawn in thin cyan lines in a dark workshop|eager|ch-img|bare--></picture></figure>
           <div class="ch-copy">
             <p class="eyebrow">Cadence for Windows</p>
             <h1>Your clicks, at the rate you&nbsp;set.</h1>
@@ -92,7 +39,7 @@
           </div>
         </li>
         <li class="chapter" id="assembly" data-len="0.95" data-name="Assembly">
-        <figure class="ch-fig"><!--img:poster-1|(min-width: 900px) min(58vw, 1400px), 100vw|The dial's parts, from the face to the pivot, locking together into one machined dial|lazy|ch-img--></figure>
+          <figure class="ch-fig"><!--img:poster-1|(min-width: 900px) min(58vw, 1400px), 100vw|The dial's parts, from the face to the pivot, locking together into one machined dial|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">The rate dial</p>
             <h2>One dial sets the rate</h2>
@@ -100,7 +47,7 @@
           </div>
         </li>
         <li class="chapter" id="calibration" data-len="1.05" data-name="Calibration">
-        <figure class="ch-fig"><!--img:poster-2|(min-width: 900px) min(58vw, 1400px), 100vw|The machined dial with its needle swept to the batch burst end of the scale, the scale lit up to it|lazy|ch-img--></figure>
+          <figure class="ch-fig"><!--img:poster-2|(min-width: 900px) min(58vw, 1400px), 100vw|The machined dial with its needle swept to the batch burst end of the scale, the scale lit up to it|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Calibration</p>
             <h2>Every decade gets the same room</h2>
@@ -108,8 +55,8 @@
             <p class="fine">The jitter shown is the default human timing, a log-normal reflex, worked out by the app's own code.</p>
           </div>
         </li>
-        <li class="chapter" id="spatial" data-len="0.9" data-name="Spatial">
-        <figure class="ch-fig"><!--img:poster-3|(min-width: 900px) min(58vw, 1400px), 100vw|A map of the screens tilted in space, five pins standing on it and joined by a curved path|lazy|ch-img--></figure>
+        <li class="chapter" id="map" data-len="0.9" data-name="Spatial">
+          <figure class="ch-fig"><!--img:poster-3|(min-width: 900px) min(58vw, 1400px), 100vw|A map of the screens tilted in space, five pins standing on it and joined by a curved path|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Spatial</p>
             <h2>Clicks placed in space</h2>
@@ -117,7 +64,7 @@
           </div>
         </li>
         <li class="chapter" id="recorder" data-len="0.8" data-name="Recorder">
-        <figure class="ch-fig"><!--img:poster-4|(min-width: 900px) min(58vw, 1400px), 100vw|A recorded pointer path replaying over the map of the screens as a trail of light|lazy|ch-img--></figure>
+          <figure class="ch-fig"><!--img:poster-4|(min-width: 900px) min(58vw, 1400px), 100vw|A recorded pointer path replaying over the map of the screens as a trail of light|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Recorder</p>
             <h2>Recorded once, replayed on cue</h2>
@@ -125,8 +72,8 @@
             <p class="fine">Recording keys is off by default. You turn it on for one recording at a time, and a badge shows for as long as keys are being recorded.</p>
           </div>
         </li>
-        <li class="chapter" id="humanize" data-len="1.0" data-name="Humanize">
-        <figure class="ch-fig"><!--img:poster-5|(min-width: 900px) min(58vw, 1400px), 100vw|Five timing curves raised as ribbons: a uniform band, a Gaussian bell, a log-normal reflex, a pink-noise drift and a custom curve|lazy|ch-img--></figure>
+        <li class="chapter" id="timing" data-len="1.0" data-name="Humanize">
+          <figure class="ch-fig"><!--img:poster-5|(min-width: 900px) min(58vw, 1400px), 100vw|Five timing curves raised as ribbons: a uniform band, a Gaussian bell, a log-normal reflex, a pink-noise drift and a custom curve|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Humanize</p>
             <h2>Timing with a human hand</h2>
@@ -135,24 +82,24 @@
           </div>
         </li>
         <li class="chapter" id="studio" data-len="1.05" data-name="The Studio">
-        <figure class="ch-fig"><!--img:poster-6|(min-width: 900px) min(58vw, 1400px), 100vw|The Cadence Studio assembled round its dial: the command bar with the tabs, the run, click, limits, rate shape, groove and humanize panels|lazy|ch-img--></figure>
+          <figure class="ch-fig"><!--img:poster-6|(min-width: 900px) min(58vw, 1400px), 100vw|The Cadence Studio assembled round its dial: the command bar with the tabs, the run, click, limits, rate shape, groove and humanize panels|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">The Studio</p>
             <h2>Everything in one window</h2>
             <p>The dial sits on the Stage, with the run, the click, its limits and a 16-step groove beside it. Spatial, Flow, Humanize, Looks and Arena are tabs along the command bar.</p>
           </div>
         </li>
-        <li class="chapter" id="looks" data-len="1.15" data-name="Looks">
-        <figure class="ch-fig"><!--img:poster-7|(min-width: 900px) min(58vw, 1400px), 100vw|The Studio changing look, a line of light sweeping from Liquid Crystal to Tactical Chamfer|lazy|ch-img--></figure>
+        <li class="chapter" id="shelf" data-len="1.15" data-name="Looks">
+          <figure class="ch-fig"><!--img:poster-7|(min-width: 900px) min(58vw, 1400px), 100vw|The Studio changing look, a line of light sweeping from Liquid Crystal to Tactical Chamfer|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Looks</p>
-            <h2>Eight looks, one shelf</h2>
+            <h2>Ten looks, one shelf</h2>
             <p>A look sets the glass, the accent colours, the ground and the dial's finish. <kbd>G</kbd> opens the shelf from anywhere in the Studio. Five of them pass here: Mercury Frost, dark and light, Liquid Crystal, Tactical Chamfer and Chronograph Brass.</p>
-            <p class="fine">Also on the shelf: Obsidian Phosphor, Aurora Velvet, Ceramic Daylight and a custom look with your own accents.</p>
+            <p class="fine">Also on the shelf: Obsidian Phosphor, Aurora Velvet, Ceramic Daylight, Dot Matrix, Synth Console and a custom look with your own accents.</p>
           </div>
         </li>
         <li class="chapter" id="compact" data-len="0.9" data-name="Pill and orb">
-        <figure class="ch-fig"><!--img:poster-8|(min-width: 900px) min(58vw, 1400px), 100vw|The HUD pill and the orb docked at the corners of the screen, the Studio behind them|lazy|ch-img--></figure>
+          <figure class="ch-fig"><!--img:poster-8|(min-width: 900px) min(58vw, 1400px), 100vw|The HUD pill and the orb docked at the corners of the screen, the Studio behind them|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Compact</p>
             <h2>Smaller when you need the screen</h2>
@@ -161,7 +108,7 @@
           </div>
         </li>
         <li class="chapter" id="download" data-len="0.8" data-name="Cadence">
-        <figure class="ch-fig"><!--img:poster-9|(min-width: 900px) min(58vw, 1400px), 100vw|The whole machine from above: the Studio, the map with its pins and the timing ribbons on a dark floor|lazy|ch-img--></figure>
+          <figure class="ch-fig"><!--img:poster-9|(min-width: 900px) min(58vw, 1400px), 100vw|The whole machine from above: the Studio, the map with its pins and the timing ribbons on a dark floor|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Get Cadence</p>
             <h2>Ready when you are</h2>
@@ -173,6 +120,7 @@
               </a>
               <a class="btn" href="https://github.com/iksamxul/cadence" data-press>Cadence on GitHub</a>
             </div>
+
             <p class="fine"><a href="https://github.com/iksamxul/cadence/releases/latest">Release notes</a></p>
           </div>
         </li>
@@ -180,46 +128,613 @@
     </div>
   </section>
 
-  <section class="band safety-band" id="safety" aria-labelledby="safety-title">
-    <div class="wrap">
-      <p class="eyebrow" data-reveal>Safety</p>
-      <h2 id="safety-title" class="section-title" data-reveal>A stop is always in reach</h2>
-      <p class="section-lede" data-reveal>Cadence sends real input to your PC, so stopping it is never more than one move away.</p>
-      <div class="safety-grid">
-        <div class="card" data-reveal>
-          <h3>Panic stop</h3>
-          <p class="keyrow"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Backspace</kbd></p>
-          <p>Stops the run and disarms, whichever app is in front. No other shortcut is allowed to contain it.</p>
-        </div>
-        <div class="card" data-reveal>
-          <h3>Start and stop</h3>
-          <p class="keyrow"><kbd>F8</kbd></p>
-          <p>Press it anywhere to start or stop. You can choose another key in Settings.</p>
-        </div>
-        <div class="card" data-reveal>
-          <h3>Corner stop</h3>
-          <p class="corner" aria-hidden="true"><span></span></p>
-          <p>Push the pointer into the top-left corner of your desktop and hold it there for a moment: the run ends.</p>
-        </div>
-        <div class="card" data-reveal>
-          <h3>Limits and a cap</h3>
-          <p>Stop after a number of clicks or seconds. A safety cap in Settings ends every run, whatever a profile says.</p>
-        </div>
-        <div class="card" data-reveal>
-          <h3>Pauses when you leave</h3>
-          <p>Lock a run to one program and it pauses the moment you Alt-Tab away, then resumes or waits for you when you come back.</p>
-        </div>
-        <div class="card" data-reveal>
-          <h3>Stays on your PC</h3>
-          <p>No account and no sign-in. Your profiles and settings stay in a folder on your PC, and a profile exports as a plain JSON file when you want to keep or share it.</p>
-        </div>
-      </div>
-      <div class="rules" data-reveal>
-        <h3>It works with your rules, not around them</h3>
-        <p>Cadence has no feature for getting past anti-cheat or bot detection, by design. Human timing is there so long runs feel natural, not to hide anything. Where a game or a site forbids automation, leave Cadence off.</p>
-      </div>
+<section class="deep deep-full" id="stage" aria-labelledby="stage-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">Stage</p>
+  <h2 id="stage-title">One dial sets the&nbsp;rate</h2>
+  <p class="deep-lede">The Stage is where a run is set and started: a dial from 0.01 to 10,000 clicks a second or a 16-step groove, with the click, its limits and a rate shape beside it.</p></header>
+<figure class="shot deep-fig" data-reveal>
+  <div class="device pinned"><!--img:run|(min-width: 1500px) 1440px, calc(100vw - 32px)|The Stage firing at 10 clicks a second: the dial shows 9.00 delivered and 15 sent, with the Click, Limits, rate shape and groove panels beside it|lazy--><ol class="pins" aria-hidden="true"><li class="pin l" style="--x:28.19%;--y:91.5%"><span>Rate dial: set, delivered, sent</span></li><li class="pin l" style="--x:78.02%;--y:14.07%"><span>Arm, start and stop</span></li><li class="pin l" style="--x:89.16%;--y:32.83%"><span>Stop after clicks or seconds</span></li><li class="pin l" style="--x:78.02%;--y:68.39%"><span>16-step groove</span></li></ol></div>
+  <figcaption>Firing at 10 clicks a second. The figure is the rate you set; above it, what was delivered.</figcaption>
+</figure>
+<ul class="figs" aria-label="In figures">
+  <li><b>0.01–10,000</b><span>clicks a second on one dial</span></li>
+  <li><b>16</b><span>steps in a groove</span></li>
+  <li><b>40–300</b><span>BPM for a groove's tempo</span></li>
+  <li><b>8</b><span>starred rates under the dial</span></li>
+</ul>
+<div class="deep-specs">
+<div class="sx" role="group" aria-labelledby="stage-dial">
+  <div class="sx-head">
+    <h3 id="stage-dial">The dial</h3>
+    <p>Drag the dial, scroll a digit, or click the figure and type a rate. The scale is logarithmic, so every decade gets the same room.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Range</dt><dd>0.01 to 10,000 clicks a second. Keep-alive rates sit at the slow end, human and gaming speeds in the middle, batch bursts at the fast end.</dd></div>
+    <div><dt>Typing a rate</dt><dd>As clicks a second, milliseconds, beats a minute, a note or turns a minute: <code>18.5 cps</code>, <code>54 ms</code>, <code>128 bpm</code>, <code>1/16 note</code>, <code>450 rpm</code>. A count per period works too, such as <code>every 2.5 s</code>.</dd></div>
+    <div><dt>While it runs</dt><dd>The dial shows the rate delivered and the clicks sent beside the rate you set.</dd></div>
+    <div><dt>Starred and recent</dt><dd>Star up to 8 rates as chips under the dial. The last 6 rates you used are listed from its corner, newest first.</dd></div>
+    <div><dt>Arm, then start</dt><dd>The engine is Idle, Armed, Firing or Paused. Arm first; <kbd>F8</kbd> then starts and stops clicking from any app.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="stage-groove">
+  <div class="sx-head">
+    <h3 id="stage-groove">A steady rate, or a groove</h3>
+    <p>Two ways to keep time: one steady rate, or sixteen steps that repeat. Click a pad to change its step, drag to set its length.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Steps</dt><dd>Each pad is a rest, a left, double, right or middle click, a held tie, or a scroll up or down.</dd></div>
+    <div><dt>Tempo and feel</dt><dd>40 to 300 BPM, swing from 0 to 75%, and steps of 1/4, 1/8, 1/16 or triplets. Tap the tempo in if you have it in your head.</dd></div>
+    <div><dt>Tools</dt><dd>Euclidean fill, random roll, rotate, invert, mirror, half time and double time. Preview runs the playhead without sending a click.</dd></div>
+    <div><dt>Patterns</dt><dd>Eleven built in: Four on the floor, Offbeat, Eighths, Sixteenths, Gallop, Clave, Tresillo, Backbeat, Double-tap fill, Long holds and Scroll sweep. Save up to 64 of your own.</dd></div>
+  </dl>
+</div>
+<figure class="shot">
+  <div class="device"><!--img:groove|(min-width: 1500px) 1440px, calc(100vw - 32px)|The Stage in groove mode: 128 BPM with 18% swing, sixteen pads of left, double, right and middle clicks, a tie and a scroll|lazy--></div>
+  <figcaption>A groove at 128 BPM with 18% swing. The dial reads the rate the pattern makes.</figcaption>
+</figure>
+<div class="sx" role="group" aria-labelledby="stage-click">
+  <div class="sx-head">
+    <h3 id="stage-click">The click and its limits</h3>
+    <p>What each click is, and when a run ends by itself.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Button</dt><dd>Left, right or middle.</dd></div>
+    <div><dt>Single or double</dt><dd>One click each time, or two as a double click with a gap you set, 70 ms unless you change it.</dd></div>
+    <div><dt>Hold to fire</dt><dd>A global key that clicks only while a key or a mouse button is held. Off until you set it.</dd></div>
+    <div><dt>Limits</dt><dd>Stop after a number of clicks, after a number of seconds, or both. 0 means no limit, and the Stage says about how long a run takes to reach its click limit.</dd></div>
+    <div><dt>Safety cap</dt><dd>A click cap and a time cap in Settings end every run, whatever a profile says. <a href="#safety">More on safety</a>.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="stage-shape">
+  <div class="sx-head">
+    <h3 id="stage-shape">A rate that changes over a run</h3>
+    <p>The rate shape bends the rate over time, and draws it on its lane as the run goes.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Kinds</dt><dd>Ramp up, cool down, segments, a lane you draw, a slow swell, or a drift that wanders at random inside a band.</dd></div>
+    <div><dt>Built in</dt><dd><b>Warm up</b> eases up to the set rate over 5 s. <b>Pulse</b> holds the set rate for 3 s, then runs slower for 1.5 s, repeating. <b>Breathing</b> swells and settles every 8 s. <b>Long session</b> eases in over 20 s, then drifts slowly.</dd></div>
+    <div><dt>Live</dt><dd>The lane shows the delivered rate as the run goes, and a shape can drive a groove's tempo.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="stage-report">
+  <div class="sx-head">
+    <h3 id="stage-report">After every run</h3>
+    <p>When a run ends, the Stage shows a short report of what happened.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Last run</dt><dd>Clicks, length, the mean rate against the rate you set, and lateness at the 50th and 95th percentiles.</dd></div>
+    <div><dt>Why it stopped</dt><dd>A badge says when a limit or the safety cap ended the run.</dd></div>
+  </dl>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="deep deep-split" id="spatial" aria-labelledby="spatial-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">Spatial</p>
+  <h2 id="spatial-title">Every click in its&nbsp;place</h2>
+  <p class="deep-lede">Spatial decides where clicks land: at the cursor, on one pinned point, along a path of pins, or relative to a window that moves.</p></header>
+<figure class="shot deep-fig" data-reveal>
+  <div class="device pinned"><!--img:spatial|(min-width: 1500px) 1440px, calc(100vw - 32px)|The Spatial tab: a map of the display with five pins named Collect, Sell, Confirm, Next page and Back, joined by curved paths, the pin list, the pixel watchdog and the window lock beside it|lazy--><ol class="pins" aria-hidden="true"><li class="pin" style="--x:24.62%;--y:48.78%"><span>Pins on a map of your screens</span></li><li class="pin l" style="--x:67.82%;--y:30.96%"><span>Each pin: shape, spread, clicks</span></li><li class="pin l" style="--x:88.45%;--y:44.09%"><span>Pixel watchdog</span></li><li class="pin l" style="--x:88.45%;--y:86.49%"><span>Window lock</span></li></ol></div>
+  <figcaption>Five pins on a map of the screen, each with its own scatter shape, joined by legs you can bend.</figcaption>
+</figure>
+<div class="deep-specs">
+<div class="sx" role="group" aria-labelledby="spatial-aim">
+  <div class="sx-head">
+    <h3 id="spatial-aim">Four ways to aim</h3>
+    <p>Choose one per profile. The map shows each of your displays with its number, size and scale, and marks the primary one.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Follow the cursor</dt><dd>Clicks land wherever the pointer is.</dd></div>
+    <div><dt>One pinned point</dt><dd>Every click goes to one spot you pick.</dd></div>
+    <div><dt>Multi-point canvas</dt><dd>A path of pins, visited in turn.</dd></div>
+    <div><dt>Relative to the window</dt><dd>Pins follow the window as it moves or resizes.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="spatial-scatter">
+  <div class="sx-head">
+    <h3 id="spatial-scatter">Scatter</h3>
+    <p>A pin can land every click on one pixel, or spread its clicks over an area.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Shapes</dt><dd>An exact pixel, a circle, an ellipse, a box or a polygon you draw.</dd></div>
+    <div><dt>Spread</dt><dd>Even across the shape, or centre-weighted.</dd></div>
+    <div><dt>Clicks per pin</dt><dd>Each pin has its own click count before the path moves on.</dd></div>
+    <div><dt>Grids</dt><dd>Fill a drawn rectangle with a grid of pins, for grids like inventories. Pick several pins to move, align, spread or scale them together, and snap pins to a grid while you drag.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="spatial-travel">
+  <div class="sx-head">
+    <h3 id="spatial-travel">Order and travel</h3>
+    <p>How the path is walked, and how the pointer gets from one pin to the next.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Order</dt><dd>In sequence, back and forth, or at random: any pin next, drawn from the run's seed.</dd></div>
+    <div><dt>Travel</dt><dd>A Bézier glide or a jump. Round handles bend each leg.</dd></div>
+    <div><dt>At the end</dt><dd>Optionally return the cursor to where it was when the run ends.</dd></div>
+    <div><dt>Off the screens</dt><dd>A run whose every pin is off the screens is refused, and the Stage says why. If the displays change during a run, it stops.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="spatial-watch">
+  <div class="sx-head">
+    <h3 id="spatial-watch">The pixel watchdog</h3>
+    <p>Watch the colour of one pixel and let it decide.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Two rules</dt><dd>Fire while the colour matches, or stop when it matches.</dd></div>
+    <div><dt>How close</dt><dd>A match is a colour distance you set, measured as ΔE (CIE76).</dd></div>
+    <div><dt>Local</dt><dd>The pixel is read on your PC. No screen image ever leaves it.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="spatial-lock">
+  <div class="sx-head">
+    <h3 id="spatial-lock">The window lock</h3>
+    <p>Click only while one program is in front, and pause when it is not.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Which window</dt><dd>This title only, or any window of the app.</dd></div>
+    <div><dt>When you leave</dt><dd>Pause when the window loses focus, on by default. When it is back in front, resume, or wait for you to re-arm.</dd></div>
+    <div><dt>Administrator windows</dt><dd>If the window runs as administrator, Cadence says so: its clicks cannot reach it.</dd></div>
+  </dl>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="deep deep-full" id="flow" aria-labelledby="flow-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">Flow and recorder</p>
+  <h2 id="flow-title">Chain steps into a&nbsp;flow</h2>
+  <p class="deep-lede">A flow is a sequence of steps that repeats a number of passes or until you stop it. Build it step by step, or record a take and shape it into steps.</p></header>
+<figure class="shot deep-fig" data-reveal>
+  <div class="device pinned"><!--img:flow|(min-width: 1500px) 1440px, calc(100vw - 32px)|The Flow tab: an action track with a click, a wait, a burst, a loop group, a pixel gate and an If step with its Then lane, the recorder, Tap Studio with a take, and the profiles|lazy--><ol class="pins" aria-hidden="true"><li class="pin" style="--x:49.94%;--y:19.23%"><span>Steps, loops, If and Else</span></li><li class="pin" style="--x:32.83%;--y:43.43%"><span>Recorder</span></li><li class="pin" style="--x:32.83%;--y:77.86%"><span>Tap Studio</span></li><li class="pin l" style="--x:82.65%;--y:65.67%"><span>Profiles</span></li></ol></div>
+  <figcaption>An action track of ten steps, with a loop, a pixel gate and an If step. Below it, the recorder and Tap Studio.</figcaption>
+</figure>
+<div class="deep-specs">
+<div class="sx sx-wide" role="group" aria-labelledby="flow-steps">
+  <div class="sx-head">
+    <h3 id="flow-steps">Fifteen kinds of step</h3>
+    <p>Drag to reorder, or into a loop to repeat. Any step can be turned off without deleting it.</p>
+  </div>
+  <ul class="chips" aria-label="Step kinds">
+    <li>Click</li><li>Multi-burst</li><li>Hold</li><li>Bézier move</li><li>Drag and drop</li><li>Mouse wheel</li><li>Key press</li><li>Key down</li><li>Key up</li><li>Wait</li><li>Loop group</li><li>Pixel gate</li><li>If a colour shows</li><li>Note</li><li>Stop the run</li>
+  </ul>
+  <dl class="specs">
+    <div><dt>Waits</dt><dd>A fixed wait, or one with a random spread.</dd></div>
+    <div><dt>Keys</dt><dd>Key steps press keys in whichever app is in front.</dd></div>
+    <div><dt>Stop the run</dt><dd>Ends the run there, with words of its own to show.</dd></div>
+  </dl>
+</div>
+<figure class="shot shot-strip">
+  <div class="device"><!--img:track|(min-width: 1500px) 1440px, calc(100vw - 32px)|The action track: Click, Wait 400 ms with a random spread, Multi-burst of 20 at 16 a second, a loop group of two steps, Click, Wait, Pixel gate, and If a colour shows with Then and Else lanes|lazy--></div>
+</figure>
+<div class="sx" role="group" aria-labelledby="flow-if">
+  <div class="sx-head">
+    <h3 id="flow-if">If and Else, loops and gates</h3>
+    <p>A flow can look at the screen and decide. Every check reads one pixel's colour, on your PC.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>If a colour shows</dt><dd>Plays one lane when a pixel shows a colour, the other when it does not. Both lanes hold any steps.</dd></div>
+    <div><dt>Loop group</dt><dd>Repeats its steps a number of times, or until a colour shows, with a limit on passes so it never runs for ever.</dd></div>
+    <div><dt>Pixel gate</dt><dd>Waits for a colour before going on, and gives up after 5,000 ms unless you set another time.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="flow-runs">
+  <div class="sx-head">
+    <h3 id="flow-runs">When it runs</h3>
+    <p>A run plays the clock from the Stage, or the steps of this flow.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Repeat</dt><dd>A number of passes, or until you stop it. The track shows how long one pass and all passes take.</dd></div>
+    <div><dt>Start later</dt><dd>Start a profile after a delay or at a time of day, once or on chosen days. Each start counts down 10 s on screen first, and the panic key cancels it. A start due while the screen is locked is skipped.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="flow-rec">
+  <div class="sx-head">
+    <h3 id="flow-rec">The recorder</h3>
+    <p>Records your real clicks and cursor moves as a take, and plays it back exactly.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Playback</dt><dd>Once, a set number of times, or until stopped, at 0.5×, 1×, 2× or 4×, or as fast as it can. The cursor follows the path, jumps between clicks, or stays put.</dd></div>
+    <div><dt>Keys</dt><dd>Off by default. <b>Record keys too</b> is for one recording at a time and turns itself off afterwards. Cadence warns you first: everything you type, passwords included, is saved in the recording on this PC only.</dd></div>
+    <div><dt>While it records</dt><dd>A chip in the bar shows a take recording or playing, and stops it. A run cannot start while the recorder records.</dd></div>
+    <div><dt>Saved takes</dt><dd>Recordings are listed in the vault, beside the profiles.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="flow-tap">
+  <div class="sx-head">
+    <h3 id="flow-tap">Tap Studio</h3>
+    <p>Shapes a take into steps. Transforms never change the recording itself.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Transforms</dt><dd>Time-stretch from 0.25× to 20×, quantize to a grid, simplify the path, and inject a human jitter.</dd></div>
+    <div><dt>Into the flow</dt><dd>Add the steps after the flow, or swap the flow for them.</dd></div>
+  </dl>
+</div>
+<figure class="shot shot-half">
+  <div class="device"><!--img:tap|(min-width: 1200px) 1100px, calc(100vw - 32px)|Tap Studio with a take of 3.63 seconds: seven presses on a looping path, and the time-stretch, path simplify, quantize and jitter controls|lazy--></div>
+  <figcaption>A 3.6 second take with seven presses, ready to become 18 steps.</figcaption>
+</figure>
+</div>
+  </div>
+</section>
+
+<section class="deep deep-split deep-flip" id="humanize" aria-labelledby="humanize-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">Humanize</p>
+  <h2 id="humanize-title">Timing with a human&nbsp;hand</h2>
+  <p class="deep-lede">Humanize decides how the gaps between clicks vary and how long each click is held, so a long run need not tick like a metronome.</p></header>
+<figure class="shot deep-fig" data-reveal>
+  <div class="device pinned"><!--img:humanize|(min-width: 1500px) 1440px, calc(100vw - 32px)|The Humanize tab: the log-normal interval curve over its histogram, the dwell histogram, the burst envelope, micro-tremor and stamina panels|lazy--><ol class="pins" aria-hidden="true"><li class="pin" style="--x:26.44%;--y:52.53%"><span>Interval curve and histogram</span></li><li class="pin l" style="--x:64.01%;--y:30.86%"><span>Dwell</span></li><li class="pin l" style="--x:87.51%;--y:30.86%"><span>Burst envelope</span></li><li class="pin l" style="--x:64.01%;--y:75.80%"><span>Micro-tremor</span></li><li class="pin l" style="--x:87.51%;--y:75.80%"><span>Stamina</span></li></ol></div>
+  <figcaption>The default, a log-normal reflex: at 10 clicks a second, 90% of gaps fall between 82 and 121 ms.</figcaption>
+</figure>
+<div class="deep-specs">
+<div class="sx" role="group" aria-labelledby="humanize-kinds">
+  <div class="sx-head">
+    <h3 id="humanize-kinds">Eight ways to vary a gap</h3>
+    <p>Each kind draws its curve over a histogram of real draws, so you see what you will get before a run.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Exact</dt><dd>The same gap every time.</dd></div>
+    <div><dt>Uniform band</dt><dd>Any gap inside a band, all equally likely.</dd></div>
+    <div><dt>Gaussian bell</dt><dd>Most gaps near the base, fewer further out.</dd></div>
+    <div><dt>Log-normal reflex</dt><dd>The default: a reaction-time shape with a longer tail on the slow side.</dd></div>
+    <div><dt>Ex-Gaussian reflex</dt><dd>A quick core with slow stragglers.</dd></div>
+    <div><dt>Weibull peak</dt><dd>A peak you can take from wide to sharp.</dd></div>
+    <div><dt>Pink-noise drift</dt><dd>A tempo that wanders slowly rather than jumping.</dd></div>
+    <div><dt>Custom curve</dt><dd>A shape you paint.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="humanize-dwell">
+  <div class="sx-head">
+    <h3 id="humanize-dwell">How long a click is held</h3>
+    <p>Dwell is the time between press and release. A person holds a button for about 30 to 60 ms; Cadence starts at 38.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Average and spread</dt><dd>Set the mean hold and how much it varies, drawn as its own histogram.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="humanize-body">
+  <div class="sx-head">
+    <h3 id="humanize-body">Bursts, tremor and stamina</h3>
+    <p>Three ways to shape a long run. All three are off until you turn them on.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Burst envelope</dt><dd>Fires in windows with short rests between them.</dd></div>
+    <div><dt>Micro-tremor</dt><dd>A slow drift around the target pixel, from 0.5 to 4 px.</dd></div>
+    <div><dt>Stamina</dt><dd>Fatigue that slows the rate by up to 12% over a run, and micro-breaks every so many clicks.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="humanize-ab">
+  <div class="sx-head">
+    <h3 id="humanize-ab">Presets, A and B</h3>
+    <p>Start from a preset, change it, and compare against where you began.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Presets</dt><dd>Robot-exact, Steady hand, Natural and Tired. Save up to 32 of your own.</dd></div>
+    <div><dt>Pin as A</dt><dd>Keeps the current model as A and draws it under any change you make.</dd></div>
+    <div><dt>Swap</dt><dd>Applies A and keeps the model you had as A instead.</dd></div>
+  </dl>
+</div>
+<aside class="note">
+  <p>Human timing is there so that long runs feel natural, not to hide anything. Cadence has no feature for getting past anti-cheat or bot detection. <a href="#safety">How Cadence handles safety</a>.</p>
+</aside>
+</div>
+  </div>
+</section>
+
+<section class="deep deep-full" id="arena" aria-labelledby="arena-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">Arena</p>
+  <h2 id="arena-title">Measure what is&nbsp;delivered</h2>
+  <p class="deep-lede">Arena tests a setup on a pad, the only place in Cadence the engine may click, and measures what actually arrives.</p></header>
+<figure class="shot deep-fig" data-reveal>
+  <div class="device pinned"><!--img:arena|(min-width: 1500px) 1440px, calc(100vw - 32px)|The Arena tab: the target pad with its rings, a gauge, the pad read-outs, the hold-time histogram and the telemetry graph, waiting for a run|lazy--><ol class="pins" aria-hidden="true"><li class="pin" style="--x:27.02%;--y:53.28%"><span>Target pad</span></li><li class="pin l" style="--x:76.91%;--y:23.45%"><span>Test bursts and read-outs</span></li><li class="pin l" style="--x:76.91%;--y:80.96%"><span>Telemetry</span></li></ol></div>
+  <figcaption>The target pad and its read-outs before a test.</figcaption>
+</figure>
+<ul class="figs" aria-label="In figures">
+  <li><b>1–10,000</b><span>clicks in one test burst</span></li>
+  <li><b>1 ms</b><span>lateness budget for p50, p95 and p99</span></li>
+  <li><b>50</b><span>tests kept for comparison</span></li>
+</ul>
+<div class="deep-specs">
+<div class="sx" role="group" aria-labelledby="arena-test">
+  <div class="sx-head">
+    <h3 id="arena-test">A test burst</h3>
+    <p>Aim at the pad and run a burst with the Stage's setup, or at a rate for the test alone.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Size</dt><dd>100, 1,000 or 10,000 clicks, or any number from 1 to 10,000.</dd></div>
+    <div><dt>Scatter</dt><dd>Exact, tight or wide.</dd></div>
+    <div><dt>Stopping</dt><dd><kbd>Esc</kbd> stops a test. The panic key and the corner stop end everything, as they do everywhere.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="arena-read">
+  <div class="sx-head">
+    <h3 id="arena-read">What it reads</h3>
+    <p>The figures that say whether the setup did what you asked.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Delivered rate</dt><dd>Against the Stage rate, and how many clicks reached the pad.</dd></div>
+    <div><dt>Lateness</dt><dd>p50, p95 and p99, against a 1 ms budget.</dd></div>
+    <div><dt>On the pad</dt><dd>The last second, the sustained rate, hold time, double clicks, the mean offset from the aim and the spread.</dd></div>
+    <div><dt>Telemetry</dt><dd>Target and delivered rate on a live graph over 10 s, 30 s, 60 s, 5 min or 15 min.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="arena-analysis">
+  <div class="sx-head">
+    <h3 id="arena-analysis">Click timing analysis</h3>
+    <p>After a test, the analysis looks at every gap.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Gaps</dt><dd>A histogram of the gaps between clicks, marked at p50, p95 and p99.</dd></div>
+    <div><dt>Lateness</dt><dd>A histogram on a log scale from 0.01 to 10 ms.</dd></div>
+    <div><dt>Rhythm</dt><dd>Each gap plotted against the next, with SD1 and SD2.</dd></div>
+    <div><dt>Per pin</dt><dd>How many clicks each pin received.</dd></div>
+    <div><dt>Stability</dt><dd>One score from 0 to 100.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="arena-history">
+  <div class="sx-head">
+    <h3 id="arena-history">History and comparison</h3>
+    <p>Keep tests, compare two, and take the numbers with you.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>History</dt><dd>Up to 50 tests are kept.</dd></div>
+    <div><dt>Compare</dt><dd>Any two tests side by side as A and B, with the difference shown as B&nbsp;−&nbsp;A.</dd></div>
+    <div><dt>Export</dt><dd>The clicks as CSV, telemetry as CSV or JSON, the analysis as JSON, and the history as CSV or JSON.</dd></div>
+  </dl>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="deep deep-full" id="looks" aria-labelledby="looks-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">Looks and access</p>
+  <h2 id="looks-title">Make it yours. Keep it&nbsp;readable</h2>
+  <p class="deep-lede">A look sets the glass, the accents, the ground and the dial's finish. Settings make the Studio larger, calmer, higher in contrast and easier to reach.</p></header>
+<div class="looksw" data-theme-pick="dark" data-reveal>
+  <div class="ls-head">
+    <div>
+      <h3 id="looks-shelf">Ten looks, dark or light</h3>
+      <p>Each shown in its own glass. In the app, any look can also wear frosted, liquid, clear or sharp-edged glass, and <kbd>G</kbd> opens the shelf from anywhere in the Studio.</p>
     </div>
-  </section>
+    <div class="ls-theme" role="radiogroup" aria-label="Theme">
+      <button type="button" role="radio" aria-checked="true" tabindex="0" data-theme-val="dark">Dark</button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-theme-val="light">Light</button>
+    </div>
+  </div>
+  <div class="device ls-view">
+    <div class="ls-frame is-on" data-key="mercury-dark"><!--img:lk-mercury-dark|(min-width: 1800px) 1680px, 94vw|The Stage in Mercury Frost, dark theme|lazy|ls-img--></div>
+  </div>
+  <p class="ls-now" aria-live="polite"><b>Mercury Frost</b>, dark. Frosted glass. Quiet frosted ice-blue and violet on still liquid metal</p>
+  <div class="ls-pick" role="radiogroup" aria-labelledby="looks-shelf">
+      <button type="button" role="radio" aria-checked="true" tabindex="0" data-look="mercury" data-name="Mercury Frost" data-glass="Frosted" data-blurb="Quiet frosted ice-blue and violet on still liquid metal"><span class="ls-thumb" aria-hidden="true"><span class="t-dark"><!--img:lt-mercury-dark|48px||lazy|ls-timg--></span><span class="t-light"><!--img:lt-mercury-light|48px||lazy|ls-timg--></span></span><span class="ls-name">Mercury Frost</span><span class="ls-short">Ice-blue liquid metal</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-look="crystal" data-name="Liquid Crystal" data-glass="Liquid" data-blurb="True lens glass over a slow drifting light field"><span class="ls-thumb" aria-hidden="true"><span class="t-dark"><!--img:lt-crystal-dark|48px||lazy|ls-timg--></span><span class="t-light"><!--img:lt-crystal-light|48px||lazy|ls-timg--></span></span><span class="ls-name">Liquid Crystal</span><span class="ls-short">Drifting lens glass</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-look="tactical" data-name="Tactical Chamfer" data-glass="Sharp Edge" data-blurb="Chamfered corners, crisp hairlines, amber and ice telemetry. No blur."><span class="ls-thumb" aria-hidden="true"><span class="t-dark"><!--img:lt-tactical-dark|48px||lazy|ls-timg--></span><span class="t-light"><!--img:lt-tactical-light|48px||lazy|ls-timg--></span></span><span class="ls-name">Tactical Chamfer</span><span class="ls-short">Chamfered amber</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-look="brass" data-name="Chronograph Brass" data-glass="Frosted" data-blurb="Matte carbon with brushed bronze ticks and a watch escapement"><span class="ls-thumb" aria-hidden="true"><span class="t-dark"><!--img:lt-brass-dark|48px||lazy|ls-timg--></span><span class="t-light"><!--img:lt-brass-light|48px||lazy|ls-timg--></span></span><span class="ls-name">Chronograph Brass</span><span class="ls-short">Brushed bronze</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-look="obsidian" data-name="Obsidian Phosphor" data-glass="Frosted" data-blurb="Obsidian black with phosphor emerald and a glyph cascade at the rims"><span class="ls-thumb" aria-hidden="true"><span class="t-dark"><!--img:lt-obsidian-dark|48px||lazy|ls-timg--></span><span class="t-light"><!--img:lt-obsidian-light|48px||lazy|ls-timg--></span></span><span class="ls-name">Obsidian Phosphor</span><span class="ls-short">Phosphor on black</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-look="aurora" data-name="Aurora Velvet" data-glass="Frosted" data-blurb="Midnight indigo with northern-lights ribbons and soft glow ripples"><span class="ls-thumb" aria-hidden="true"><span class="t-dark"><!--img:lt-aurora-dark|48px||lazy|ls-timg--></span><span class="t-light"><!--img:lt-aurora-light|48px||lazy|ls-timg--></span></span><span class="ls-name">Aurora Velvet</span><span class="ls-short">Aurora on indigo</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-look="ceramic" data-name="Ceramic Daylight" data-glass="Frosted" data-blurb="High-key off-white, deep ice ink and a machined silver dial"><span class="ls-thumb" aria-hidden="true"><span class="t-dark"><!--img:lt-ceramic-dark|48px||lazy|ls-timg--></span><span class="t-light"><!--img:lt-ceramic-light|48px||lazy|ls-timg--></span></span><span class="ls-name">Ceramic Daylight</span><span class="ls-short">Ice ink on off-white</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-look="dotmatrix" data-name="Dot Matrix" data-glass="Clear" data-blurb="Pure black, clear glass, figures set in white dots and one red signal"><span class="ls-thumb" aria-hidden="true"><span class="t-dark"><!--img:lt-dotmatrix-dark|48px||lazy|ls-timg--></span><span class="t-light"><!--img:lt-dotmatrix-light|48px||lazy|ls-timg--></span></span><span class="ls-name">Dot Matrix</span><span class="ls-short">White dots, one red</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-look="console" data-name="Synth Console" data-glass="Frosted" data-blurb="Bead-blasted aluminium grey, black print and one bright orange key"><span class="ls-thumb" aria-hidden="true"><span class="t-dark"><!--img:lt-console-dark|48px||lazy|ls-timg--></span><span class="t-light"><!--img:lt-console-light|48px||lazy|ls-timg--></span></span><span class="ls-name">Synth Console</span><span class="ls-short">Aluminium grey, bright keys</span></button>
+      <button type="button" role="radio" aria-checked="false" tabindex="-1" data-look="custom" data-name="Custom look" data-glass="Frosted" data-blurb="Your accent, glass, ripple and dial. Shown here: coral and teal on carbon, with the Tactical dial."><span class="ls-thumb" aria-hidden="true"><span class="t-dark"><!--img:lt-custom-dark|48px||lazy|ls-timg--></span><span class="t-light"><!--img:lt-custom-light|48px||lazy|ls-timg--></span></span><span class="ls-name">Custom look</span><span class="ls-short">Your own accents</span></button>
+  </div>
+  <div class="ls-frames" hidden>
+    <template data-key="mercury-light"><!--img:lk-mercury-light|(min-width: 1800px) 1680px, 94vw|The Stage in Mercury Frost, light theme|lazy|ls-img--></template>
+    <template data-key="crystal-dark"><!--img:lk-crystal-dark|(min-width: 1800px) 1680px, 94vw|The Stage in Liquid Crystal, dark theme|lazy|ls-img--></template>
+    <template data-key="crystal-light"><!--img:lk-crystal-light|(min-width: 1800px) 1680px, 94vw|The Stage in Liquid Crystal, light theme|lazy|ls-img--></template>
+    <template data-key="tactical-dark"><!--img:lk-tactical-dark|(min-width: 1800px) 1680px, 94vw|The Stage in Tactical Chamfer, dark theme|lazy|ls-img--></template>
+    <template data-key="tactical-light"><!--img:lk-tactical-light|(min-width: 1800px) 1680px, 94vw|The Stage in Tactical Chamfer, light theme|lazy|ls-img--></template>
+    <template data-key="brass-dark"><!--img:lk-brass-dark|(min-width: 1800px) 1680px, 94vw|The Stage in Chronograph Brass, dark theme|lazy|ls-img--></template>
+    <template data-key="brass-light"><!--img:lk-brass-light|(min-width: 1800px) 1680px, 94vw|The Stage in Chronograph Brass, light theme|lazy|ls-img--></template>
+    <template data-key="obsidian-dark"><!--img:lk-obsidian-dark|(min-width: 1800px) 1680px, 94vw|The Stage in Obsidian Phosphor, dark theme|lazy|ls-img--></template>
+    <template data-key="obsidian-light"><!--img:lk-obsidian-light|(min-width: 1800px) 1680px, 94vw|The Stage in Obsidian Phosphor, light theme|lazy|ls-img--></template>
+    <template data-key="aurora-dark"><!--img:lk-aurora-dark|(min-width: 1800px) 1680px, 94vw|The Stage in Aurora Velvet, dark theme|lazy|ls-img--></template>
+    <template data-key="aurora-light"><!--img:lk-aurora-light|(min-width: 1800px) 1680px, 94vw|The Stage in Aurora Velvet, light theme|lazy|ls-img--></template>
+    <template data-key="ceramic-dark"><!--img:lk-ceramic-dark|(min-width: 1800px) 1680px, 94vw|The Stage in Ceramic Daylight, dark theme|lazy|ls-img--></template>
+    <template data-key="ceramic-light"><!--img:lk-ceramic-light|(min-width: 1800px) 1680px, 94vw|The Stage in Ceramic Daylight, light theme|lazy|ls-img--></template>
+    <template data-key="dotmatrix-dark"><!--img:lk-dotmatrix-dark|(min-width: 1800px) 1680px, 94vw|The Stage in Dot Matrix, dark theme|lazy|ls-img--></template>
+    <template data-key="dotmatrix-light"><!--img:lk-dotmatrix-light|(min-width: 1800px) 1680px, 94vw|The Stage in Dot Matrix, light theme|lazy|ls-img--></template>
+    <template data-key="console-dark"><!--img:lk-console-dark|(min-width: 1800px) 1680px, 94vw|The Stage in Synth Console, dark theme|lazy|ls-img--></template>
+    <template data-key="console-light"><!--img:lk-console-light|(min-width: 1800px) 1680px, 94vw|The Stage in Synth Console, light theme|lazy|ls-img--></template>
+    <template data-key="custom-dark"><!--img:lk-custom-dark|(min-width: 1800px) 1680px, 94vw|The Stage in Custom look, dark theme|lazy|ls-img--></template>
+    <template data-key="custom-light"><!--img:lk-custom-light|(min-width: 1800px) 1680px, 94vw|The Stage in Custom look, light theme|lazy|ls-img--></template>
+  </div>
+</div>
+<div class="deep-specs">
+<div class="sx" role="group" aria-labelledby="looks-custom">
+  <div class="sx-head">
+    <h3 id="looks-custom">Your own look, checked</h3>
+    <p>The custom look studio takes your accents and tells you when they will be hard to read.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Contrast</dt><dd>Checks the accent at 4.5:1 for text and 3:1 for lines, and offers a fix when it falls short.</dd></div>
+    <div><dt>Colour vision</dt><dd>Previews the look in full colour, red-blind and green-blind.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="looks-access">
+  <div class="sx-head">
+    <h3 id="looks-access">Accessibility</h3>
+    <p>One panel in Settings.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Interface scale</dt><dd>80 to 150%, also with <span class="keyrow"><kbd>Ctrl</kbd><kbd>=</kbd></span>, <span class="keyrow"><kbd>Ctrl</kbd><kbd>-</kbd></span> and <span class="keyrow"><kbd>Ctrl</kbd><kbd>0</kbd></span>.</dd></div>
+    <div><dt>Contrast</dt><dd>High contrast, on by itself when Windows uses high contrast, and reduce transparency.</dd></div>
+    <div><dt>Text and targets</dt><dd>Standard or large text, and larger click targets of at least 32 px.</dd></div>
+    <div><dt>Focus</dt><dd>A standard, thick or inverted focus ring.</dd></div>
+    <div><dt>Tooltips</dt><dd>Normal, quick, keyboard or never. Action toasts can stay until you close them.</dd></div>
+    <div><dt>Calm Motion</dt><dd>Short fades and still art in place of springs. On whenever Windows asks for reduced motion.</dd></div>
+    <div><dt>Screen readers</dt><dd>State changes are spoken, such as <q>Armed</q>, <q>Clicking at 12 CPS</q> and <q>Stopped: panic stop</q>. A panic or corner stop interrupts whatever is being read.</dd></div>
+    <div><dt>Language</dt><dd>English. Settings can load a translation, and export the strings to translate.</dd></div>
+  </dl>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="deep deep-full" id="keys" aria-labelledby="keys-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">Profiles and keys</p>
+  <h2 id="keys-title">Keep a setup. Call it from&nbsp;anywhere</h2>
+  <p class="deep-lede">A profile keeps its own rate, targets, humanizing and flow. Global keys, the HUD pill, the orb and the tray reach it without opening the Studio.</p></header>
+<div class="duo">
+  <figure class="shot">
+    <div class="device device-pill"><!--img:pill|(min-width: 900px) 570px, calc(100vw - 32px)|The HUD pill firing: the live rate, a line of what was asked against what was sent, the profile and the Stop button|lazy--></div>
+    <figcaption>The HUD pill, 380 by 132, stays on top of a game or an editor.</figcaption>
+  </figure>
+  <figure class="shot">
+    <div class="device device-orb"><!--img:orb|132px|The orb firing, its ring lit|lazy--></div>
+    <figcaption>The orb parks the Studio in 88 pixels in a corner.</figcaption>
+  </figure>
+</div>
+<div class="deep-specs">
+<div class="sx" role="group" aria-labelledby="keys-profiles">
+  <div class="sx-head">
+    <h3 id="keys-profiles">Profiles</h3>
+    <p>Keep one per game, app or task, and let Cadence switch between them.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>The vault</dt><dd>New, duplicate, rename and delete. Pin a profile, lock it, give it tags. Up to 500 profiles; a deleted one waits in a bin for 30 days.</dd></div>
+    <div><dt>Switching</dt><dd>A profile can switch on when an app comes to the front, never during a run.</dd></div>
+    <div><dt>History</dt><dd>The last 20 versions of each profile are kept, and two profiles can be compared.</dd></div>
+    <div><dt>Sharing</dt><dd>Export a profile as JSON, import one, or export them all.</dd></div>
+    <div><dt>Starters</dt><dd><b>Keep awake</b>: one click every 100 seconds where the cursor is, so the PC does not sleep. <b>Steady 10 CPS</b>, <b>Gentle human</b>, <b>Single-switch click</b> and <b>Form tester</b>.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="keys-backup">
+  <div class="sx-head">
+    <h3 id="keys-backup">Backups</h3>
+    <p>Taken for you, kept on your PC.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Automatic</dt><dd>Every day, and when you quit if anything changed. Ten are kept unless you choose from 3 to 50.</dd></div>
+    <div><dt>By hand</dt><dd>Back up now, save a backup file, or restore from a file.</dd></div>
+    <div><dt>Restoring</dt><dd>A restored profile is added as a copy and never replaces the one you have.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="keys-keys">
+  <div class="sx-head">
+    <h3 id="keys-keys">Global keys</h3>
+    <p>They work in any app and most full-screen games. Change any of them in Settings.</p>
+  </div>
+  <dl class="specs specs-keys">
+    <div><dt>Start or stop</dt><dd><kbd>F8</kbd></dd></div>
+    <div><dt>Panic stop</dt><dd><span class="keyrow"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Backspace</kbd></span></dd></div>
+    <div><dt>Hold to fire</dt><dd>Clicks while a key or mouse button is held. Off until you set it.</dd></div>
+    <div><dt>Off until you set them</dt><dd>Record or stop recording, play or stop playback, the command palette, show or park the window, show or hide the HUD pill, next and previous profile, and rate up or down by 10%.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="keys-studio-keys">
+  <div class="sx-head">
+    <h3 id="keys-studio-keys">Inside the Studio</h3>
+    <p>The keyboard reaches everything.</p>
+  </div>
+  <dl class="specs specs-keys">
+    <div><dt>Tabs</dt><dd><span class="keyrow"><kbd>Ctrl</kbd><kbd>1</kbd></span> to <span class="keyrow"><kbd>Ctrl</kbd><kbd>7</kbd></span></dd></div>
+    <div><dt>Command palette</dt><dd><span class="keyrow"><kbd>Ctrl</kbd><kbd>K</kbd></span> Jump to, run, or type a rate. It forgives a typo and takes a verb with a value.</dd></div>
+    <div><dt>Looks shelf</dt><dd><kbd>G</kbd></dd></div>
+    <div><dt>Undo</dt><dd><span class="keyrow"><kbd>Ctrl</kbd><kbd>Z</kbd></span></dd></div>
+    <div><dt>What's this</dt><dd><kbd>F1</kbd>, then point at anything to see what it does.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="keys-small">
+  <div class="sx-head">
+    <h3 id="keys-small">The pill, the orb and the tray</h3>
+    <p>Three ways to run Cadence without the Studio in the way.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>HUD pill</dt><dd>The live rate, the profile and Arm or Stop. It is also a small recorder, with playback from 0.25× to 100× and a repeat count.</dd></div>
+    <div><dt>Orb</dt><dd>Click to open or park the Studio, hold to arm or fire, drag to move, right-click for more. It snaps to any corner. By default, the Studio's close button parks it to the orb.</dd></div>
+    <div><dt>Tray</dt><dd>Recent profiles, open or park the Studio, Looks, Settings, switch to the pill, arm or stop, record and play, and quit. Its tip shows the run, such as <q>Cadence · Gaming · Firing at 12.0 CPS</q>.</dd></div>
+  </dl>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="deep deep-full" id="safety" aria-labelledby="safety-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">Safety</p>
+  <h2 id="safety-title">A stop is always in&nbsp;reach</h2>
+  <p class="deep-lede">Cadence sends real input to your PC, so stopping it is never more than one move away, and it never clicks where it should not.</p></header>
+<ul class="stops" aria-label="Ways to stop">
+  <li>
+    <h2>Panic stop</h3>
+    <p class="keyrow"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Backspace</kbd></p>
+    <p>Stops everything at once and disarms, in every app. No other shortcut may contain it.</p>
+  </li>
+  <li>
+    <h2>Start and stop</h3>
+    <p class="keyrow"><kbd>F8</kbd></p>
+    <p>Starts and stops clicking from anywhere. Choose another key in Settings.</p>
+  </li>
+  <li>
+    <h2>Corner stop</h3>
+    <p class="corner" aria-hidden="true"><span></span></p>
+    <p>Slam the pointer into the top-left corner for 120 ms to abort and disarm. On by default.</p>
+  </li>
+</ul>
+<div class="deep-specs">
+<div class="sx" role="group" aria-labelledby="safety-ends">
+  <div class="sx-head">
+    <h3 id="safety-ends">Runs that end by themselves</h3>
+    <p>Limits for one profile, caps for all of them.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Limits</dt><dd>Stop after a number of clicks or seconds, set on the Stage for each profile.</dd></div>
+    <div><dt>Safety caps</dt><dd>A click cap and a time cap in Settings end every run, whatever a profile says. Both are off until you set them.</dd></div>
+    <div><dt>Rate ceiling</dt><dd>The engine never sends more than 10,000 presses in any one second.</dd></div>
+    <div><dt>Other stops</dt><dd>A run stops when the PC goes to sleep or the screen locks, when the displays change, and when the engine restarts, with nothing left held down.</dd></div>
+  </dl>
+</div>
+<div class="sx" role="group" aria-labelledby="safety-where">
+  <div class="sx-head">
+    <h3 id="safety-where">Only where you mean it</h3>
+    <p>Guards that keep clicks away from the wrong place.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Self-click guard</dt><dd>Cadence never clicks its own controls, except the Arena's test pad. On by default.</dd></div>
+    <div><dt>Window lock</dt><dd>Lock a run to one program and it pauses the moment that program loses focus, then resumes or waits for you when you come back.</dd></div>
+    <div><dt>Arm first</dt><dd>Nothing clicks until you arm and start. Timed starts count down 10 s on screen first, and the panic key cancels them.</dd></div>
+  </dl>
+</div>
+<div class="sx sx-wide" role="group" aria-labelledby="safety-check">
+  <div class="sx-head">
+    <h3 id="safety-check">Am I safe?</h3>
+    <p>The Studio keeps a short summary of what protects the current profile.</p>
+  </div>
+  <ul class="checks">
+    <li>Panic key</li>
+    <li>Corner switch</li>
+    <li>Cap on every run</li>
+    <li>Self-click guard</li>
+    <li>Key presses in this profile</li>
+  </ul>
+  <p class="fine">The first-run guide has practice cards for the panic stop and the corner switch: Cadence arms without clicking, so you can try them.</p>
+</div>
+<div class="sx" role="group" aria-labelledby="safety-private">
+  <div class="sx-head">
+    <h3 id="safety-private">It stays on your PC</h3>
+    <p>No account, no sign-in, no connection needed.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Your data</dt><dd>Profiles, settings and backups live in <code>%APPDATA%\Cadence</code>. A profile exports as a plain JSON file when you want to keep or share it.</dd></div>
+    <div><dt>The screen</dt><dd>Pixel checks read one pixel on your PC. No screen image ever leaves it.</dd></div>
+    <div><dt>Keys</dt><dd>Recording keys is off by default, for one recording at a time, with a warning first: everything you type, passwords included, is saved in the recording on this PC only.</dd></div>
+    <div><dt>No updater</dt><dd>Cadence has no network code. To update, you run a newer installer yourself.</dd></div>
+  </dl>
+</div>
+<aside class="note">
+  <h2>It works with your rules, not around them</h3>
+  <p>Cadence has no feature for getting past anti-cheat or bot detection, by design. Human timing is there so long runs feel natural, not to hide anything. Where a game or a site forbids automation, leave Cadence off.</p>
+</aside>
+</div>
+  </div>
+</section>
 
   <section class="band" id="launch" aria-labelledby="launch-title">
     <div class="wrap launch">
@@ -240,14 +755,170 @@
     </div>
   </section>
 
+<section class="deep deep-full" id="install" aria-labelledby="install-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">Install</p>
+  <h2 id="install-title">Cadence for&nbsp;Windows</h2>
+  <p class="deep-lede">One installer, for everyone on the PC. No account and no connection needed.</p>
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/iksamxul/cadence/releases/latest/download/Cadence-Setup.exe" data-press>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5V10M5 7.3l3 2.9 3-2.9"/><path d="M2.8 9.5v2.7a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.5"/></svg>
+      Download Cadence-Setup.exe
+    </a>
+    <a class="btn" href="#releases" data-press>Release notes</a>
+  </div></header>
+<div class="deep-specs">
+<div class="sx" role="group" aria-labelledby="install-needs">
+  <div class="sx-head">
+    <h3 id="install-needs">What it needs</h3>
+    <p>The installer is release 0.1.0, published on 21 December 2026.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Windows</dt><dd>Windows 10 or 11, 64-bit (x64).</dd></div>
+    <div><dt>Download</dt><dd>Cadence-Setup.exe, 150.7 MB (150,742,082 bytes).</dd></div>
+    <div><dt>Rights</dt><dd>Administrator rights once, to install for everyone on the PC.</dd></div>
+    <div><dt>Network</dt><dd>None. Cadence needs no account and no connection.</dd></div>
+  </dl>
+</div>
+<div class="sx sx-wide" role="group" aria-labelledby="install-steps">
+  <div class="sx-head">
+    <h3 id="install-steps">Installing</h3>
+    <p>Four steps.</p>
+  </div>
+  <ol class="steps">
+    <li><h4>Download</h4><p>Get <b>Cadence-Setup.exe</b> from the latest release on GitHub.</p></li>
+    <li><h4>Let it run</h4><p>The installer is not code-signed, so Windows SmartScreen warns the first time. Choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
+    <li><h4>Choose</h4><p>Cadence goes in <code>C:\Program Files\Cadence</code>. A Start menu entry is always added; a desktop shortcut for every user and starting with Windows are yours to choose.</p></li>
+    <li><h4>Allow once</h4><p>Windows asks once for administrator rights, then the setup window installs Cadence.</p></li>
+  </ol>
+</div>
+<div class="sx" role="group" aria-labelledby="install-check">
+  <div class="sx-head">
+    <h3 id="install-check">Check the download</h3>
+    <p>Compare the file's SHA-256 with the one published with the release.</p>
+  </div>
+  <pre class="code"><code>Get-FileHash .\Cadence-Setup.exe -Algorithm SHA256</code></pre>
+  <p class="hash"><span>SHA-256</span> <code>69485433048843d8ab3ea0b024ad2a7e8ae13a848b550245663043f8d3817f6b</code></p>
+</div>
+<div class="sx" role="group" aria-labelledby="install-after">
+  <div class="sx-head">
+    <h3 id="install-after">After it is installed</h3>
+    <p>Where things live, and how to update or remove Cadence.</p>
+  </div>
+  <dl class="specs">
+    <div><dt>Your data</dt><dd>Profiles, settings and backups are kept in <code>%APPDATA%\Cadence</code>.</dd></div>
+    <div><dt>Updating</dt><dd>There is no updater. Run a newer installer: it offers <b>Update Cadence</b>, and your settings and profiles are kept.</dd></div>
+    <div><dt>Removing</dt><dd>Uninstall from Windows' list of installed apps. Your data stays unless you tick <b>Also remove my settings</b>.</dd></div>
+    <div><dt>For administrators</dt><dd>The installer takes <code>/S</code> for a silent install and <code>/D=</code> for the folder.</dd></div>
+  </dl>
+</div>
+</div>
+  </div>
+</section>
+
+<section class="deep deep-full" id="faq" aria-labelledby="faq-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">FAQ</p>
+  <h2 id="faq-title">Questions and&nbsp;answers</h2>
+  <p class="deep-lede">Short answers to what people ask most. In the app, <kbd>F1</kbd> explains any control, and How do I answers more than forty questions by pointing at the control itself.</p></header>
+<div class="faq">
+  <div class="faq-group" role="group" aria-labelledby="q-basics">
+    <h3 id="q-basics">The basics</h3>
+    <details><summary>How fast can it click?</summary><p>From 0.01 to 10,000 clicks a second, set on the dial. The engine never sends more than 10,000 presses in any one second. Arena measures what was actually delivered on your PC.</p></details>
+    <details><summary>How do I start and stop clicking?</summary><p>Arm on the Stage, then press <kbd>F8</kbd> in any app to start, and again to stop. You can choose another key in Settings.</p></details>
+    <details><summary>How do I stop everything at once?</summary><p>Press <span class="keyrow"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Backspace</kbd></span>, or slam the pointer into the top-left corner of the desktop for 120 ms. Both stop and disarm, in every app.</p></details>
+    <details><summary>Can I type a rate in milliseconds or BPM?</summary><p>Yes. Click the figure on the dial and type <code>54 ms</code>, <code>128 bpm</code>, <code>1/16 note</code>, <code>450 rpm</code>, <code>18.5 cps</code> or <code>every 2.5 s</code>.</p></details>
+    <details><summary>Can it right-click, middle-click or double-click?</summary><p>Yes. Choose the button in the Click card on the Stage, and single or double. A double click's gap is 70 ms unless you change it.</p></details>
+    <details><summary>Can it click only while I hold a key?</summary><p>Yes. Set a Hold to fire key in Settings. It clicks while that key or mouse button is held.</p></details>
+  </div>
+  <div class="faq-group" role="group" aria-labelledby="q-where">
+    <h3 id="q-where">Where it clicks</h3>
+    <details><summary>Can it click one spot, or several places in turn?</summary><p>Yes. Spatial aims at the cursor, one pinned point, a path of pins, or pins that follow a window. Pins can be visited in sequence, back and forth, or at random.</p></details>
+    <details><summary>Can it click only in one game or app?</summary><p>Yes. The window lock clicks only while that program is in front, and pauses when you switch away.</p></details>
+    <details><summary>Can it react to something on screen?</summary><p>Yes, by a pixel's colour. The watchdog can fire while a colour shows or stop when it appears, and a flow can wait for a colour, loop until it shows, or take an If or Else lane on it. Pixels are read on your PC only.</p></details>
+  </div>
+  <div class="faq-group" role="group" aria-labelledby="q-timing">
+    <h3 id="q-timing">Timing</h3>
+    <details><summary>Can the timing vary like a person's?</summary><p>Yes. Humanize has eight ways to vary the gap between clicks, a hold time for each click, and optional bursts, tremor and fatigue. Robot-exact is a preset too.</p></details>
+    <details><summary>How accurate is the timing?</summary><p>Run a test burst in Arena. It reports the delivered rate against the rate you set, and lateness at p50, p95 and p99 against a 1 ms budget, with a full analysis of the gaps.</p></details>
+    <details><summary>Will it get past anti-cheat?</summary><p>No. Cadence has no feature for getting past anti-cheat or bot detection. Where a game or a site forbids automation, leave Cadence off.</p></details>
+  </div>
+  <div class="faq-group" role="group" aria-labelledby="q-macros">
+    <h3 id="q-macros">Macros and recording</h3>
+    <details><summary>Can I make a macro?</summary><p>Yes. A flow chains clicks, holds, moves, drags, scrolls, key presses, waits, loops and checks, and repeats a number of times or until stopped.</p></details>
+    <details><summary>Can it record my clicks?</summary><p>Yes. The recorder records clicks and cursor moves as a take and plays it back at 0.5× to 4× or as fast as it can. Tap Studio turns a take into steps.</p></details>
+    <details><summary>Does it record what I type?</summary><p>Only if you turn on Record keys too, for one recording at a time. Cadence warns first that everything you type, passwords included, is saved in the recording on your PC.</p></details>
+    <details><summary>Can it start at a set time?</summary><p>Yes. Start later runs a profile after a delay or at a time of day, once or on chosen days, after a 10 second countdown on screen.</p></details>
+  </div>
+  <div class="faq-group" role="group" aria-labelledby="q-yours">
+    <h3 id="q-yours">Profiles and your data</h3>
+    <details><summary>Where are my profiles kept?</summary><p>In <code>%APPDATA%\Cadence</code>, with daily backups beside them. Nothing leaves your PC.</p></details>
+    <details><summary>Can I share a profile?</summary><p>Yes. Export it as a JSON file and import it on another PC. A restored or imported profile never replaces one you have.</p></details>
+    <details><summary>Can it switch profile when a game opens?</summary><p>Yes. A profile can switch on when its app comes to the front, though never during a run.</p></details>
+    <details><summary>Does it need an account or the internet?</summary><p>No. There is no account, no sign-in and no network code.</p></details>
+  </div>
+  <div class="faq-group" role="group" aria-labelledby="q-install">
+    <h3 id="q-install">Installing</h3>
+    <details><summary>Why does Windows warn about the installer?</summary><p>The installer is not code-signed, so SmartScreen warns the first time. Choose More info, then Run anyway. You can check the file's SHA-256 first: see <a href="#install">Install</a>.</p></details>
+    <details><summary>How do I update?</summary><p>Run a newer installer. It offers Update Cadence and keeps your settings and profiles.</p></details>
+    <details><summary>Can I make it smaller or calmer?</summary><p>Yes. The HUD pill and the orb run Cadence from a corner, the interface scale goes from 80 to 150%, and Calm Motion swaps springs for short fades.</p></details>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="deep deep-full" id="releases" aria-labelledby="releases-title">
+  <div class="wrap-wide deep-in">
+    <header class="deep-head" data-reveal><p class="eyebrow">Release notes</p>
+  <h2 id="releases-title">What is in each&nbsp;release</h2>
+  <p class="deep-lede">Releases are published on GitHub with the installer and its checksum.</p></header>
+<div class="rel" role="group" aria-labelledby="r-next">
+  <div class="rel-head">
+    <p class="rel-tag">In the source</p>
+    <h3 id="r-next">Since 0.1.0</h3>
+    <p class="rel-date">Up to <!--rev:short-->, <!--rev:date--></p>
+  </div>
+  <div class="rel-body">
+    <p>This page shows Cadence built from this source. These parts are newer than the 0.1.0 installer, so it does not have them yet.</p>
+    <dl class="specs">
+      <div><dt>Instruments</dt><dd>One machined family for every dial and gauge: ticks and numerals in relief, a weighted needle on a stop pin, a domed crystal and hatched limits.</dd></div>
+      <div><dt>Looks</dt><dd>Dot Matrix and Synth Console.</dd></div>
+      <div><dt>Stage</dt><dd>A report after every run; starred and recent rates; rates typed as counts per period; the rate drawn live on the rate shape's lane, and shapes that drive the groove's tempo; a groove pattern library with saved grooves, Euclidean fill, random roll, rotate, invert, mirror, half and double time.</dd></div>
+      <div><dt>Flow</dt><dd>An If step with an Else lane and a stop step; key down, key up and note steps; any step can be turned off; loops that repeat until a colour shows; waits with a random spread; timed starts.</dd></div>
+      <div><dt>Recorder</dt><dd>Saved recordings in the vault, a stop chip in the bar, and a recorder in the HUD pill with speed and repeat.</dd></div>
+      <div><dt>Spatial</dt><dd>A grid of pins from a drawn rectangle; several pins moved, aligned, spread or scaled together; snapping to a grid.</dd></div>
+      <div><dt>Humanize</dt><dd>Ex-Gaussian and Weibull kinds, a smoothness setting, saved presets, and an A and B comparison.</dd></div>
+      <div><dt>Arena</dt><dd>The click timing analysis, test history and comparison, exports, and bursts of any size and rate.</dd></div>
+      <div><dt>Access</dt><dd>High contrast, reduce transparency, stronger focus rings, larger targets and text, an interface scale and tooltip timing.</dd></div>
+      <div><dt>Everywhere</dt><dd>Tabs in the title bar; a command palette that forgives typos and takes values; toasts that stay until closed, with undo; the run's state on the tray icon; global keys for profiles, the rate, the window and the pill.</dd></div>
+    </dl>
+  </div>
+</div>
+<div class="rel" role="group" aria-labelledby="r-010">
+  <div class="rel-head">
+    <p class="rel-tag rel-tag-on">Latest</p>
+    <h3 id="r-010">0.1.0</h3>
+    <p class="rel-date">21 December 2026</p>
+  </div>
+  <div class="rel-body">
+    <p>The first release: the installer for Cadence, an auto-clicker for 64-bit Windows 10 and 11.</p>
+    <ul class="plain">
+      <li>Download <b>Cadence-Setup.exe</b> and run it. It installs Cadence for everyone on the PC and asks once for administrator rights.</li>
+      <li>The installer is not code-signed, so Windows SmartScreen warns the first time you run it. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
+      <li>Cadence needs no account and no connection. Everything stays on your PC.</li>
+    </ul>
+    <p class="hash"><span>SHA-256</span> <code>69485433048843d8ab3ea0b024ad2a7e8ae13a848b550245663043f8d3817f6b</code></p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/iksamxul/cadence/releases/latest/download/Cadence-Setup.exe" data-press>Download 0.1.0</a>
+      <a class="btn" href="https://github.com/iksamxul/cadence/releases/tag/0.1.0" data-press>On GitHub</a>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
 </main>
 
-<footer class="foot" role="contentinfo">
-  <div class="wrap foot-in">
-    <p class="foot-brand"><svg class="emblem" viewBox="2.5 2.5 19 19" width="18" height="18" aria-hidden="true"><path d="M3.5 3.5h10.5l6.5 6.5H10Z" fill="#179fd4"/><path d="M3.5 3.5L10 10v10.5L3.5 14Z" fill="#6d48d1"/><path class="emblem-gem" d="M16.2 13l3.2 3.2-3.2 3.2-3.2-3.2Z"/></svg> Cadence, made by <a href="https://github.com/iksamxul">iksamxul</a></p>
-    <p>The film is drawn in your browser by this page; the Studio, the looks, the pill and the orb in it are captures of the app, and its figures come from the app's own code. This page sets no cookies and loads nothing from other sites.</p>
-    <p>Set in Geist, Geist Mono and Big Shoulders Display, under the <a href="fonts/OFL-Geist.txt">SIL Open Font License</a>. <a href="https://github.com/iksamxul/cadence">The repository</a>.</p>
-  </div>
-</footer>
+<!--include:foot-->
 </body>
 </html>

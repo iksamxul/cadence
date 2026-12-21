@@ -1,222 +1,933 @@
 {
- "images": [
-  {
-   "name": "studio",
-   "src": "w4/scene-hero.png",
-   "scale": 1.5,
-   "widths": [
-    960,
-    1440,
-    1920
-   ]
-  },
-  {
-   "name": "look-light",
-   "src": "w4/scene-light.png",
-   "scale": 1.5,
-   "widths": [
-    960,
-    1440,
-    1920
-   ]
-  },
-  {
-   "name": "look-liquid",
-   "src": "w4/scene-liquid.png",
-   "scale": 1.5,
-   "widths": [
-    960,
-    1440,
-    1920
-   ]
-  },
-  {
-   "name": "look-sharp",
-   "src": "w4/scene-sharp.png",
-   "scale": 1.5,
-   "widths": [
-    960,
-    1440,
-    1920
-   ]
-  },
-  {
-   "name": "look-brass",
-   "src": "w4/scene-brass.png",
-   "scale": 1.5,
-   "widths": [
-    960,
-    1440,
-    1920
-   ]
-  },
-  {
-   "name": "pill",
-   "src": "w4/compact/pill-dark-firing.png",
-   "scale": 2,
-   "widths": [
-    380,
-    760
-   ]
-  },
-  {
-   "name": "orb",
-   "src": "w4/compact/orb-dark-firing.png",
-   "scale": 2,
-   "widths": [
-    88,
-    176
-   ]
-  },
-  {
-   "name": "launch-poster",
-   "src": "w4/launch/launch/f051.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1440
-   ]
-  },
-  {
-   "name": "poster-ghost",
-   "src": "film/poster-ghost.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
-  },
-  {
-   "name": "poster-0",
-   "src": "film/poster-0.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
-  },
-  {
-   "name": "poster-1",
-   "src": "film/poster-1.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
-  },
-  {
-   "name": "poster-2",
-   "src": "film/poster-2.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
-  },
-  {
-   "name": "poster-3",
-   "src": "film/poster-3.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
-  },
-  {
-   "name": "poster-4",
-   "src": "film/poster-4.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
-  },
-  {
-   "name": "poster-5",
-   "src": "film/poster-5.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
-  },
-  {
-   "name": "poster-6",
-   "src": "film/poster-6.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
-  },
-  {
-   "name": "poster-7",
-   "src": "film/poster-7.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
-  },
-  {
-   "name": "poster-8",
-   "src": "film/poster-8.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
-  },
-  {
-   "name": "poster-9",
-   "src": "film/poster-9.png",
-   "scale": 1,
-   "widths": [
-    720,
-    1280,
-    1920,
-    2560
-   ]
+  "images": [
+    {
+      "name": "studio",
+      "src": "w6/scene-hero.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "look-light",
+      "src": "w6/scene-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "look-liquid",
+      "src": "w6/scene-liquid.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "look-sharp",
+      "src": "w6/scene-sharp.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "look-brass",
+      "src": "w6/scene-brass.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "pill",
+      "src": "w6/compact/pill-dark-firing.png",
+      "scale": 3,
+      "widths": [
+        380,
+        760,
+        1140
+      ]
+    },
+    {
+      "name": "orb",
+      "src": "w6/compact/orb-dark-firing.png",
+      "scale": 3,
+      "widths": [
+        88,
+        176,
+        264
+      ]
+    },
+    {
+      "name": "launch-poster",
+      "src": "w6/launch/f102.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    {
+      "name": "groove",
+      "src": "w6/scene-groove.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "spatial",
+      "src": "w6/scene-spatial.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "flow",
+      "src": "w6/scene-flow.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "humanize",
+      "src": "w6/scene-humanize.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "arena",
+      "src": "w6/scene-arena.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "run",
+      "src": "w6/scene-firing.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "dial-live",
+      "src": "w6/scene-firing.png",
+      "scale": 2,
+      "widths": [
+        560,
+        960,
+        1400,
+        1892
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "tap",
+      "src": "w6/scene-flow.png",
+      "scale": 2,
+      "widths": [
+        720,
+        1100,
+        1640,
+        2206
+      ],
+      "crop": [
+        8,
+        594,
+        1103,
+        472
+      ]
+    },
+    {
+      "name": "track",
+      "src": "w6/scene-flow.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        2400,
+        3378
+      ],
+      "crop": [
+        8,
+        90,
+        1689,
+        243
+      ]
+    },
+    {
+      "name": "poster-ghost",
+      "src": "film/poster-ghost.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "poster-0",
+      "src": "film/poster-0.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "poster-1",
+      "src": "film/poster-1.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "poster-2",
+      "src": "film/poster-2.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "poster-3",
+      "src": "film/poster-3.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "poster-4",
+      "src": "film/poster-4.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "poster-5",
+      "src": "film/poster-5.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "poster-6",
+      "src": "film/poster-6.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "poster-7",
+      "src": "film/poster-7.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "poster-8",
+      "src": "film/poster-8.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "poster-9",
+      "src": "film/poster-9.png",
+      "scale": 1,
+      "widths": [
+        720,
+        1280,
+        1920,
+        2560,
+        3840
+      ]
+    },
+    {
+      "name": "lk-mercury-dark",
+      "src": "w7/scene-look-mercury-dark.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-mercury-light",
+      "src": "w7/scene-look-mercury-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-crystal-dark",
+      "src": "w7/scene-look-crystal-dark.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-crystal-light",
+      "src": "w7/scene-look-crystal-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-tactical-dark",
+      "src": "w7/scene-look-tactical-dark.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-tactical-light",
+      "src": "w7/scene-look-tactical-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-brass-dark",
+      "src": "w7/scene-look-brass-dark.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-brass-light",
+      "src": "w7/scene-look-brass-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-obsidian-dark",
+      "src": "w7/scene-look-obsidian-dark.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-obsidian-light",
+      "src": "w7/scene-look-obsidian-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-aurora-dark",
+      "src": "w7/scene-look-aurora-dark.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-aurora-light",
+      "src": "w7/scene-look-aurora-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-ceramic-dark",
+      "src": "w7/scene-look-ceramic-dark.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-ceramic-light",
+      "src": "w7/scene-look-ceramic-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-dotmatrix-dark",
+      "src": "w7/scene-look-dotmatrix-dark.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-dotmatrix-light",
+      "src": "w7/scene-look-dotmatrix-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-console-dark",
+      "src": "w7/scene-look-console-dark.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-console-light",
+      "src": "w7/scene-look-console-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-custom-dark",
+      "src": "w7/scene-look-custom-dark.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lk-custom-light",
+      "src": "w7/scene-look-custom-light.png",
+      "scale": 2,
+      "widths": [
+        960,
+        1440,
+        1920,
+        2560,
+        3410
+      ]
+    },
+    {
+      "name": "lt-mercury-dark",
+      "src": "w7/scene-look-mercury-dark.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-mercury-light",
+      "src": "w7/scene-look-mercury-light.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-crystal-dark",
+      "src": "w7/scene-look-crystal-dark.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-crystal-light",
+      "src": "w7/scene-look-crystal-light.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-tactical-dark",
+      "src": "w7/scene-look-tactical-dark.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-tactical-light",
+      "src": "w7/scene-look-tactical-light.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-brass-dark",
+      "src": "w7/scene-look-brass-dark.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-brass-light",
+      "src": "w7/scene-look-brass-light.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-obsidian-dark",
+      "src": "w7/scene-look-obsidian-dark.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-obsidian-light",
+      "src": "w7/scene-look-obsidian-light.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-aurora-dark",
+      "src": "w7/scene-look-aurora-dark.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-aurora-light",
+      "src": "w7/scene-look-aurora-light.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-ceramic-dark",
+      "src": "w7/scene-look-ceramic-dark.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-ceramic-light",
+      "src": "w7/scene-look-ceramic-light.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-dotmatrix-dark",
+      "src": "w7/scene-look-dotmatrix-dark.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-dotmatrix-light",
+      "src": "w7/scene-look-dotmatrix-light.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-console-dark",
+      "src": "w7/scene-look-console-dark.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-console-light",
+      "src": "w7/scene-look-console-light.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-custom-dark",
+      "src": "w7/scene-look-custom-dark.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    },
+    {
+      "name": "lt-custom-light",
+      "src": "w7/scene-look-custom-light.png",
+      "scale": 2,
+      "widths": [
+        64,
+        128,
+        192
+      ],
+      "crop": [
+        8,
+        96,
+        946,
+        946
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "name": "launch",
+      "frames": "w6/launch",
+      "fps": 60,
+      "hold": 30,
+      "heights": [
+        1440,
+        2132
+      ],
+      "crf_av1": 24,
+      "crf_h264": 16
+    }
+  ],
+  "og": {
+    "src": "w6/scene-hero.png",
+    "width": 1200,
+    "height": 630,
+    "shotX": 500,
+    "shotY": 64,
+    "shotW": 900,
+    "line": "Clicks at the rate you set, where you set them. For Windows."
   }
- ],
- "videos": [
-  {
-   "name": "launch",
-   "frames": "w4/launch/launch",
-   "fps": 30,
-   "width": 1440,
-   "hold": 6,
-   "bitrate": 2200000,
-   "mime": "video/mp4;codecs=avc1.640028"
-  }
- ],
- "og": {
-  "src": "w5/scene-hero.png",
-  "width": 1200,
-  "height": 630,
-  "shotX": 500,
-  "shotY": 64,
-  "shotW": 900,
-  "line": "Clicks at the rate you set, where you set them. For Windows."
- }
 }

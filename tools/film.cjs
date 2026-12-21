@@ -70,7 +70,7 @@ async function posters() {
   const out = path.resolve(process.env.POSTERS_OUT || path.join(root, '..', '..', 'Klick', 'lab', 'site', 'shots', 'film'));
   fs.mkdirSync(out, { recursive: true });
   for (const shift of [true, false]) {
-    const p = await open(1600, 1000, 1.6, shift ? '?poster=shift' : '?poster');
+    const p = await open(1600, 1000, 2.4, shift ? '?poster=shift' : '?poster');
     // A poster is the stage alone: no words, no bar, no ruler.
     await p.js(`(() => { const s = document.createElement('style'); s.textContent = '.bar, .ch-copy, .hud-ruler, .hud-name, .ch-0 .ch-fig { visibility: hidden !important } .film-canvas { opacity: 1 !important } html { scrollbar-width: none }'; document.head.append(s); return true; })()`);
     for (const k of POSTERS.filter(k => !!k.shift === shift)) {

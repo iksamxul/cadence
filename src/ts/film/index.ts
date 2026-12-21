@@ -60,9 +60,9 @@ export function startFilm(film: HTMLElement, base: string): FilmApi | null {
   const measure = () => {
     L.css = stage.clientWidth;
     L.cssH = stage.clientHeight;
-    // At most 1.5 device pixels per CSS pixel and about 3.7 million pixels in all
-    // (a 2560 by 1440 screen at 1x): past that, sharper costs more than it shows.
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(3.7e6 / Math.max(1, L.css * L.cssH)));
+    // Live: up to 2 device pixels per CSS pixel and about 5 million pixels in all, so a dense screen stays sharp and a
+    // large one stays at 60 fps. A poster is drawn at the full density it is asked for.
+    const dpr = poster ? window.devicePixelRatio || 1 : Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(5e6 / Math.max(1, L.css * L.cssH)));
     L.w = Math.max(1, Math.round(L.css * dpr));
     L.h = Math.max(1, Math.round(L.cssH * dpr));
     L.wide = L.css >= 900 && L.css / L.cssH >= 1.15;

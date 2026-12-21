@@ -1,808 +1,6716 @@
 {
- "dial-still": {
-  "w": 1425,
-  "h": 1425,
-  "css": null,
-  "files": [
+ "studio": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-hero.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
    {
-    "w": 480,
-    "h": 480,
-    "file": "img/dial-still-480.webp",
-    "bytes": 19016
+    "w": 960,
+    "h": 600,
+    "file": "img/studio-960.avif",
+    "bytes": 51753
    },
    {
-    "w": 720,
-    "h": 720,
-    "file": "img/dial-still-720.webp",
-    "bytes": 35262
+    "w": 1440,
+    "h": 900,
+    "file": "img/studio-1440.avif",
+    "bytes": 94692
    },
    {
-    "w": 1080,
-    "h": 1080,
-    "file": "img/dial-still-1080.webp",
-    "bytes": 61084
+    "w": 1920,
+    "h": 1200,
+    "file": "img/studio-1920.avif",
+    "bytes": 140246
    },
    {
-    "w": 1425,
-    "h": 1425,
-    "file": "img/dial-still-1425.webp",
-    "bytes": 92922
+    "w": 2560,
+    "h": 1601,
+    "file": "img/studio-2560.avif",
+    "bytes": 210379
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/studio-3410.avif",
+    "bytes": 294043
    }
   ],
-  "src": "w2/scene-hero.png",
-  "crop": [
-   184,
-   90,
-   950,
-   950
-  ],
-  "scale": 1.5
- },
- "studio": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
-  "files": [
+  "webp": [
    {
     "w": 960,
     "h": 600,
     "file": "img/studio-960.webp",
-    "bytes": 45072
+    "bytes": 53888
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/studio-1440.webp",
-    "bytes": 82242
+    "bytes": 104804
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/studio-1920.webp",
-    "bytes": 115760
+    "bytes": 156616
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/studio-2560.webp",
+    "bytes": 233022
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/studio-3410.webp",
+    "bytes": 359872
    }
   ],
-  "src": "w4/scene-hero.png",
-  "crop": null,
-  "scale": 1.5
- },
- "groove": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/studio-1440.jpg",
+   "bytes": 216611
+  },
   "files": [
    {
     "w": 960,
     "h": 600,
-    "file": "img/groove-960.webp",
-    "bytes": 45778
+    "file": "img/studio-960.webp",
+    "bytes": 53888
    },
    {
     "w": 1440,
     "h": 900,
-    "file": "img/groove-1440.webp",
-    "bytes": 80864
+    "file": "img/studio-1440.webp",
+    "bytes": 104804
    },
    {
     "w": 1920,
     "h": 1200,
-    "file": "img/groove-1920.webp",
-    "bytes": 117188
+    "file": "img/studio-1920.webp",
+    "bytes": 156616
    },
    {
-    "w": 2559,
-    "h": 1599,
-    "file": "img/groove-2559.webp",
-    "bytes": 177018
+    "w": 2560,
+    "h": 1601,
+    "file": "img/studio-2560.webp",
+    "bytes": 233022
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/studio-3410.webp",
+    "bytes": 359872
    }
-  ],
-  "src": "w2/scene-groove.png",
-  "crop": null,
-  "scale": 1.5
- },
- "spatial": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
-  "files": [
-   {
-    "w": 960,
-    "h": 600,
-    "file": "img/spatial-960.webp",
-    "bytes": 47434
-   },
-   {
-    "w": 1440,
-    "h": 900,
-    "file": "img/spatial-1440.webp",
-    "bytes": 86404
-   },
-   {
-    "w": 1920,
-    "h": 1200,
-    "file": "img/spatial-1920.webp",
-    "bytes": 123750
-   },
-   {
-    "w": 2559,
-    "h": 1599,
-    "file": "img/spatial-2559.webp",
-    "bytes": 176022
-   }
-  ],
-  "src": "w2/scene-spatial.png",
-  "crop": null,
-  "scale": 1.5
- },
- "flow": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
-  "files": [
-   {
-    "w": 960,
-    "h": 600,
-    "file": "img/flow-960.webp",
-    "bytes": 36882
-   },
-   {
-    "w": 1440,
-    "h": 900,
-    "file": "img/flow-1440.webp",
-    "bytes": 67604
-   },
-   {
-    "w": 1920,
-    "h": 1200,
-    "file": "img/flow-1920.webp",
-    "bytes": 96326
-   },
-   {
-    "w": 2559,
-    "h": 1599,
-    "file": "img/flow-2559.webp",
-    "bytes": 136550
-   }
-  ],
-  "src": "w2f/scene-flow.png",
-  "crop": null,
-  "scale": 1.5
- },
- "humanize": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
-  "files": [
-   {
-    "w": 960,
-    "h": 600,
-    "file": "img/humanize-960.webp",
-    "bytes": 50934
-   },
-   {
-    "w": 1440,
-    "h": 900,
-    "file": "img/humanize-1440.webp",
-    "bytes": 87138
-   },
-   {
-    "w": 1920,
-    "h": 1200,
-    "file": "img/humanize-1920.webp",
-    "bytes": 129834
-   },
-   {
-    "w": 2559,
-    "h": 1599,
-    "file": "img/humanize-2559.webp",
-    "bytes": 179294
-   }
-  ],
-  "src": "w2/scene-humanize.png",
-  "crop": null,
-  "scale": 1.5
- },
- "run": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
-  "files": [
-   {
-    "w": 960,
-    "h": 600,
-    "file": "img/run-960.webp",
-    "bytes": 46826
-   },
-   {
-    "w": 1440,
-    "h": 900,
-    "file": "img/run-1440.webp",
-    "bytes": 83592
-   },
-   {
-    "w": 1920,
-    "h": 1200,
-    "file": "img/run-1920.webp",
-    "bytes": 127752
-   },
-   {
-    "w": 2559,
-    "h": 1599,
-    "file": "img/run-2559.webp",
-    "bytes": 185064
-   }
-  ],
-  "src": "w2/scene-firing.png",
-  "crop": null,
-  "scale": 1.5
+  ]
  },
  "look-light": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
-  "files": [
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/look-light-960.avif",
+    "bytes": 53839
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-light-1440.avif",
+    "bytes": 99192
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/look-light-1920.avif",
+    "bytes": 147563
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-light-2560.avif",
+    "bytes": 224109
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-light-3410.avif",
+    "bytes": 321063
+   }
+  ],
+  "webp": [
    {
     "w": 960,
     "h": 600,
     "file": "img/look-light-960.webp",
-    "bytes": 45746
+    "bytes": 59444
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/look-light-1440.webp",
-    "bytes": 86196
+    "bytes": 113116
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/look-light-1920.webp",
-    "bytes": 124422
+    "bytes": 171394
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-light-2560.webp",
+    "bytes": 260206
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-light-3410.webp",
+    "bytes": 410670
    }
   ],
-  "src": "w4/scene-light.png",
-  "crop": null,
-  "scale": 1.5
- },
- "look-liquid": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/look-light-1440.jpg",
+   "bytes": 230982
+  },
   "files": [
    {
     "w": 960,
     "h": 600,
+    "file": "img/look-light-960.webp",
+    "bytes": 59444
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-light-1440.webp",
+    "bytes": 113116
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/look-light-1920.webp",
+    "bytes": 171394
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-light-2560.webp",
+    "bytes": 260206
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-light-3410.webp",
+    "bytes": 410670
+   }
+  ]
+ },
+ "look-liquid": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-liquid.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/look-liquid-960.avif",
+    "bytes": 54101
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-liquid-1440.avif",
+    "bytes": 97272
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/look-liquid-1920.avif",
+    "bytes": 143741
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-liquid-2560.avif",
+    "bytes": 210987
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-liquid-3410.avif",
+    "bytes": 306146
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
     "file": "img/look-liquid-960.webp",
-    "bytes": 48844
+    "bytes": 62372
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/look-liquid-1440.webp",
-    "bytes": 87262
+    "bytes": 112720
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/look-liquid-1920.webp",
-    "bytes": 126806
+    "bytes": 166656
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-liquid-2560.webp",
+    "bytes": 241432
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-liquid-3410.webp",
+    "bytes": 354660
    }
   ],
-  "src": "w4/scene-liquid.png",
-  "crop": null,
-  "scale": 1.5
- },
- "look-sharp": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/look-liquid-1440.jpg",
+   "bytes": 240033
+  },
   "files": [
    {
     "w": 960,
     "h": 600,
+    "file": "img/look-liquid-960.webp",
+    "bytes": 62372
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-liquid-1440.webp",
+    "bytes": 112720
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/look-liquid-1920.webp",
+    "bytes": 166656
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-liquid-2560.webp",
+    "bytes": 241432
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-liquid-3410.webp",
+    "bytes": 354660
+   }
+  ]
+ },
+ "look-sharp": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-sharp.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/look-sharp-960.avif",
+    "bytes": 48545
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-sharp-1440.avif",
+    "bytes": 84418
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/look-sharp-1920.avif",
+    "bytes": 121210
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-sharp-2560.avif",
+    "bytes": 179858
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-sharp-3410.avif",
+    "bytes": 223215
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
     "file": "img/look-sharp-960.webp",
-    "bytes": 44666
+    "bytes": 53000
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/look-sharp-1440.webp",
-    "bytes": 77934
+    "bytes": 93558
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/look-sharp-1920.webp",
-    "bytes": 111668
+    "bytes": 134592
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-sharp-2560.webp",
+    "bytes": 193952
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-sharp-3410.webp",
+    "bytes": 279918
    }
   ],
-  "src": "w4/scene-sharp.png",
-  "crop": null,
-  "scale": 1.5
- },
- "look-brass": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/look-sharp-1440.jpg",
+   "bytes": 205868
+  },
   "files": [
    {
     "w": 960,
     "h": 600,
+    "file": "img/look-sharp-960.webp",
+    "bytes": 53000
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-sharp-1440.webp",
+    "bytes": 93558
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/look-sharp-1920.webp",
+    "bytes": 134592
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-sharp-2560.webp",
+    "bytes": 193952
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-sharp-3410.webp",
+    "bytes": 279918
+   }
+  ]
+ },
+ "look-brass": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-brass.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/look-brass-960.avif",
+    "bytes": 57424
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-brass-1440.avif",
+    "bytes": 114530
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/look-brass-1920.avif",
+    "bytes": 176446
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-brass-2560.avif",
+    "bytes": 261781
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-brass-3410.avif",
+    "bytes": 378221
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
     "file": "img/look-brass-960.webp",
-    "bytes": 47678
+    "bytes": 61104
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/look-brass-1440.webp",
-    "bytes": 90904
+    "bytes": 117420
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/look-brass-1920.webp",
-    "bytes": 134806
+    "bytes": 189092
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-brass-2560.webp",
+    "bytes": 296710
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-brass-3410.webp",
+    "bytes": 466208
    }
   ],
-  "src": "w4/scene-brass.png",
-  "crop": null,
-  "scale": 1.5
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/look-brass-1440.jpg",
+   "bytes": 244334
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/look-brass-960.webp",
+    "bytes": 61104
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-brass-1440.webp",
+    "bytes": 117420
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/look-brass-1920.webp",
+    "bytes": 189092
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/look-brass-2560.webp",
+    "bytes": 296710
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/look-brass-3410.webp",
+    "bytes": 466208
+   }
+  ]
  },
  "pill": {
-  "w": 760,
-  "h": 264,
-  "css": null,
-  "files": [
+  "w": 1140,
+  "h": 396,
+  "src": "w6/compact/pill-dark-firing.png",
+  "crop": null,
+  "scale": 3,
+  "avif": [
+   {
+    "w": 380,
+    "h": 132,
+    "file": "img/pill-380.avif",
+    "bytes": 6234
+   },
+   {
+    "w": 760,
+    "h": 264,
+    "file": "img/pill-760.avif",
+    "bytes": 13356
+   },
+   {
+    "w": 1140,
+    "h": 396,
+    "file": "img/pill-1140.avif",
+    "bytes": 16841
+   }
+  ],
+  "webp": [
    {
     "w": 380,
     "h": 132,
     "file": "img/pill-380.webp",
-    "bytes": 6166
+    "bytes": 6470
    },
    {
     "w": 760,
     "h": 264,
     "file": "img/pill-760.webp",
-    "bytes": 11730
+    "bytes": 14108
+   },
+   {
+    "w": 1140,
+    "h": 396,
+    "file": "img/pill-1140.webp",
+    "bytes": 20456
    }
   ],
-  "src": "w4/compact/pill-dark-firing.png",
-  "crop": null,
-  "scale": 2
+  "fallback": {
+   "w": 1140,
+   "h": 396,
+   "file": "img/pill-1140.png",
+   "bytes": 79699
+  },
+  "files": [
+   {
+    "w": 380,
+    "h": 132,
+    "file": "img/pill-380.webp",
+    "bytes": 6470
+   },
+   {
+    "w": 760,
+    "h": 264,
+    "file": "img/pill-760.webp",
+    "bytes": 14108
+   },
+   {
+    "w": 1140,
+    "h": 396,
+    "file": "img/pill-1140.webp",
+    "bytes": 20456
+   }
+  ]
  },
  "orb": {
-  "w": 176,
-  "h": 176,
-  "css": null,
-  "files": [
+  "w": 264,
+  "h": 264,
+  "src": "w6/compact/orb-dark-firing.png",
+  "crop": null,
+  "scale": 3,
+  "avif": [
+   {
+    "w": 88,
+    "h": 88,
+    "file": "img/orb-88.avif",
+    "bytes": 6571
+   },
+   {
+    "w": 176,
+    "h": 176,
+    "file": "img/orb-176.avif",
+    "bytes": 15171
+   },
+   {
+    "w": 264,
+    "h": 264,
+    "file": "img/orb-264.avif",
+    "bytes": 23390
+   }
+  ],
+  "webp": [
    {
     "w": 88,
     "h": 88,
     "file": "img/orb-88.webp",
-    "bytes": 9098
+    "bytes": 7864
    },
    {
     "w": 176,
     "h": 176,
     "file": "img/orb-176.webp",
-    "bytes": 22500
+    "bytes": 23198
+   },
+   {
+    "w": 264,
+    "h": 264,
+    "file": "img/orb-264.webp",
+    "bytes": 37942
    }
   ],
-  "src": "w4/compact/orb-dark-firing.png",
-  "crop": null,
-  "scale": 2
- },
- "launch-poster": {
-  "w": 2559,
-  "h": 1599,
-  "css": null,
+  "fallback": {
+   "w": 264,
+   "h": 264,
+   "file": "img/orb-264.png",
+   "bytes": 72742
+  },
   "files": [
    {
-    "w": 720,
-    "h": 450,
-    "file": "img/launch-poster-720.webp",
-    "bytes": 30236
+    "w": 88,
+    "h": 88,
+    "file": "img/orb-88.webp",
+    "bytes": 7864
+   },
+   {
+    "w": 176,
+    "h": 176,
+    "file": "img/orb-176.webp",
+    "bytes": 23198
+   },
+   {
+    "w": 264,
+    "h": 264,
+    "file": "img/orb-264.webp",
+    "bytes": 37942
+   }
+  ]
+ },
+ "launch-poster": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/launch/f102.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/launch-poster-960.avif",
+    "bytes": 52496
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/launch-poster-1440.avif",
+    "bytes": 95871
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/launch-poster-1920.avif",
+    "bytes": 142489
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/launch-poster-2560.avif",
+    "bytes": 214128
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/launch-poster-960.webp",
+    "bytes": 54620
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/launch-poster-1440.webp",
-    "bytes": 82774
+    "bytes": 105106
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/launch-poster-1920.webp",
+    "bytes": 157594
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/launch-poster-2560.webp",
+    "bytes": 234716
    }
   ],
-  "src": "w4/launch/launch/f051.png",
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/launch-poster-1440.jpg",
+   "bytes": 218929
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/launch-poster-960.webp",
+    "bytes": 54620
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/launch-poster-1440.webp",
+    "bytes": 105106
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/launch-poster-1920.webp",
+    "bytes": 157594
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/launch-poster-2560.webp",
+    "bytes": 234716
+   }
+  ]
+ },
+ "groove": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-groove.png",
   "crop": null,
-  "scale": 1
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/groove-960.avif",
+    "bytes": 52596
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/groove-1440.avif",
+    "bytes": 96456
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/groove-1920.avif",
+    "bytes": 142614
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/groove-2560.avif",
+    "bytes": 213181
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/groove-3410.avif",
+    "bytes": 297075
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/groove-960.webp",
+    "bytes": 55286
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/groove-1440.webp",
+    "bytes": 106322
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/groove-1920.webp",
+    "bytes": 159262
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/groove-2560.webp",
+    "bytes": 236236
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/groove-3410.webp",
+    "bytes": 362812
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/groove-1440.jpg",
+   "bytes": 219757
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/groove-960.webp",
+    "bytes": 55286
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/groove-1440.webp",
+    "bytes": 106322
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/groove-1920.webp",
+    "bytes": 159262
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/groove-2560.webp",
+    "bytes": 236236
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/groove-3410.webp",
+    "bytes": 362812
+   }
+  ]
  },
- "launch": {
-  "w": 1440,
-  "h": 900,
-  "fps": 30,
-  "frames": 58,
-  "ms": 1933,
-  "file": "img/launch-1440.mp4",
-  "bytes": 733696,
-  "mime": "video/mp4"
+ "spatial": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-spatial.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/spatial-960.avif",
+    "bytes": 55356
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/spatial-1440.avif",
+    "bytes": 98941
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/spatial-1920.avif",
+    "bytes": 145359
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/spatial-2560.avif",
+    "bytes": 204011
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/spatial-3410.avif",
+    "bytes": 254110
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/spatial-960.webp",
+    "bytes": 56578
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/spatial-1440.webp",
+    "bytes": 100432
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/spatial-1920.webp",
+    "bytes": 149246
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/spatial-2560.webp",
+    "bytes": 214766
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/spatial-3410.webp",
+    "bytes": 311064
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/spatial-1440.jpg",
+   "bytes": 225823
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/spatial-960.webp",
+    "bytes": 56578
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/spatial-1440.webp",
+    "bytes": 100432
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/spatial-1920.webp",
+    "bytes": 149246
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/spatial-2560.webp",
+    "bytes": 214766
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/spatial-3410.webp",
+    "bytes": 311064
+   }
+  ]
  },
- "og": {
-  "w": 1200,
-  "h": 630,
-  "file": "og.jpg",
-  "bytes": 71719,
-  "src": "w5/scene-hero.png"
+ "flow": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-flow.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/flow-960.avif",
+    "bytes": 58738
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/flow-1440.avif",
+    "bytes": 107589
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/flow-1920.avif",
+    "bytes": 159223
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/flow-2560.avif",
+    "bytes": 223494
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/flow-3410.avif",
+    "bytes": 265914
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/flow-960.webp",
+    "bytes": 61796
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/flow-1440.webp",
+    "bytes": 110520
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/flow-1920.webp",
+    "bytes": 163142
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/flow-2560.webp",
+    "bytes": 236560
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/flow-3410.webp",
+    "bytes": 333018
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/flow-1440.jpg",
+   "bytes": 243581
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/flow-960.webp",
+    "bytes": 61796
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/flow-1440.webp",
+    "bytes": 110520
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/flow-1920.webp",
+    "bytes": 163142
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/flow-2560.webp",
+    "bytes": 236560
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/flow-3410.webp",
+    "bytes": 333018
+   }
+  ]
+ },
+ "humanize": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-humanize.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/humanize-960.avif",
+    "bytes": 57393
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/humanize-1440.avif",
+    "bytes": 105118
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/humanize-1920.avif",
+    "bytes": 152893
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/humanize-2560.avif",
+    "bytes": 214724
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/humanize-3410.avif",
+    "bytes": 268017
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/humanize-960.webp",
+    "bytes": 60504
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/humanize-1440.webp",
+    "bytes": 118526
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/humanize-1920.webp",
+    "bytes": 186146
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/humanize-2560.webp",
+    "bytes": 260348
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/humanize-3410.webp",
+    "bytes": 377764
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/humanize-1440.jpg",
+   "bytes": 248925
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/humanize-960.webp",
+    "bytes": 60504
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/humanize-1440.webp",
+    "bytes": 118526
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/humanize-1920.webp",
+    "bytes": 186146
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/humanize-2560.webp",
+    "bytes": 260348
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/humanize-3410.webp",
+    "bytes": 377764
+   }
+  ]
+ },
+ "arena": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-arena.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/arena-960.avif",
+    "bytes": 38389
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/arena-1440.avif",
+    "bytes": 67458
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/arena-1920.avif",
+    "bytes": 99238
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/arena-2560.avif",
+    "bytes": 143333
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/arena-3410.avif",
+    "bytes": 188837
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/arena-960.webp",
+    "bytes": 39072
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/arena-1440.webp",
+    "bytes": 70102
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/arena-1920.webp",
+    "bytes": 102322
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/arena-2560.webp",
+    "bytes": 151242
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/arena-3410.webp",
+    "bytes": 225744
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/arena-1440.jpg",
+   "bytes": 180451
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/arena-960.webp",
+    "bytes": 39072
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/arena-1440.webp",
+    "bytes": 70102
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/arena-1920.webp",
+    "bytes": 102322
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/arena-2560.webp",
+    "bytes": 151242
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/arena-3410.webp",
+    "bytes": 225744
+   }
+  ]
+ },
+ "run": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w6/scene-firing.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/run-960.avif",
+    "bytes": 53385
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/run-1440.avif",
+    "bytes": 98114
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/run-1920.avif",
+    "bytes": 145183
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/run-2560.avif",
+    "bytes": 217206
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/run-3410.avif",
+    "bytes": 299792
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/run-960.webp",
+    "bytes": 57954
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/run-1440.webp",
+    "bytes": 108168
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/run-1920.webp",
+    "bytes": 162398
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/run-2560.webp",
+    "bytes": 240824
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/run-3410.webp",
+    "bytes": 369950
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/run-1440.jpg",
+   "bytes": 225297
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/run-960.webp",
+    "bytes": 57954
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/run-1440.webp",
+    "bytes": 108168
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/run-1920.webp",
+    "bytes": 162398
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/run-2560.webp",
+    "bytes": 240824
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/run-3410.webp",
+    "bytes": 369950
+   }
+  ]
+ },
+ "dial-live": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w6/scene-firing.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 560,
+    "h": 560,
+    "file": "img/dial-live-560.avif",
+    "bytes": 28434
+   },
+   {
+    "w": 960,
+    "h": 960,
+    "file": "img/dial-live-960.avif",
+    "bytes": 63303
+   },
+   {
+    "w": 1400,
+    "h": 1400,
+    "file": "img/dial-live-1400.avif",
+    "bytes": 109167
+   },
+   {
+    "w": 1892,
+    "h": 1892,
+    "file": "img/dial-live-1892.avif",
+    "bytes": 170674
+   }
+  ],
+  "webp": [
+   {
+    "w": 560,
+    "h": 560,
+    "file": "img/dial-live-560.webp",
+    "bytes": 31682
+   },
+   {
+    "w": 960,
+    "h": 960,
+    "file": "img/dial-live-960.webp",
+    "bytes": 76134
+   },
+   {
+    "w": 1400,
+    "h": 1400,
+    "file": "img/dial-live-1400.webp",
+    "bytes": 132238
+   },
+   {
+    "w": 1892,
+    "h": 1892,
+    "file": "img/dial-live-1892.webp",
+    "bytes": 217712
+   }
+  ],
+  "fallback": {
+   "w": 1400,
+   "h": 1400,
+   "file": "img/dial-live-1400.jpg",
+   "bytes": 287803
+  },
+  "files": [
+   {
+    "w": 560,
+    "h": 560,
+    "file": "img/dial-live-560.webp",
+    "bytes": 31682
+   },
+   {
+    "w": 960,
+    "h": 960,
+    "file": "img/dial-live-960.webp",
+    "bytes": 76134
+   },
+   {
+    "w": 1400,
+    "h": 1400,
+    "file": "img/dial-live-1400.webp",
+    "bytes": 132238
+   },
+   {
+    "w": 1892,
+    "h": 1892,
+    "file": "img/dial-live-1892.webp",
+    "bytes": 217712
+   }
+  ]
+ },
+ "tap": {
+  "w": 2206,
+  "h": 944,
+  "src": "w6/scene-flow.png",
+  "crop": [
+   8,
+   594,
+   1103,
+   472
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 720,
+    "h": 308,
+    "file": "img/tap-720.avif",
+    "bytes": 16088
+   },
+   {
+    "w": 1100,
+    "h": 471,
+    "file": "img/tap-1100.avif",
+    "bytes": 28952
+   },
+   {
+    "w": 1640,
+    "h": 702,
+    "file": "img/tap-1640.avif",
+    "bytes": 48198
+   },
+   {
+    "w": 2206,
+    "h": 944,
+    "file": "img/tap-2206.avif",
+    "bytes": 54741
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 308,
+    "file": "img/tap-720.webp",
+    "bytes": 16502
+   },
+   {
+    "w": 1100,
+    "h": 471,
+    "file": "img/tap-1100.webp",
+    "bytes": 30006
+   },
+   {
+    "w": 1640,
+    "h": 702,
+    "file": "img/tap-1640.webp",
+    "bytes": 51228
+   },
+   {
+    "w": 2206,
+    "h": 944,
+    "file": "img/tap-2206.webp",
+    "bytes": 71500
+   }
+  ],
+  "fallback": {
+   "w": 1640,
+   "h": 702,
+   "file": "img/tap-1640.jpg",
+   "bytes": 133013
+  },
+  "files": [
+   {
+    "w": 720,
+    "h": 308,
+    "file": "img/tap-720.webp",
+    "bytes": 16502
+   },
+   {
+    "w": 1100,
+    "h": 471,
+    "file": "img/tap-1100.webp",
+    "bytes": 30006
+   },
+   {
+    "w": 1640,
+    "h": 702,
+    "file": "img/tap-1640.webp",
+    "bytes": 51228
+   },
+   {
+    "w": 2206,
+    "h": 944,
+    "file": "img/tap-2206.webp",
+    "bytes": 71500
+   }
+  ]
+ },
+ "track": {
+  "w": 3378,
+  "h": 486,
+  "src": "w6/scene-flow.png",
+  "crop": [
+   8,
+   90,
+   1689,
+   243
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 138,
+    "file": "img/track-960.avif",
+    "bytes": 16408
+   },
+   {
+    "w": 1440,
+    "h": 207,
+    "file": "img/track-1440.avif",
+    "bytes": 30088
+   },
+   {
+    "w": 2400,
+    "h": 345,
+    "file": "img/track-2400.avif",
+    "bytes": 57790
+   },
+   {
+    "w": 3378,
+    "h": 486,
+    "file": "img/track-3378.avif",
+    "bytes": 71024
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 138,
+    "file": "img/track-960.webp",
+    "bytes": 18328
+   },
+   {
+    "w": 1440,
+    "h": 207,
+    "file": "img/track-1440.webp",
+    "bytes": 31490
+   },
+   {
+    "w": 2400,
+    "h": 345,
+    "file": "img/track-2400.webp",
+    "bytes": 59904
+   },
+   {
+    "w": 3378,
+    "h": 486,
+    "file": "img/track-3378.webp",
+    "bytes": 88272
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 207,
+   "file": "img/track-1440.jpg",
+   "bytes": 66409
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 138,
+    "file": "img/track-960.webp",
+    "bytes": 18328
+   },
+   {
+    "w": 1440,
+    "h": 207,
+    "file": "img/track-1440.webp",
+    "bytes": 31490
+   },
+   {
+    "w": 2400,
+    "h": 345,
+    "file": "img/track-2400.webp",
+    "bytes": 59904
+   },
+   {
+    "w": 3378,
+    "h": 486,
+    "file": "img/track-3378.webp",
+    "bytes": 88272
+   }
+  ]
  },
  "poster-ghost": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
-  "files": [
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-ghost.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-ghost-720.avif",
+    "bytes": 7713
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-ghost-1280.avif",
+    "bytes": 20876
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-ghost-1920.avif",
+    "bytes": 34631
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-ghost-2560.avif",
+    "bytes": 50228
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-ghost-3840.avif",
+    "bytes": 72888
+   }
+  ],
+  "webp": [
    {
     "w": 720,
     "h": 450,
     "file": "img/poster-ghost-720.webp",
-    "bytes": 5216
+    "bytes": 8030
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-ghost-1280.webp",
-    "bytes": 14458
+    "bytes": 24322
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-ghost-1920.webp",
-    "bytes": 29416
+    "bytes": 47380
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-ghost-2560.webp",
-    "bytes": 42598
+    "bytes": 71902
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-ghost-3840.webp",
+    "bytes": 115372
    }
   ],
-  "src": "film/poster-ghost.png",
-  "crop": null,
-  "scale": 1
- },
- "poster-0": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-ghost-1280.jpg",
+   "bytes": 68143
+  },
   "files": [
    {
     "w": 720,
     "h": 450,
+    "file": "img/poster-ghost-720.webp",
+    "bytes": 8030
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-ghost-1280.webp",
+    "bytes": 24322
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-ghost-1920.webp",
+    "bytes": 47380
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-ghost-2560.webp",
+    "bytes": 71902
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-ghost-3840.webp",
+    "bytes": 115372
+   }
+  ]
+ },
+ "poster-0": {
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-0.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-0-720.avif",
+    "bytes": 20540
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-0-1280.avif",
+    "bytes": 47224
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-0-1920.avif",
+    "bytes": 76628
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-0-2560.avif",
+    "bytes": 109003
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-0-3840.avif",
+    "bytes": 156272
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 450,
     "file": "img/poster-0-720.webp",
-    "bytes": 22082
+    "bytes": 28906
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-0-1280.webp",
-    "bytes": 53534
+    "bytes": 72274
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-0-1920.webp",
-    "bytes": 92478
+    "bytes": 125828
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-0-2560.webp",
-    "bytes": 129446
+    "bytes": 181978
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-0-3840.webp",
+    "bytes": 310900
    }
   ],
-  "src": "film/poster-0.png",
-  "crop": null,
-  "scale": 1
- },
- "poster-1": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-0-1280.jpg",
+   "bytes": 167669
+  },
   "files": [
    {
     "w": 720,
     "h": 450,
+    "file": "img/poster-0-720.webp",
+    "bytes": 28906
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-0-1280.webp",
+    "bytes": 72274
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-0-1920.webp",
+    "bytes": 125828
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-0-2560.webp",
+    "bytes": 181978
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-0-3840.webp",
+    "bytes": 310900
+   }
+  ]
+ },
+ "poster-1": {
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-1.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-1-720.avif",
+    "bytes": 15751
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-1-1280.avif",
+    "bytes": 36022
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-1-1920.avif",
+    "bytes": 59644
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-1-2560.avif",
+    "bytes": 84783
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-1-3840.avif",
+    "bytes": 132552
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 450,
     "file": "img/poster-1-720.webp",
-    "bytes": 12594
+    "bytes": 16916
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-1-1280.webp",
-    "bytes": 29124
+    "bytes": 40134
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-1-1920.webp",
-    "bytes": 49718
+    "bytes": 70008
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-1-2560.webp",
-    "bytes": 70812
+    "bytes": 99974
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-1-3840.webp",
+    "bytes": 165172
    }
   ],
-  "src": "film/poster-1.png",
-  "crop": null,
-  "scale": 1
- },
- "poster-2": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-1-1280.jpg",
+   "bytes": 90241
+  },
   "files": [
    {
     "w": 720,
     "h": 450,
+    "file": "img/poster-1-720.webp",
+    "bytes": 16916
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-1-1280.webp",
+    "bytes": 40134
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-1-1920.webp",
+    "bytes": 70008
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-1-2560.webp",
+    "bytes": 99974
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-1-3840.webp",
+    "bytes": 165172
+   }
+  ]
+ },
+ "poster-2": {
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-2.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-2-720.avif",
+    "bytes": 15314
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-2-1280.avif",
+    "bytes": 32362
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-2-1920.avif",
+    "bytes": 53032
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-2-2560.avif",
+    "bytes": 78594
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-2-3840.avif",
+    "bytes": 125610
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 450,
     "file": "img/poster-2-720.webp",
-    "bytes": 14030
+    "bytes": 18298
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-2-1280.webp",
-    "bytes": 30166
+    "bytes": 39550
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-2-1920.webp",
-    "bytes": 50352
+    "bytes": 67454
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-2-2560.webp",
-    "bytes": 70314
+    "bytes": 99618
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-2-3840.webp",
+    "bytes": 161878
    }
   ],
-  "src": "film/poster-2.png",
-  "crop": null,
-  "scale": 1
- },
- "poster-3": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-2-1280.jpg",
+   "bytes": 93443
+  },
   "files": [
    {
     "w": 720,
     "h": 450,
+    "file": "img/poster-2-720.webp",
+    "bytes": 18298
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-2-1280.webp",
+    "bytes": 39550
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-2-1920.webp",
+    "bytes": 67454
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-2-2560.webp",
+    "bytes": 99618
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-2-3840.webp",
+    "bytes": 161878
+   }
+  ]
+ },
+ "poster-3": {
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-3.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-3-720.avif",
+    "bytes": 14925
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-3-1280.avif",
+    "bytes": 33478
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-3-1920.avif",
+    "bytes": 53600
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-3-2560.avif",
+    "bytes": 77021
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-3-3840.avif",
+    "bytes": 92655
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 450,
     "file": "img/poster-3-720.webp",
-    "bytes": 11376
+    "bytes": 15764
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-3-1280.webp",
-    "bytes": 28810
+    "bytes": 40296
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-3-1920.webp",
-    "bytes": 50682
+    "bytes": 73422
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-3-2560.webp",
-    "bytes": 72384
+    "bytes": 108096
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-3-3840.webp",
+    "bytes": 178138
    }
   ],
-  "src": "film/poster-3.png",
-  "crop": null,
-  "scale": 1
- },
- "poster-4": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-3-1280.jpg",
+   "bytes": 92408
+  },
   "files": [
    {
     "w": 720,
     "h": 450,
+    "file": "img/poster-3-720.webp",
+    "bytes": 15764
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-3-1280.webp",
+    "bytes": 40296
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-3-1920.webp",
+    "bytes": 73422
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-3-2560.webp",
+    "bytes": 108096
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-3-3840.webp",
+    "bytes": 178138
+   }
+  ]
+ },
+ "poster-4": {
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-4.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-4-720.avif",
+    "bytes": 20587
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-4-1280.avif",
+    "bytes": 48781
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-4-1920.avif",
+    "bytes": 77936
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-4-2560.avif",
+    "bytes": 104493
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-4-3840.avif",
+    "bytes": 135011
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 450,
     "file": "img/poster-4-720.webp",
-    "bytes": 14580
+    "bytes": 20748
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-4-1280.webp",
-    "bytes": 38270
+    "bytes": 55176
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-4-1920.webp",
-    "bytes": 63550
+    "bytes": 95406
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-4-2560.webp",
-    "bytes": 87610
+    "bytes": 133752
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-4-3840.webp",
+    "bytes": 222748
    }
   ],
-  "src": "film/poster-4.png",
-  "crop": null,
-  "scale": 1
- },
- "poster-5": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-4-1280.jpg",
+   "bytes": 114474
+  },
   "files": [
    {
     "w": 720,
     "h": 450,
+    "file": "img/poster-4-720.webp",
+    "bytes": 20748
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-4-1280.webp",
+    "bytes": 55176
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-4-1920.webp",
+    "bytes": 95406
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-4-2560.webp",
+    "bytes": 133752
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-4-3840.webp",
+    "bytes": 222748
+   }
+  ]
+ },
+ "poster-5": {
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-5.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-5-720.avif",
+    "bytes": 15449
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-5-1280.avif",
+    "bytes": 36434
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-5-1920.avif",
+    "bytes": 60623
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-5-2560.avif",
+    "bytes": 86292
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-5-3840.avif",
+    "bytes": 144653
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 450,
     "file": "img/poster-5-720.webp",
-    "bytes": 11428
+    "bytes": 15204
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-5-1280.webp",
-    "bytes": 29176
+    "bytes": 40888
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-5-1920.webp",
-    "bytes": 51444
+    "bytes": 74880
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-5-2560.webp",
-    "bytes": 73188
+    "bytes": 108212
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-5-3840.webp",
+    "bytes": 182076
    }
   ],
-  "src": "film/poster-5.png",
-  "crop": null,
-  "scale": 1
- },
- "poster-6": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-5-1280.jpg",
+   "bytes": 88945
+  },
   "files": [
    {
     "w": 720,
     "h": 450,
+    "file": "img/poster-5-720.webp",
+    "bytes": 15204
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-5-1280.webp",
+    "bytes": 40888
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-5-1920.webp",
+    "bytes": 74880
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-5-2560.webp",
+    "bytes": 108212
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-5-3840.webp",
+    "bytes": 182076
+   }
+  ]
+ },
+ "poster-6": {
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-6.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-6-720.avif",
+    "bytes": 16690
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-6-1280.avif",
+    "bytes": 39378
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-6-1920.avif",
+    "bytes": 70373
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-6-2560.avif",
+    "bytes": 105827
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-6-3840.avif",
+    "bytes": 179825
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 450,
     "file": "img/poster-6-720.webp",
-    "bytes": 12054
+    "bytes": 16014
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-6-1280.webp",
-    "bytes": 27138
+    "bytes": 39156
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-6-1920.webp",
-    "bytes": 47162
+    "bytes": 71224
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-6-2560.webp",
-    "bytes": 65010
+    "bytes": 105660
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-6-3840.webp",
+    "bytes": 173992
    }
   ],
-  "src": "film/poster-6.png",
-  "crop": null,
-  "scale": 1
- },
- "poster-7": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-6-1280.jpg",
+   "bytes": 93211
+  },
   "files": [
    {
     "w": 720,
     "h": 450,
+    "file": "img/poster-6-720.webp",
+    "bytes": 16014
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-6-1280.webp",
+    "bytes": 39156
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-6-1920.webp",
+    "bytes": 71224
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-6-2560.webp",
+    "bytes": 105660
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-6-3840.webp",
+    "bytes": 173992
+   }
+  ]
+ },
+ "poster-7": {
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-7.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-7-720.avif",
+    "bytes": 17523
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-7-1280.avif",
+    "bytes": 41529
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-7-1920.avif",
+    "bytes": 72928
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-7-2560.avif",
+    "bytes": 108925
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-7-3840.avif",
+    "bytes": 183296
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 450,
     "file": "img/poster-7-720.webp",
-    "bytes": 13376
+    "bytes": 17898
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-7-1280.webp",
-    "bytes": 31228
+    "bytes": 44276
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-7-1920.webp",
-    "bytes": 53702
+    "bytes": 79738
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-7-2560.webp",
-    "bytes": 72928
+    "bytes": 116566
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-7-3840.webp",
+    "bytes": 187670
    }
   ],
-  "src": "film/poster-7.png",
-  "crop": null,
-  "scale": 1
- },
- "poster-8": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-7-1280.jpg",
+   "bytes": 102083
+  },
   "files": [
    {
     "w": 720,
     "h": 450,
+    "file": "img/poster-7-720.webp",
+    "bytes": 17898
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-7-1280.webp",
+    "bytes": 44276
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-7-1920.webp",
+    "bytes": 79738
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-7-2560.webp",
+    "bytes": 116566
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-7-3840.webp",
+    "bytes": 187670
+   }
+  ]
+ },
+ "poster-8": {
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-8.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-8-720.avif",
+    "bytes": 12586
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-8-1280.avif",
+    "bytes": 30493
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-8-1920.avif",
+    "bytes": 52150
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-8-2560.avif",
+    "bytes": 77213
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-8-3840.avif",
+    "bytes": 128487
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 450,
     "file": "img/poster-8-720.webp",
-    "bytes": 8876
+    "bytes": 11648
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-8-1280.webp",
-    "bytes": 20718
+    "bytes": 29382
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-8-1920.webp",
-    "bytes": 36088
+    "bytes": 53122
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-8-2560.webp",
-    "bytes": 50692
+    "bytes": 79756
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-8-3840.webp",
+    "bytes": 128598
    }
   ],
-  "src": "film/poster-8.png",
-  "crop": null,
-  "scale": 1
- },
- "poster-9": {
-  "w": 2560,
-  "h": 1600,
-  "css": null,
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-8-1280.jpg",
+   "bytes": 76700
+  },
   "files": [
    {
     "w": 720,
     "h": 450,
+    "file": "img/poster-8-720.webp",
+    "bytes": 11648
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-8-1280.webp",
+    "bytes": 29382
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-8-1920.webp",
+    "bytes": 53122
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-8-2560.webp",
+    "bytes": 79756
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-8-3840.webp",
+    "bytes": 128598
+   }
+  ]
+ },
+ "poster-9": {
+  "w": 3840,
+  "h": 2400,
+  "src": "film/poster-9.png",
+  "crop": null,
+  "scale": 1,
+  "avif": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-9-720.avif",
+    "bytes": 16760
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-9-1280.avif",
+    "bytes": 38428
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-9-1920.avif",
+    "bytes": 64472
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-9-2560.avif",
+    "bytes": 92734
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-9-3840.avif",
+    "bytes": 159573
+   }
+  ],
+  "webp": [
+   {
+    "w": 720,
+    "h": 450,
     "file": "img/poster-9-720.webp",
-    "bytes": 11850
+    "bytes": 16080
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-9-1280.webp",
-    "bytes": 28426
+    "bytes": 40724
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-9-1920.webp",
-    "bytes": 49302
+    "bytes": 73066
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-9-2560.webp",
-    "bytes": 69284
+    "bytes": 105514
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-9-3840.webp",
+    "bytes": 176588
    }
   ],
-  "src": "film/poster-9.png",
+  "fallback": {
+   "w": 1280,
+   "h": 800,
+   "file": "img/poster-9-1280.jpg",
+   "bytes": 93394
+  },
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-9-720.webp",
+    "bytes": 16080
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-9-1280.webp",
+    "bytes": 40724
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-9-1920.webp",
+    "bytes": 73066
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-9-2560.webp",
+    "bytes": 105514
+   },
+   {
+    "w": 3840,
+    "h": 2400,
+    "file": "img/poster-9-3840.webp",
+    "bytes": 176588
+   }
+  ]
+ },
+ "lk-mercury-dark": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-mercury-dark.png",
   "crop": null,
-  "scale": 1
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-mercury-dark-960.avif",
+    "bytes": 51725
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-mercury-dark-1440.avif",
+    "bytes": 94587
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-mercury-dark-1920.avif",
+    "bytes": 140359
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-mercury-dark-2560.avif",
+    "bytes": 211457
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-mercury-dark-3410.avif",
+    "bytes": 293655
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-mercury-dark-960.webp",
+    "bytes": 53900
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-mercury-dark-1440.webp",
+    "bytes": 104464
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-mercury-dark-1920.webp",
+    "bytes": 156248
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-mercury-dark-2560.webp",
+    "bytes": 233198
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-mercury-dark-3410.webp",
+    "bytes": 360728
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-mercury-dark-1440.jpg",
+   "bytes": 216682
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-mercury-dark-960.webp",
+    "bytes": 53900
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-mercury-dark-1440.webp",
+    "bytes": 104464
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-mercury-dark-1920.webp",
+    "bytes": 156248
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-mercury-dark-2560.webp",
+    "bytes": 233198
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-mercury-dark-3410.webp",
+    "bytes": 360728
+   }
+  ]
+ },
+ "lk-mercury-light": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-mercury-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-mercury-light-960.avif",
+    "bytes": 51722
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-mercury-light-1440.avif",
+    "bytes": 95016
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-mercury-light-1920.avif",
+    "bytes": 141269
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-mercury-light-2560.avif",
+    "bytes": 216019
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-mercury-light-3410.avif",
+    "bytes": 314372
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-mercury-light-960.webp",
+    "bytes": 56750
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-mercury-light-1440.webp",
+    "bytes": 108720
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-mercury-light-1920.webp",
+    "bytes": 164464
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-mercury-light-2560.webp",
+    "bytes": 250126
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-mercury-light-3410.webp",
+    "bytes": 398342
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-mercury-light-1440.jpg",
+   "bytes": 221888
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-mercury-light-960.webp",
+    "bytes": 56750
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-mercury-light-1440.webp",
+    "bytes": 108720
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-mercury-light-1920.webp",
+    "bytes": 164464
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-mercury-light-2560.webp",
+    "bytes": 250126
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-mercury-light-3410.webp",
+    "bytes": 398342
+   }
+  ]
+ },
+ "lk-crystal-dark": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-crystal-dark.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-crystal-dark-960.avif",
+    "bytes": 52145
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-crystal-dark-1440.avif",
+    "bytes": 93875
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-crystal-dark-1920.avif",
+    "bytes": 138355
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-crystal-dark-2560.avif",
+    "bytes": 203500
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-crystal-dark-3410.avif",
+    "bytes": 292200
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-crystal-dark-960.webp",
+    "bytes": 59180
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-crystal-dark-1440.webp",
+    "bytes": 108540
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-crystal-dark-1920.webp",
+    "bytes": 160242
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-crystal-dark-2560.webp",
+    "bytes": 232658
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-crystal-dark-3410.webp",
+    "bytes": 345030
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-crystal-dark-1440.jpg",
+   "bytes": 232146
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-crystal-dark-960.webp",
+    "bytes": 59180
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-crystal-dark-1440.webp",
+    "bytes": 108540
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-crystal-dark-1920.webp",
+    "bytes": 160242
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-crystal-dark-2560.webp",
+    "bytes": 232658
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-crystal-dark-3410.webp",
+    "bytes": 345030
+   }
+  ]
+ },
+ "lk-crystal-light": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-crystal-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-crystal-light-960.avif",
+    "bytes": 48079
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-crystal-light-1440.avif",
+    "bytes": 87682
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-crystal-light-1920.avif",
+    "bytes": 130668
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-crystal-light-2560.avif",
+    "bytes": 194299
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-crystal-light-3410.avif",
+    "bytes": 276286
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-crystal-light-960.webp",
+    "bytes": 52888
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-crystal-light-1440.webp",
+    "bytes": 99656
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-crystal-light-1920.webp",
+    "bytes": 149122
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-crystal-light-2560.webp",
+    "bytes": 219878
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-crystal-light-3410.webp",
+    "bytes": 335756
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-crystal-light-1440.jpg",
+   "bytes": 215721
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-crystal-light-960.webp",
+    "bytes": 52888
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-crystal-light-1440.webp",
+    "bytes": 99656
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-crystal-light-1920.webp",
+    "bytes": 149122
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-crystal-light-2560.webp",
+    "bytes": 219878
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-crystal-light-3410.webp",
+    "bytes": 335756
+   }
+  ]
+ },
+ "lk-tactical-dark": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-tactical-dark.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-tactical-dark-960.avif",
+    "bytes": 46626
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-tactical-dark-1440.avif",
+    "bytes": 81460
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-tactical-dark-1920.avif",
+    "bytes": 117831
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-tactical-dark-2560.avif",
+    "bytes": 174927
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-tactical-dark-3410.avif",
+    "bytes": 219743
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-tactical-dark-960.webp",
+    "bytes": 50912
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-tactical-dark-1440.webp",
+    "bytes": 89886
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-tactical-dark-1920.webp",
+    "bytes": 128910
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-tactical-dark-2560.webp",
+    "bytes": 188648
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-tactical-dark-3410.webp",
+    "bytes": 272036
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-tactical-dark-1440.jpg",
+   "bytes": 199622
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-tactical-dark-960.webp",
+    "bytes": 50912
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-tactical-dark-1440.webp",
+    "bytes": 89886
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-tactical-dark-1920.webp",
+    "bytes": 128910
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-tactical-dark-2560.webp",
+    "bytes": 188648
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-tactical-dark-3410.webp",
+    "bytes": 272036
+   }
+  ]
+ },
+ "lk-tactical-light": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-tactical-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-tactical-light-960.avif",
+    "bytes": 46504
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-tactical-light-1440.avif",
+    "bytes": 81699
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-tactical-light-1920.avif",
+    "bytes": 118681
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-tactical-light-2560.avif",
+    "bytes": 179057
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-tactical-light-3410.avif",
+    "bytes": 231235
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-tactical-light-960.webp",
+    "bytes": 52706
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-tactical-light-1440.webp",
+    "bytes": 92940
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-tactical-light-1920.webp",
+    "bytes": 133118
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-tactical-light-2560.webp",
+    "bytes": 194478
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-tactical-light-3410.webp",
+    "bytes": 284194
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-tactical-light-1440.jpg",
+   "bytes": 208083
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-tactical-light-960.webp",
+    "bytes": 52706
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-tactical-light-1440.webp",
+    "bytes": 92940
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-tactical-light-1920.webp",
+    "bytes": 133118
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-tactical-light-2560.webp",
+    "bytes": 194478
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-tactical-light-3410.webp",
+    "bytes": 284194
+   }
+  ]
+ },
+ "lk-brass-dark": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-brass-dark.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-brass-dark-960.avif",
+    "bytes": 55320
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-brass-dark-1440.avif",
+    "bytes": 110598
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-brass-dark-1920.avif",
+    "bytes": 170645
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-brass-dark-2560.avif",
+    "bytes": 252337
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-brass-dark-3410.avif",
+    "bytes": 367787
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-brass-dark-960.webp",
+    "bytes": 58464
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-brass-dark-1440.webp",
+    "bytes": 113104
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-brass-dark-1920.webp",
+    "bytes": 182598
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-brass-dark-2560.webp",
+    "bytes": 288218
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-brass-dark-3410.webp",
+    "bytes": 453322
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-brass-dark-1440.jpg",
+   "bytes": 235973
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-brass-dark-960.webp",
+    "bytes": 58464
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-brass-dark-1440.webp",
+    "bytes": 113104
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-brass-dark-1920.webp",
+    "bytes": 182598
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-brass-dark-2560.webp",
+    "bytes": 288218
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-brass-dark-3410.webp",
+    "bytes": 453322
+   }
+  ]
+ },
+ "lk-brass-light": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-brass-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-brass-light-960.avif",
+    "bytes": 54354
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-brass-light-1440.avif",
+    "bytes": 106527
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-brass-light-1920.avif",
+    "bytes": 164325
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-brass-light-2560.avif",
+    "bytes": 244431
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-brass-light-3410.avif",
+    "bytes": 378378
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-brass-light-960.webp",
+    "bytes": 58172
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-brass-light-1440.webp",
+    "bytes": 113772
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-brass-light-1920.webp",
+    "bytes": 178548
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-brass-light-2560.webp",
+    "bytes": 281846
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-brass-light-3410.webp",
+    "bytes": 459104
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-brass-light-1440.jpg",
+   "bytes": 231915
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-brass-light-960.webp",
+    "bytes": 58172
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-brass-light-1440.webp",
+    "bytes": 113772
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-brass-light-1920.webp",
+    "bytes": 178548
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-brass-light-2560.webp",
+    "bytes": 281846
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-brass-light-3410.webp",
+    "bytes": 459104
+   }
+  ]
+ },
+ "lk-obsidian-dark": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-obsidian-dark.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-obsidian-dark-960.avif",
+    "bytes": 46159
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-obsidian-dark-1440.avif",
+    "bytes": 82008
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-obsidian-dark-1920.avif",
+    "bytes": 121558
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-obsidian-dark-2560.avif",
+    "bytes": 178069
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-obsidian-dark-3410.avif",
+    "bytes": 239654
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-obsidian-dark-960.webp",
+    "bytes": 50516
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-obsidian-dark-1440.webp",
+    "bytes": 90614
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-obsidian-dark-1920.webp",
+    "bytes": 134054
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-obsidian-dark-2560.webp",
+    "bytes": 195062
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-obsidian-dark-3410.webp",
+    "bytes": 290798
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-obsidian-dark-1440.jpg",
+   "bytes": 197948
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-obsidian-dark-960.webp",
+    "bytes": 50516
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-obsidian-dark-1440.webp",
+    "bytes": 90614
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-obsidian-dark-1920.webp",
+    "bytes": 134054
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-obsidian-dark-2560.webp",
+    "bytes": 195062
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-obsidian-dark-3410.webp",
+    "bytes": 290798
+   }
+  ]
+ },
+ "lk-obsidian-light": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-obsidian-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-obsidian-light-960.avif",
+    "bytes": 44191
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-obsidian-light-1440.avif",
+    "bytes": 80153
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-obsidian-light-1920.avif",
+    "bytes": 119073
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-obsidian-light-2560.avif",
+    "bytes": 179593
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-obsidian-light-3410.avif",
+    "bytes": 255655
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-obsidian-light-960.webp",
+    "bytes": 48772
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-obsidian-light-1440.webp",
+    "bytes": 91868
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-obsidian-light-1920.webp",
+    "bytes": 137318
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-obsidian-light-2560.webp",
+    "bytes": 201854
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-obsidian-light-3410.webp",
+    "bytes": 309872
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-obsidian-light-1440.jpg",
+   "bytes": 196545
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-obsidian-light-960.webp",
+    "bytes": 48772
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-obsidian-light-1440.webp",
+    "bytes": 91868
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-obsidian-light-1920.webp",
+    "bytes": 137318
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-obsidian-light-2560.webp",
+    "bytes": 201854
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-obsidian-light-3410.webp",
+    "bytes": 309872
+   }
+  ]
+ },
+ "lk-aurora-dark": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-aurora-dark.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-aurora-dark-960.avif",
+    "bytes": 50349
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-aurora-dark-1440.avif",
+    "bytes": 89652
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-aurora-dark-1920.avif",
+    "bytes": 132127
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-aurora-dark-2560.avif",
+    "bytes": 192973
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-aurora-dark-3410.avif",
+    "bytes": 274979
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-aurora-dark-960.webp",
+    "bytes": 55824
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-aurora-dark-1440.webp",
+    "bytes": 100158
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-aurora-dark-1920.webp",
+    "bytes": 149376
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-aurora-dark-2560.webp",
+    "bytes": 217354
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-aurora-dark-3410.webp",
+    "bytes": 323328
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-aurora-dark-1440.jpg",
+   "bytes": 220885
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-aurora-dark-960.webp",
+    "bytes": 55824
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-aurora-dark-1440.webp",
+    "bytes": 100158
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-aurora-dark-1920.webp",
+    "bytes": 149376
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-aurora-dark-2560.webp",
+    "bytes": 217354
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-aurora-dark-3410.webp",
+    "bytes": 323328
+   }
+  ]
+ },
+ "lk-aurora-light": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-aurora-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-aurora-light-960.avif",
+    "bytes": 47434
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-aurora-light-1440.avif",
+    "bytes": 84635
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-aurora-light-1920.avif",
+    "bytes": 126399
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-aurora-light-2560.avif",
+    "bytes": 190493
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-aurora-light-3410.avif",
+    "bytes": 276918
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-aurora-light-960.webp",
+    "bytes": 52472
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-aurora-light-1440.webp",
+    "bytes": 99002
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-aurora-light-1920.webp",
+    "bytes": 147528
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-aurora-light-2560.webp",
+    "bytes": 220682
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-aurora-light-3410.webp",
+    "bytes": 340776
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-aurora-light-1440.jpg",
+   "bytes": 213437
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-aurora-light-960.webp",
+    "bytes": 52472
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-aurora-light-1440.webp",
+    "bytes": 99002
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-aurora-light-1920.webp",
+    "bytes": 147528
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-aurora-light-2560.webp",
+    "bytes": 220682
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-aurora-light-3410.webp",
+    "bytes": 340776
+   }
+  ]
+ },
+ "lk-ceramic-dark": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-ceramic-dark.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-ceramic-dark-960.avif",
+    "bytes": 49709
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-ceramic-dark-1440.avif",
+    "bytes": 93118
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-ceramic-dark-1920.avif",
+    "bytes": 137360
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-ceramic-dark-2560.avif",
+    "bytes": 208079
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-ceramic-dark-3410.avif",
+    "bytes": 290999
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-ceramic-dark-960.webp",
+    "bytes": 53596
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-ceramic-dark-1440.webp",
+    "bytes": 108090
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-ceramic-dark-1920.webp",
+    "bytes": 160630
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-ceramic-dark-2560.webp",
+    "bytes": 235746
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-ceramic-dark-3410.webp",
+    "bytes": 358862
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-ceramic-dark-1440.jpg",
+   "bytes": 211548
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-ceramic-dark-960.webp",
+    "bytes": 53596
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-ceramic-dark-1440.webp",
+    "bytes": 108090
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-ceramic-dark-1920.webp",
+    "bytes": 160630
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-ceramic-dark-2560.webp",
+    "bytes": 235746
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-ceramic-dark-3410.webp",
+    "bytes": 358862
+   }
+  ]
+ },
+ "lk-ceramic-light": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-ceramic-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-ceramic-light-960.avif",
+    "bytes": 48992
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-ceramic-light-1440.avif",
+    "bytes": 92225
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-ceramic-light-1920.avif",
+    "bytes": 137011
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-ceramic-light-2560.avif",
+    "bytes": 214313
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-ceramic-light-3410.avif",
+    "bytes": 306637
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-ceramic-light-960.webp",
+    "bytes": 53190
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-ceramic-light-1440.webp",
+    "bytes": 107852
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-ceramic-light-1920.webp",
+    "bytes": 163054
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-ceramic-light-2560.webp",
+    "bytes": 248642
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-ceramic-light-3410.webp",
+    "bytes": 392482
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-ceramic-light-1440.jpg",
+   "bytes": 217556
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-ceramic-light-960.webp",
+    "bytes": 53190
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-ceramic-light-1440.webp",
+    "bytes": 107852
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-ceramic-light-1920.webp",
+    "bytes": 163054
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-ceramic-light-2560.webp",
+    "bytes": 248642
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-ceramic-light-3410.webp",
+    "bytes": 392482
+   }
+  ]
+ },
+ "lk-dotmatrix-dark": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-dotmatrix-dark.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-dotmatrix-dark-960.avif",
+    "bytes": 61426
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-dotmatrix-dark-1440.avif",
+    "bytes": 106431
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-dotmatrix-dark-1920.avif",
+    "bytes": 151809
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-dotmatrix-dark-2560.avif",
+    "bytes": 221542
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-dotmatrix-dark-3410.avif",
+    "bytes": 281342
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-dotmatrix-dark-960.webp",
+    "bytes": 77002
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-dotmatrix-dark-1440.webp",
+    "bytes": 141316
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-dotmatrix-dark-1920.webp",
+    "bytes": 202668
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-dotmatrix-dark-2560.webp",
+    "bytes": 284896
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-dotmatrix-dark-3410.webp",
+    "bytes": 370472
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-dotmatrix-dark-1440.jpg",
+   "bytes": 275691
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-dotmatrix-dark-960.webp",
+    "bytes": 77002
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-dotmatrix-dark-1440.webp",
+    "bytes": 141316
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-dotmatrix-dark-1920.webp",
+    "bytes": 202668
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-dotmatrix-dark-2560.webp",
+    "bytes": 284896
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-dotmatrix-dark-3410.webp",
+    "bytes": 370472
+   }
+  ]
+ },
+ "lk-dotmatrix-light": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-dotmatrix-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-dotmatrix-light-960.avif",
+    "bytes": 59974
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-dotmatrix-light-1440.avif",
+    "bytes": 107157
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-dotmatrix-light-1920.avif",
+    "bytes": 151928
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-dotmatrix-light-2560.avif",
+    "bytes": 250779
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-dotmatrix-light-3410.avif",
+    "bytes": 311238
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-dotmatrix-light-960.webp",
+    "bytes": 72882
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-dotmatrix-light-1440.webp",
+    "bytes": 140376
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-dotmatrix-light-1920.webp",
+    "bytes": 202472
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-dotmatrix-light-2560.webp",
+    "bytes": 282972
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-dotmatrix-light-3410.webp",
+    "bytes": 397510
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-dotmatrix-light-1440.jpg",
+   "bytes": 266088
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-dotmatrix-light-960.webp",
+    "bytes": 72882
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-dotmatrix-light-1440.webp",
+    "bytes": 140376
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-dotmatrix-light-1920.webp",
+    "bytes": 202472
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-dotmatrix-light-2560.webp",
+    "bytes": 282972
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-dotmatrix-light-3410.webp",
+    "bytes": 397510
+   }
+  ]
+ },
+ "lk-console-dark": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-console-dark.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-console-dark-960.avif",
+    "bytes": 43091
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-console-dark-1440.avif",
+    "bytes": 79179
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-console-dark-1920.avif",
+    "bytes": 115703
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-console-dark-2560.avif",
+    "bytes": 170518
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-console-dark-3410.avif",
+    "bytes": 234201
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-console-dark-960.webp",
+    "bytes": 47552
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-console-dark-1440.webp",
+    "bytes": 89754
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-console-dark-1920.webp",
+    "bytes": 133576
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-console-dark-2560.webp",
+    "bytes": 195234
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-console-dark-3410.webp",
+    "bytes": 288980
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-console-dark-1440.jpg",
+   "bytes": 187844
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-console-dark-960.webp",
+    "bytes": 47552
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-console-dark-1440.webp",
+    "bytes": 89754
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-console-dark-1920.webp",
+    "bytes": 133576
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-console-dark-2560.webp",
+    "bytes": 195234
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-console-dark-3410.webp",
+    "bytes": 288980
+   }
+  ]
+ },
+ "lk-console-light": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-console-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-console-light-960.avif",
+    "bytes": 43363
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-console-light-1440.avif",
+    "bytes": 78232
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-console-light-1920.avif",
+    "bytes": 114956
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-console-light-2560.avif",
+    "bytes": 175545
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-console-light-3410.avif",
+    "bytes": 246019
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-console-light-960.webp",
+    "bytes": 47562
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-console-light-1440.webp",
+    "bytes": 90278
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-console-light-1920.webp",
+    "bytes": 133064
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-console-light-2560.webp",
+    "bytes": 194898
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-console-light-3410.webp",
+    "bytes": 295384
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-console-light-1440.jpg",
+   "bytes": 189769
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-console-light-960.webp",
+    "bytes": 47562
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-console-light-1440.webp",
+    "bytes": 90278
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-console-light-1920.webp",
+    "bytes": 133064
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-console-light-2560.webp",
+    "bytes": 194898
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-console-light-3410.webp",
+    "bytes": 295384
+   }
+  ]
+ },
+ "lk-custom-dark": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-custom-dark.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-custom-dark-960.avif",
+    "bytes": 46443
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-custom-dark-1440.avif",
+    "bytes": 94155
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-custom-dark-1920.avif",
+    "bytes": 146431
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-custom-dark-2560.avif",
+    "bytes": 221358
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-custom-dark-3410.avif",
+    "bytes": 324966
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-custom-dark-960.webp",
+    "bytes": 48116
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-custom-dark-1440.webp",
+    "bytes": 99464
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-custom-dark-1920.webp",
+    "bytes": 161076
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-custom-dark-2560.webp",
+    "bytes": 255216
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-custom-dark-3410.webp",
+    "bytes": 396988
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-custom-dark-1440.jpg",
+   "bytes": 211395
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-custom-dark-960.webp",
+    "bytes": 48116
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-custom-dark-1440.webp",
+    "bytes": 99464
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-custom-dark-1920.webp",
+    "bytes": 161076
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-custom-dark-2560.webp",
+    "bytes": 255216
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-custom-dark-3410.webp",
+    "bytes": 396988
+   }
+  ]
+ },
+ "lk-custom-light": {
+  "w": 3410,
+  "h": 2132,
+  "src": "w7/scene-look-custom-light.png",
+  "crop": null,
+  "scale": 2,
+  "avif": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-custom-light-960.avif",
+    "bytes": 44519
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-custom-light-1440.avif",
+    "bytes": 85288
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-custom-light-1920.avif",
+    "bytes": 131458
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-custom-light-2560.avif",
+    "bytes": 195971
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-custom-light-3410.avif",
+    "bytes": 300373
+   }
+  ],
+  "webp": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-custom-light-960.webp",
+    "bytes": 48490
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-custom-light-1440.webp",
+    "bytes": 92640
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-custom-light-1920.webp",
+    "bytes": 143154
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-custom-light-2560.webp",
+    "bytes": 228514
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-custom-light-3410.webp",
+    "bytes": 384866
+   }
+  ],
+  "fallback": {
+   "w": 1440,
+   "h": 900,
+   "file": "img/lk-custom-light-1440.jpg",
+   "bytes": 203640
+  },
+  "files": [
+   {
+    "w": 960,
+    "h": 600,
+    "file": "img/lk-custom-light-960.webp",
+    "bytes": 48490
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/lk-custom-light-1440.webp",
+    "bytes": 92640
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/lk-custom-light-1920.webp",
+    "bytes": 143154
+   },
+   {
+    "w": 2560,
+    "h": 1601,
+    "file": "img/lk-custom-light-2560.webp",
+    "bytes": 228514
+   },
+   {
+    "w": 3410,
+    "h": 2132,
+    "file": "img/lk-custom-light-3410.webp",
+    "bytes": 384866
+   }
+  ]
+ },
+ "lt-mercury-dark": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-mercury-dark.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-mercury-dark-64.avif",
+    "bytes": 1341
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-mercury-dark-128.avif",
+    "bytes": 3093
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-mercury-dark-192.avif",
+    "bytes": 5722
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-mercury-dark-64.webp",
+    "bytes": 1208
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-mercury-dark-128.webp",
+    "bytes": 3230
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-mercury-dark-192.webp",
+    "bytes": 6192
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-mercury-dark-192.jpg",
+   "bytes": 10064
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-mercury-dark-64.webp",
+    "bytes": 1208
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-mercury-dark-128.webp",
+    "bytes": 3230
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-mercury-dark-192.webp",
+    "bytes": 6192
+   }
+  ]
+ },
+ "lt-mercury-light": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-mercury-light.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-mercury-light-64.avif",
+    "bytes": 1267
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-mercury-light-128.avif",
+    "bytes": 2999
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-mercury-light-192.avif",
+    "bytes": 5615
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-mercury-light-64.webp",
+    "bytes": 1146
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-mercury-light-128.webp",
+    "bytes": 3206
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-mercury-light-192.webp",
+    "bytes": 6098
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-mercury-light-192.jpg",
+   "bytes": 9734
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-mercury-light-64.webp",
+    "bytes": 1146
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-mercury-light-128.webp",
+    "bytes": 3206
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-mercury-light-192.webp",
+    "bytes": 6098
+   }
+  ]
+ },
+ "lt-crystal-dark": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-crystal-dark.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-crystal-dark-64.avif",
+    "bytes": 1440
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-crystal-dark-128.avif",
+    "bytes": 3533
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-crystal-dark-192.avif",
+    "bytes": 6370
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-crystal-dark-64.webp",
+    "bytes": 1590
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-crystal-dark-128.webp",
+    "bytes": 4194
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-crystal-dark-192.webp",
+    "bytes": 7676
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-crystal-dark-192.jpg",
+   "bytes": 12478
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-crystal-dark-64.webp",
+    "bytes": 1590
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-crystal-dark-128.webp",
+    "bytes": 4194
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-crystal-dark-192.webp",
+    "bytes": 7676
+   }
+  ]
+ },
+ "lt-crystal-light": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-crystal-light.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-crystal-light-64.avif",
+    "bytes": 1345
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-crystal-light-128.avif",
+    "bytes": 3149
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-crystal-light-192.avif",
+    "bytes": 5533
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-crystal-light-64.webp",
+    "bytes": 1160
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-crystal-light-128.webp",
+    "bytes": 3422
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-crystal-light-192.webp",
+    "bytes": 6178
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-crystal-light-192.jpg",
+   "bytes": 10219
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-crystal-light-64.webp",
+    "bytes": 1160
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-crystal-light-128.webp",
+    "bytes": 3422
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-crystal-light-192.webp",
+    "bytes": 6178
+   }
+  ]
+ },
+ "lt-tactical-dark": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-tactical-dark.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-tactical-dark-64.avif",
+    "bytes": 1061
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-tactical-dark-128.avif",
+    "bytes": 2584
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-tactical-dark-192.avif",
+    "bytes": 4824
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-tactical-dark-64.webp",
+    "bytes": 864
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-tactical-dark-128.webp",
+    "bytes": 2502
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-tactical-dark-192.webp",
+    "bytes": 4862
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-tactical-dark-192.jpg",
+   "bytes": 8296
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-tactical-dark-64.webp",
+    "bytes": 864
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-tactical-dark-128.webp",
+    "bytes": 2502
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-tactical-dark-192.webp",
+    "bytes": 4862
+   }
+  ]
+ },
+ "lt-tactical-light": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-tactical-light.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-tactical-light-64.avif",
+    "bytes": 1239
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-tactical-light-128.avif",
+    "bytes": 2774
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-tactical-light-192.avif",
+    "bytes": 5042
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-tactical-light-64.webp",
+    "bytes": 1104
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-tactical-light-128.webp",
+    "bytes": 3140
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-tactical-light-192.webp",
+    "bytes": 5682
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-tactical-light-192.jpg",
+   "bytes": 9707
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-tactical-light-64.webp",
+    "bytes": 1104
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-tactical-light-128.webp",
+    "bytes": 3140
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-tactical-light-192.webp",
+    "bytes": 5682
+   }
+  ]
+ },
+ "lt-brass-dark": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-brass-dark.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-brass-dark-64.avif",
+    "bytes": 1420
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-brass-dark-128.avif",
+    "bytes": 3263
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-brass-dark-192.avif",
+    "bytes": 5820
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-brass-dark-64.webp",
+    "bytes": 1500
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-brass-dark-128.webp",
+    "bytes": 3806
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-brass-dark-192.webp",
+    "bytes": 6866
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-brass-dark-192.jpg",
+   "bytes": 11612
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-brass-dark-64.webp",
+    "bytes": 1500
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-brass-dark-128.webp",
+    "bytes": 3806
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-brass-dark-192.webp",
+    "bytes": 6866
+   }
+  ]
+ },
+ "lt-brass-light": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-brass-light.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-brass-light-64.avif",
+    "bytes": 1379
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-brass-light-128.avif",
+    "bytes": 3173
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-brass-light-192.avif",
+    "bytes": 5735
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-brass-light-64.webp",
+    "bytes": 1514
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-brass-light-128.webp",
+    "bytes": 3896
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-brass-light-192.webp",
+    "bytes": 6934
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-brass-light-192.jpg",
+   "bytes": 11656
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-brass-light-64.webp",
+    "bytes": 1514
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-brass-light-128.webp",
+    "bytes": 3896
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-brass-light-192.webp",
+    "bytes": 6934
+   }
+  ]
+ },
+ "lt-obsidian-dark": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-obsidian-dark.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-obsidian-dark-64.avif",
+    "bytes": 1299
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-obsidian-dark-128.avif",
+    "bytes": 3030
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-obsidian-dark-192.avif",
+    "bytes": 5338
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-obsidian-dark-64.webp",
+    "bytes": 1192
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-obsidian-dark-128.webp",
+    "bytes": 3316
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-obsidian-dark-192.webp",
+    "bytes": 6186
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-obsidian-dark-192.jpg",
+   "bytes": 9963
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-obsidian-dark-64.webp",
+    "bytes": 1192
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-obsidian-dark-128.webp",
+    "bytes": 3316
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-obsidian-dark-192.webp",
+    "bytes": 6186
+   }
+  ]
+ },
+ "lt-obsidian-light": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-obsidian-light.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-obsidian-light-64.avif",
+    "bytes": 1263
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-obsidian-light-128.avif",
+    "bytes": 2919
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-obsidian-light-192.avif",
+    "bytes": 5135
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-obsidian-light-64.webp",
+    "bytes": 1036
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-obsidian-light-128.webp",
+    "bytes": 3006
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-obsidian-light-192.webp",
+    "bytes": 5580
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-obsidian-light-192.jpg",
+   "bytes": 8950
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-obsidian-light-64.webp",
+    "bytes": 1036
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-obsidian-light-128.webp",
+    "bytes": 3006
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-obsidian-light-192.webp",
+    "bytes": 5580
+   }
+  ]
+ },
+ "lt-aurora-dark": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-aurora-dark.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-aurora-dark-64.avif",
+    "bytes": 1426
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-aurora-dark-128.avif",
+    "bytes": 3507
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-aurora-dark-192.avif",
+    "bytes": 6398
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-aurora-dark-64.webp",
+    "bytes": 1358
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-aurora-dark-128.webp",
+    "bytes": 3794
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-aurora-dark-192.webp",
+    "bytes": 7162
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-aurora-dark-192.jpg",
+   "bytes": 11517
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-aurora-dark-64.webp",
+    "bytes": 1358
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-aurora-dark-128.webp",
+    "bytes": 3794
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-aurora-dark-192.webp",
+    "bytes": 7162
+   }
+  ]
+ },
+ "lt-aurora-light": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-aurora-light.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-aurora-light-64.avif",
+    "bytes": 1305
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-aurora-light-128.avif",
+    "bytes": 3215
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-aurora-light-192.avif",
+    "bytes": 5766
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-aurora-light-64.webp",
+    "bytes": 1174
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-aurora-light-128.webp",
+    "bytes": 3374
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-aurora-light-192.webp",
+    "bytes": 6454
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-aurora-light-192.jpg",
+   "bytes": 10271
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-aurora-light-64.webp",
+    "bytes": 1174
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-aurora-light-128.webp",
+    "bytes": 3374
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-aurora-light-192.webp",
+    "bytes": 6454
+   }
+  ]
+ },
+ "lt-ceramic-dark": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-ceramic-dark.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-ceramic-dark-64.avif",
+    "bytes": 1324
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-ceramic-dark-128.avif",
+    "bytes": 3031
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-ceramic-dark-192.avif",
+    "bytes": 5449
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-ceramic-dark-64.webp",
+    "bytes": 1316
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-ceramic-dark-128.webp",
+    "bytes": 3384
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-ceramic-dark-192.webp",
+    "bytes": 6182
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-ceramic-dark-192.jpg",
+   "bytes": 10048
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-ceramic-dark-64.webp",
+    "bytes": 1316
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-ceramic-dark-128.webp",
+    "bytes": 3384
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-ceramic-dark-192.webp",
+    "bytes": 6182
+   }
+  ]
+ },
+ "lt-ceramic-light": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-ceramic-light.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-ceramic-light-64.avif",
+    "bytes": 1294
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-ceramic-light-128.avif",
+    "bytes": 2965
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-ceramic-light-192.avif",
+    "bytes": 4998
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-ceramic-light-64.webp",
+    "bytes": 1172
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-ceramic-light-128.webp",
+    "bytes": 3190
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-ceramic-light-192.webp",
+    "bytes": 5756
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-ceramic-light-192.jpg",
+   "bytes": 9224
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-ceramic-light-64.webp",
+    "bytes": 1172
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-ceramic-light-128.webp",
+    "bytes": 3190
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-ceramic-light-192.webp",
+    "bytes": 5756
+   }
+  ]
+ },
+ "lt-dotmatrix-dark": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-dotmatrix-dark.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-dotmatrix-dark-64.avif",
+    "bytes": 1231
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-dotmatrix-dark-128.avif",
+    "bytes": 2851
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-dotmatrix-dark-192.avif",
+    "bytes": 5740
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-dotmatrix-dark-64.webp",
+    "bytes": 1158
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-dotmatrix-dark-128.webp",
+    "bytes": 3016
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-dotmatrix-dark-192.webp",
+    "bytes": 6558
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-dotmatrix-dark-192.jpg",
+   "bytes": 9657
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-dotmatrix-dark-64.webp",
+    "bytes": 1158
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-dotmatrix-dark-128.webp",
+    "bytes": 3016
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-dotmatrix-dark-192.webp",
+    "bytes": 6558
+   }
+  ]
+ },
+ "lt-dotmatrix-light": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-dotmatrix-light.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-dotmatrix-light-64.avif",
+    "bytes": 1204
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-dotmatrix-light-128.avif",
+    "bytes": 2897
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-dotmatrix-light-192.avif",
+    "bytes": 5683
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-dotmatrix-light-64.webp",
+    "bytes": 1132
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-dotmatrix-light-128.webp",
+    "bytes": 3160
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-dotmatrix-light-192.webp",
+    "bytes": 6184
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-dotmatrix-light-192.jpg",
+   "bytes": 9560
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-dotmatrix-light-64.webp",
+    "bytes": 1132
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-dotmatrix-light-128.webp",
+    "bytes": 3160
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-dotmatrix-light-192.webp",
+    "bytes": 6184
+   }
+  ]
+ },
+ "lt-console-dark": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-console-dark.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-console-dark-64.avif",
+    "bytes": 1203
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-console-dark-128.avif",
+    "bytes": 2875
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-console-dark-192.avif",
+    "bytes": 5057
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-console-dark-64.webp",
+    "bytes": 1088
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-console-dark-128.webp",
+    "bytes": 2988
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-console-dark-192.webp",
+    "bytes": 5578
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-console-dark-192.jpg",
+   "bytes": 8899
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-console-dark-64.webp",
+    "bytes": 1088
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-console-dark-128.webp",
+    "bytes": 2988
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-console-dark-192.webp",
+    "bytes": 5578
+   }
+  ]
+ },
+ "lt-console-light": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-console-light.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-console-light-64.avif",
+    "bytes": 1250
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-console-light-128.avif",
+    "bytes": 2828
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-console-light-192.avif",
+    "bytes": 5038
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-console-light-64.webp",
+    "bytes": 1232
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-console-light-128.webp",
+    "bytes": 3232
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-console-light-192.webp",
+    "bytes": 5750
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-console-light-192.jpg",
+   "bytes": 9160
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-console-light-64.webp",
+    "bytes": 1232
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-console-light-128.webp",
+    "bytes": 3232
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-console-light-192.webp",
+    "bytes": 5750
+   }
+  ]
+ },
+ "lt-custom-dark": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-custom-dark.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-custom-dark-64.avif",
+    "bytes": 1228
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-custom-dark-128.avif",
+    "bytes": 2960
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-custom-dark-192.avif",
+    "bytes": 5109
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-custom-dark-64.webp",
+    "bytes": 1076
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-custom-dark-128.webp",
+    "bytes": 3018
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-custom-dark-192.webp",
+    "bytes": 5656
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-custom-dark-192.jpg",
+   "bytes": 9456
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-custom-dark-64.webp",
+    "bytes": 1076
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-custom-dark-128.webp",
+    "bytes": 3018
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-custom-dark-192.webp",
+    "bytes": 5656
+   }
+  ]
+ },
+ "lt-custom-light": {
+  "w": 1892,
+  "h": 1892,
+  "src": "w7/scene-look-custom-light.png",
+  "crop": [
+   8,
+   96,
+   946,
+   946
+  ],
+  "scale": 2,
+  "avif": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-custom-light-64.avif",
+    "bytes": 1267
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-custom-light-128.avif",
+    "bytes": 2856
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-custom-light-192.avif",
+    "bytes": 4980
+   }
+  ],
+  "webp": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-custom-light-64.webp",
+    "bytes": 1172
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-custom-light-128.webp",
+    "bytes": 3184
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-custom-light-192.webp",
+    "bytes": 5684
+   }
+  ],
+  "fallback": {
+   "w": 192,
+   "h": 192,
+   "file": "img/lt-custom-light-192.jpg",
+   "bytes": 9339
+  },
+  "files": [
+   {
+    "w": 64,
+    "h": 64,
+    "file": "img/lt-custom-light-64.webp",
+    "bytes": 1172
+   },
+   {
+    "w": 128,
+    "h": 128,
+    "file": "img/lt-custom-light-128.webp",
+    "bytes": 3184
+   },
+   {
+    "w": 192,
+    "h": 192,
+    "file": "img/lt-custom-light-192.webp",
+    "bytes": 5684
+   }
+  ]
+ },
+ "launch": {
+  "w": 3410,
+  "h": 2132,
+  "fps": 60,
+  "frames": 103,
+  "variants": [
+   {
+    "codec": "av1",
+    "w": 2302,
+    "h": 1440,
+    "file": "img/launch-1440.webm",
+    "bytes": 1700597,
+    "fps": 60,
+    "kbps": 6137
+   },
+   {
+    "codec": "h264",
+    "w": 2302,
+    "h": 1440,
+    "file": "img/launch-1440.mp4",
+    "bytes": 1893061,
+    "fps": 60,
+    "kbps": 6832
+   },
+   {
+    "codec": "av1",
+    "w": 3410,
+    "h": 2132,
+    "file": "img/launch-2132.webm",
+    "bytes": 3680468,
+    "fps": 60,
+    "kbps": 13283
+   },
+   {
+    "codec": "h264",
+    "w": 3410,
+    "h": 2132,
+    "file": "img/launch-2132.mp4",
+    "bytes": 4188776,
+    "fps": 60,
+    "kbps": 15117
+   }
+  ]
+ },
+ "og": {
+  "w": 1200,
+  "h": 630,
+  "file": "og.jpg",
+  "bytes": 77296,
+  "src": "w5/scene-hero.png"
  }
 }

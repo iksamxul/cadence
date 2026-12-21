@@ -246,6 +246,88 @@ async function shots() {
   }
 }
 
+/** Each part after the story, captured whole, at 1440 and 2560 wide. */
+async function sections() {
+  const dir = mkdir(path.join(out, 'sections'));
+  report.sections = [];
+  for (const s of [SIZES[2], SIZES[3]]) {
+    const p = await open({ ...s });
+    await load(p);
+    await wait(1200);
+    await walk(p);
+    const ids = await p.js(`Array.from(document.querySelectorAll('main > .deep, main > .band')).map(e => e.id)`);
+    for (const id of ids) {
+      await p.js(`document.getElementById('${id}').scrollIntoView({ behavior: 'instant' })`);
+      await wait(900);
+      const r = await p.js(`(() => { const r = document.getElementById('${id}').getBoundingClientRect(); return { y: Math.round(r.top + scrollY), h: Math.ceil(r.height) }; })()`);
+      const w = await p.js('document.documentElement.clientWidth');
+      const shot = await within(60000, 'a section capture', p.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: r.y, width: w, height: r.h, scale: 1 } }));
+      const file = path.join(dir, `${id}-${s.width}.png`);
+      fs.writeFileSync(file, Buffer.from(shot.data, 'base64'));
+      report.sections.push({ file, w, h: r.h });
+    }
+    p.win.destroy();
+  }
+}
+
+/** The looks: the heading's count against the picker, the keys, the theme, and a 100% crop of every look in both themes. */
+async function looks() {
+  const dir = mkdir(path.join(out, 'looks'));
+  const res = {};
+  for (const s of [SIZES[2], SIZES[3]]) {
+    const p = await open({ ...s });
+    await load(p);
+    await wait(800);
+    await p.js(`document.getElementById('looks').scrollIntoView({ behavior: 'instant' })`);
+    await wait(1200);
+    await p.js(`document.querySelector('.ls-view').scrollIntoView({ behavior: 'instant', block: 'center' })`);
+    await wait(800);
+    const words = { 5: 'Five', 6: 'Six', 7: 'Seven', 8: 'Eight', 9: 'Nine', 10: 'Ten', 11: 'Eleven', 12: 'Twelve' };
+    const count = await p.js(`({ heading: document.getElementById('looks-shelf').textContent.trim(), tiles: document.querySelectorAll('.ls-pick [role=radio]').length, names: Array.from(document.querySelectorAll('.ls-pick .ls-name')).map(n => n.textContent) })`);
+    count.matches = count.heading.startsWith(words[count.tiles] + ' ');
+    const r = {};
+    r.count = count;
+    // Keys: focus the first look, ArrowRight picks the second, End the last, Home the first again.
+    const state = () => p.js(`({ look: document.querySelector('.ls-pick [aria-checked=true]').dataset.look, focus: document.activeElement.dataset.look || document.activeElement.textContent.trim(), shown: document.querySelector('.ls-frame.is-on').dataset.key, now: document.querySelector('.ls-now').textContent.slice(0, 60) })`);
+    await p.js(`document.querySelector('.ls-pick [aria-checked=true]').focus()`);
+    const key = async k => { await p.send('Input.dispatchKeyEvent', { type: 'keyDown', key: k, code: k, windowsVirtualKeyCode: { ArrowRight: 39, ArrowLeft: 37, Home: 36, End: 35 }[k] }); await p.send('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code: k }); await wait(900); };
+    r.keys = {};
+    await key('ArrowRight'); r.keys.right = await state();
+    await key('End'); r.keys.end = await state();
+    await key('Home'); r.keys.home = await state();
+    await p.js(`document.querySelector('.ls-theme [data-theme-val=light]').click()`); await wait(900); r.keys.light = await state();
+    await p.js(`document.querySelector('.ls-theme [data-theme-val=dark]').click()`); await wait(600);
+    // Every look, both themes: a 100% crop (CSS pixels at 1x, as this screen is served) of the view's top left.
+    r.crops = [];
+    for (const theme of ['dark', 'light']) {
+      await p.js(`document.querySelector('.ls-theme [data-theme-val=${theme}]').click()`);
+      for (const id of count.names.map((_, i) => i)) {
+        await p.js(`document.querySelectorAll('.ls-pick [role=radio]')[${id}].click()`);
+        for (let i = 0; i < 40; i++) {
+          const ok = await p.js(`(() => { const f = document.querySelector('.ls-frame.is-on'); const b = document.querySelector('.ls-pick [aria-checked=true]'); const im = f && f.querySelector('img'); return !!(f && b && f.dataset.key === b.dataset.look + '-${theme}' && im && im.complete && im.naturalWidth); })()`);
+          if (ok) break;
+          await wait(100);
+        }
+        await p.js(`document.querySelector('.ls-view').scrollIntoView({ behavior: 'instant', block: 'center' })`);
+        await wait(500);
+        // The view's left part, from 30% down: the dial's readout, clear of the bar. Cut from the screen as it is shown.
+        const box = await p.js(`(() => { const r = document.querySelector('.ls-view').getBoundingClientRect(); const im = document.querySelector('.ls-frame.is-on img'); return { x: Math.round(r.left), y: Math.round(r.top + r.height * 0.3), w: Math.round(r.width), h: Math.round(r.height), src: (im.currentSrc || '').split('/').pop(), nat: im.naturalWidth + 'x' + im.naturalHeight, key: document.querySelector('.ls-frame.is-on').dataset.key }; })()`);
+        const shot = await p.send('Page.captureScreenshot', { format: 'png' });
+        const whole = nativeImage.createFromBuffer(Buffer.from(shot.data, 'base64'));
+        const size = whole.getSize();
+        const w = Math.min(760, box.w, size.width - box.x), h = Math.min(480, size.height - box.y);
+        const file = path.join(dir, `${box.key}-${s.width}.png`);
+        fs.writeFileSync(file, whole.crop({ x: box.x, y: box.y, width: w, height: h }).toPNG());
+        r.crops.push({ file, served: box.src, natural: box.nat, view: `${box.w}x${box.h}` });
+      }
+    }
+    r.errors = p.errors;
+    res[s.width] = r;
+    p.win.destroy();
+  }
+  report.looks = res;
+}
+
 async function first() {
   const dir = mkdir(path.join(out, 'first'));
   report.first = [];
@@ -364,10 +446,22 @@ async function film() {
   await p.js(`document.querySelector('.ch-0 a[href="#assembly"]').click()`);
   await wait(2600);
   res.seeHowItIsBuilt = await at();
-  await p.js(`document.querySelector('.nav a[href="#looks"]').click()`);
-  await wait(2600);
-  res.navLooks = await at();
-  await viewport(p, path.join(mkdir(path.join(out, 'shots')), 'film-looks-1440-dark.png'));
+  // The bar's links are anchors on the one page: each scrolls to its part, and the address follows.
+  const where = () => p.js(`({ hash: location.hash, top: Math.round(document.querySelector(location.hash || '#top').getBoundingClientRect().top), current: document.querySelector('.nav a[aria-current]')?.textContent || null })`);
+  res.nav = {};
+  for (const id of ['stage', 'flow', 'arena', 'safety', 'faq']) {
+    const before = await p.js(`document.getElementById('${id}').offsetTop`);
+    const hs0 = await p.js(`Array.from(document.querySelectorAll('main > section')).map(s => s.id + ':' + s.offsetHeight)`);
+    await p.js(`document.querySelector('.nav a[href="#${id}"]').click()`);
+    await wait(2200);
+    res.nav[id] = await where();
+    if (res.nav[id].top !== 96) { await wait(2500); res.nav[id].later = await where(); res.nav[id].offsetTop = [before, await p.js(`document.getElementById('${id}').offsetTop`)]; res.nav[id].scrollY = await p.js('scrollY'); const hs1 = await p.js(`Array.from(document.querySelectorAll('main > section')).map(s => s.id + ':' + s.offsetHeight)`); res.nav[id].grew = hs1.filter((h, i) => h !== hs0[i]).map((h, i) => hs0[hs1.indexOf(h)] + ' -> ' + h); }
+  }
+  await viewport(p, path.join(mkdir(path.join(out, 'shots')), 'nav-faq-1440-dark.png'));
+  await p.js(`__film.go(__film.indexOf('shelf'), 0.55, false)`);
+  await wait(1600);
+  res.shelf = await at();
+  await viewport(p, path.join(mkdir(path.join(out, 'shots')), 'film-shelf-1440-dark.png'));
   await p.js(`document.querySelector('#download .btn-primary').focus()`);
   await wait(2600);
   res.focusDownload = await at();
@@ -408,7 +502,7 @@ async function scroll() {
     const loaf = await p.js('window.__loaf.slice()');
     // At rest: stopped at the top of each scene and between, nothing asks for frames and no animation runs.
     const rest = [];
-    for (const id of ['top', 'calibration', 'studio', 'looks', 'download', 'safety']) {
+    for (const id of ['top', 'calibration', 'stage', 'map', 'flow', 'studio', 'looks', 'download', 'safety']) {
       await p.js(`(() => { const i = window.__film ? __film.indexOf('${id}') : -1; if (i >= 0) return __film.go(i, 0.55, false); const r = document.getElementById('${id}').getBoundingClientRect(); scrollTo({ top: scrollY + r.top, behavior: 'instant' }); })()`);
       await wait(2000);
       const r0 = await p.js('window.__raf');
@@ -428,6 +522,7 @@ function links() {
   const res = { local: 0, missing: [], anchors: [], external: new Set() };
   for (const file of ['index.html', '404.html']) {
     const html = fs.readFileSync(path.join(docs, file), 'utf8');
+    const dir = path.dirname(path.join(docs, file));
     const ids = new Set(Array.from(html.matchAll(/\sid="([^"]+)"/g), m => m[1]));
     const refs = [];
     for (const m of html.matchAll(/\s(?:href|src|data-src|poster)="([^"]+)"/g)) refs.push(m[1]);
@@ -442,8 +537,13 @@ function links() {
         continue;
       }
       if (/^(mailto|data):/.test(ref)) continue;
-      const rel = ref.startsWith('/cadence/') ? ref.slice('/cadence/'.length) : ref;
-      const target = path.join(docs, rel.split('#')[0].split('?')[0] || 'index.html');
+      const bare = ref.split('#')[0].split('?')[0];
+      let target = ref.startsWith('/cadence/') ? path.join(docs, bare.slice('/cadence/'.length)) : path.join(dir, bare);
+      if (bare.endsWith('/') || bare === '' || fs.existsSync(target) && fs.statSync(target).isDirectory()) target = path.join(target, 'index.html');
+      if (ref.includes('#') && bare && ref.split('#')[1]) {
+        const other = fs.existsSync(target) ? fs.readFileSync(target, 'utf8') : '';
+        if (!other.includes(`id="${ref.split('#')[1]}"`)) res.anchors.push(`${file} ${ref}`);
+      }
       res.local++;
       if (!fs.existsSync(target)) res.missing.push(`${file} ${ref}`);
     }
@@ -543,9 +643,19 @@ async function checks() {
   await wait(300);
   report.theme = { before: t0, after: await k.js('document.documentElement.dataset.theme'), label: await k.js(`document.querySelector('.theme').getAttribute('aria-label')`), canvasLight: await k.js(`getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim()`), filmStaysDark: await k.js(`document.getElementById('film').dataset.theme`) };
   // The launch video: in view it loads and plays once.
+  // Focus from the tab walk can leave the film scrolling to a chapter: let it settle first.
+  await k.js(`document.activeElement && document.activeElement.blur()`);
+  await wait(1500);
   await k.js(`(() => { const v = document.querySelector('.launch-video'); const r = v.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - 100, behavior: 'instant' }); })()`);
+  const top0 = await k.js(`Math.round(document.querySelector('.launch-video').getBoundingClientRect().top)`);
   await wait(2500);
-  report.launch = await k.js(`(() => { const v = document.querySelector('.launch-video'); return { src: v.currentSrc.split('/').pop(), played: v.played.length ? v.played.end(0) : 0, shown: v.classList.contains('is-on'), button: document.querySelector('#launch-play span').textContent }; })()`);
+  const top1 = await k.js(`Math.round(document.querySelector('.launch-video').getBoundingClientRect().top)`);
+  report.launch = await k.js(`(() => { const v = document.querySelector('.launch-video'); return { src: v.currentSrc.split('/').pop(), played: v.played.length ? v.played.end(0) : 0, shown: v.classList.contains('is-on'), paused: v.paused, ready: v.readyState, network: v.networkState, error: v.error && v.error.code, canAv1: v.canPlayType('video/webm; codecs="av01.0.13M.08"'), button: document.querySelector('#launch-play span').textContent }; })()`);
+  report.launch.top = [top0, top1];
+  report.launch.preload = await k.js(`document.querySelector('.launch-video').preload`);
+  report.launch.errors = k.errors;
+  report.launch.ratio = await k.js(`new Promise(res => { const v = document.querySelector('.launch-video'); const o = new IntersectionObserver(es => { o.disconnect(); const e = es[0]; res({ ratio: Math.round(e.intersectionRatio * 1000) / 1000, box: [Math.round(e.boundingClientRect.top), Math.round(e.boundingClientRect.height)], vh: innerHeight }); }, { threshold: [0, 0.6, 1] }); o.observe(v); })`);
+  if (!report.launch.played) report.launch.direct = await k.js(`(async () => { const v = document.querySelector('.launch-video'); return v.play().then(() => 'played', e => e.name + ': ' + e.message); })()`);
   k.win.destroy();
 }
 
@@ -559,6 +669,8 @@ app.whenReady().then(async () => {
     if (want.has('links')) links();
     if (want.has('weight')) await weight();
     if (want.has('first')) await first();
+    if (want.has('sections')) await sections();
+    if (want.has('looks')) await looks();
     if (want.has('shots')) await shots();
     if (want.has('calm')) await calm();
     if (want.has('hero')) await hero();

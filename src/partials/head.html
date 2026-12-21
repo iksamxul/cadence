@@ -1,0 +1,29 @@
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cadence">
+<meta property="og:image" content="https://iksamxul.github.io/cadence/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Cadence Studio with its rate dial set to 10 clicks a second">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="%ROOT%favicon.svg" type="image/svg+xml">
+<link rel="icon" href="%ROOT%favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="%ROOT%apple-touch-icon.png">
+<link rel="manifest" href="%ROOT%site.webmanifest">
+<link rel="preload" href="%ROOT%fonts/Geist-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="%ROOT%fonts/BigShouldersDisplay-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Before the first paint: the theme, and whether the page may move. Nothing is stored. */
+(function () {
+  var d = document.documentElement, m = window.matchMedia;
+  d.dataset.theme = m && m('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  if (m && m('(prefers-reduced-motion: reduce)').matches) d.classList.add('calm-motion');
+  else d.classList.add('motion');
+  /* If the script never arrives, the page falls back to its still form and nothing stays hidden. */
+  setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('motion'); }, 2500);
+})();
+</script>
+<!--css-->
+<!--js-->
