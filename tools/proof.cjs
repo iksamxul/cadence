@@ -116,7 +116,7 @@ const CHECK = `(() => {
   const vw = document.documentElement.clientWidth;
   const out = { pageOverflow: document.documentElement.scrollWidth - vw, wide: [], clipped: [], unnamed: [], noAlt: [] };
   for (const el of document.querySelectorAll('body *')) {
-    if (el.closest('template, noscript, svg, .fx-odo-digit, .ins-dial-host')) continue;
+    if (el.closest('template, noscript, svg, .fx-odo-digit, .fx-sr, .ins-dial-host')) continue;
     const r = el.getBoundingClientRect();
     if (!r.width || !r.height) continue;
     const cs = getComputedStyle(el);
@@ -279,14 +279,17 @@ function writeStrip(frames, dir, name, cols = 4) {
   return file;
 }
 
+/** A good home connection: 40 ms away, 20 Mbit/s down. Served locally the page is complete before its first frame. */
+const HOME = { latency: 40, downloadThroughput: (20 * 1024 * 1024) / 8, uploadThroughput: (5 * 1024 * 1024) / 8 };
+
 async function hero() {
-  const p = await open({ width: 1440, height: 900 });
+  const p = await open({ width: 1440, height: 900, net: HOME });
   const frames = await paintStrip(p, 1650, 150, () => p.win.loadURL(URL0));
   const sheet = writeStrip(frames, path.join(out, 'hero'), 'hero');
   const after = await p.js(`document.getAnimations().filter(a => a.playState === 'running').length`);
   await wait(1500);
   const rest = await p.js(`document.getAnimations().filter(a => a.playState === 'running').length`);
-  report.hero = { sheet, frames: frames.map(f => f.t), runningAt2100ms: after, runningAt3600ms: rest };
+  report.hero = { sheet, conditions: 'offscreen, 1440x900, network 40 ms and 20 Mbit/s, cache off; frames every 150 ms from the first frame with content', frames: frames.map(f => f.t), runningAt2100ms: after, runningAt3600ms: rest };
   p.win.destroy();
 }
 

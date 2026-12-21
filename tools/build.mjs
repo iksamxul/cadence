@@ -179,6 +179,21 @@ function render(file, { abs = false } = {}) {
   html = html.replace('<!--js-->', `<script type="module" src="js/${mainName}"></script>`);
   if (abs) html = html.replace('<g class="lost-ticks"></g>', `<g class="lost-ticks">${ticks()}</g>`);
   if (/<!--(img|video|preload|css|js)/.test(html)) throw new Error(`${file}: a placeholder was left unfilled`);
+  // A content security policy that holds the page to its own files: the one inline script is allowed by its hash.
+  const hashes = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), m => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self' ${hashes.join(' ')}`.trim(),
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "media-src 'self'",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'none'"
+  ].join('; ');
+  html = html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${csp}">`);
   return html;
 }
 

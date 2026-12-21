@@ -6,7 +6,8 @@ it from `docs/` at <https://iksamxul.github.io/cadence/>.
 Every picture on the page is a capture of the app. The dial in the page is the
 app's own rate dial, compiled from its source. The page sets no cookies and
 loads nothing from other sites: fonts, pictures, the video and the scripts all
-come from `docs/`.
+come from `docs/`. Both pages carry a content security policy that allows only
+their own files, so a stray outside request would be blocked.
 
 ## Publishing (the first time)
 

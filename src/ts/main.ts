@@ -58,13 +58,32 @@ function hero(): void {
     for (const l of leaders) l.dataset.shown = '1';
     return;
   }
+  // Everything is already painted (site.css holds it a little low); here it settles into place. The Studio waits,
+  // still low, until its picture is decoded, then lands heavily, and one pass of light crosses the glass.
   enter.forEach((el, i) => {
-    if (el === shot) {
-      springTo(el, { y: 0, scale: 1, opacity: 1 }, { from: { y: 56, scale: 0.965, opacity: 0 }, spring: HEAVY, delay: 120 });
-    } else {
-      springTo(el, { y: 0, opacity: 1 }, { from: { y: 18, opacity: 0 }, spring: RISE, delay: i * 24 });
-    }
+    if (el !== shot) springTo(el, { y: 0 }, { from: { y: 12 }, spring: RISE, delay: i * 24 });
   });
+  if (shot) {
+    jumpTo(shot, { y: 40, scale: 0.975 });
+    const img = $<HTMLImageElement>('img', shot);
+    const decoded = img ? img.decode().catch(() => undefined) : Promise.resolve();
+    const land = () => {
+      springTo(shot, { y: 0, scale: 1 }, { spring: HEAVY });
+      const glint = $('.glint', shot);
+      if (glint && !calm()) {
+        glint.animate(
+          [
+            { transform: 'translateX(-120%)', opacity: 0 },
+            { transform: 'translateX(40%)', opacity: 0.55, offset: 0.45 },
+            { transform: 'translateX(300%)', opacity: 0 }
+          ],
+          { duration: 1100, delay: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+      }
+    };
+    // A slow connection does not hold the page: after 1.5 s the frame lands and the picture fills it when it comes.
+    void Promise.race([decoded, new Promise(r => setTimeout(r, 1500))]).then(land);
+  }
   // The leaders draw and the figures count in when the specs come into view: each digit column rolls from zero.
   const specs = $('.specs');
   if (specs && 'IntersectionObserver' in window) {
@@ -85,17 +104,6 @@ function hero(): void {
     io.observe(specs);
   } else {
     for (const l of leaders) l.dataset.shown = '1';
-  }
-  const glint = $('.glint');
-  if (glint && !calm()) {
-    glint.animate(
-      [
-        { transform: 'translateX(-120%)', opacity: 0 },
-        { transform: 'translateX(40%)', opacity: 0.55, offset: 0.45 },
-        { transform: 'translateX(300%)', opacity: 0 }
-      ],
-      { duration: 1100, delay: 900, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
-    );
   }
 }
 

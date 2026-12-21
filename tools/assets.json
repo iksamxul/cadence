@@ -129,23 +129,6 @@
    "q": 0.86
   },
   {
-   "name": "dial-run",
-   "src": "m15/scene-firing.png",
-   "scale": 1.5,
-   "crop": [
-    76,
-    86,
-    800,
-    800
-   ],
-   "widths": [
-    480,
-    800,
-    1200
-   ],
-   "q": 0.84
-  },
-  {
    "name": "shelf",
    "src": "m15/scene-looks.png",
    "scale": 1.5,
@@ -213,16 +196,6 @@
   {
    "name": "pill",
    "src": "compact/pill-dark-firing.png",
-   "scale": 2,
-   "widths": [
-    380,
-    760
-   ],
-   "q": 0.9
-  },
-  {
-   "name": "pill-idle",
-   "src": "compact/pill-dark-idle.png",
    "scale": 2,
    "widths": [
     380,

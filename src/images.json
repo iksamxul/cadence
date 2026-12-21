@@ -263,39 +263,6 @@
   ],
   "scale": 1.5
  },
- "dial-run": {
-  "w": 1200,
-  "h": 1200,
-  "css": null,
-  "files": [
-   {
-    "w": 480,
-    "h": 480,
-    "file": "img/dial-run-480.webp",
-    "bytes": 20636
-   },
-   {
-    "w": 800,
-    "h": 800,
-    "file": "img/dial-run-800.webp",
-    "bytes": 43462
-   },
-   {
-    "w": 1200,
-    "h": 1200,
-    "file": "img/dial-run-1200.webp",
-    "bytes": 79730
-   }
-  ],
-  "src": "m15/scene-firing.png",
-  "crop": [
-   76,
-   86,
-   800,
-   800
-  ],
-  "scale": 1.5
- },
  "shelf": {
   "w": 2046,
   "h": 533,
@@ -484,28 +451,6 @@
    }
   ],
   "src": "compact/pill-dark-firing.png",
-  "crop": null,
-  "scale": 2
- },
- "pill-idle": {
-  "w": 760,
-  "h": 264,
-  "css": null,
-  "files": [
-   {
-    "w": 380,
-    "h": 132,
-    "file": "img/pill-idle-380.webp",
-    "bytes": 5962
-   },
-   {
-    "w": 760,
-    "h": 264,
-    "file": "img/pill-idle-760.webp",
-    "bytes": 10978
-   }
-  ],
-  "src": "compact/pill-dark-idle.png",
   "crop": null,
   "scale": 2
  },
