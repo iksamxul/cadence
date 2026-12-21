@@ -2,7 +2,7 @@
  "images": [
   {
    "name": "studio",
-   "src": "m15/scene-hero.png",
+   "src": "r2/scene-hero.png",
    "scale": 1.5,
    "widths": [
     720,
@@ -14,11 +14,11 @@
   },
   {
    "name": "dial-still",
-   "src": "m15/scene-hero.png",
+   "src": "r2/scene-hero.png",
    "scale": 1.5,
    "crop": [
-    86,
-    96,
+    58,
+    104,
     780,
     780
    ],
@@ -30,124 +30,140 @@
   },
   {
    "name": "groove",
-   "src": "m15/scene-groove.png",
+   "src": "r2/scene-groove.png",
    "scale": 1.5,
    "crop": [
-    868,
-    416,
-    574,
-    402
+    840,
+    488,
+    602,
+    353
    ],
    "widths": [
-    574,
-    861
+    602,
+    903
    ],
    "q": 0.86
   },
   {
    "name": "spatial",
-   "src": "m15/scene-spatial.png",
+   "src": "r2/scene-spatial.png",
    "scale": 1.5,
    "crop": [
-    76,
+    48,
     132,
-    994,
+    1022,
     754
    ],
    "widths": [
-    640,
-    994,
-    1491
+    720,
+    1022,
+    1533
    ],
    "q": 0.84
   },
   {
    "name": "flow",
-   "src": "m15/scene-flow.png",
+   "src": "r2/scene-flow.png",
    "scale": 1.5,
    "crop": [
-    76,
+    48,
     85,
-    1366,
+    1394,
     261
    ],
    "widths": [
     720,
-    1366,
-    2049
+    1394,
+    2091
    ],
    "q": 0.86
   },
   {
    "name": "tap",
-   "src": "m15/scene-flow.png",
+   "src": "r2/scene-flow.png",
    "scale": 1.5,
    "crop": [
-    76,
+    48,
     338,
-    1366,
-    562
+    1394,
+    564
    ],
    "widths": [
     720,
-    1366,
-    2049
+    1394,
+    2091
    ],
    "q": 0.84
   },
   {
-   "name": "humanize",
-   "src": "m15/scene-humanize.png",
+   "name": "recorder",
+   "src": "r2t/scene-recorder.png",
    "scale": 1.5,
    "crop": [
-    76,
+    48,
+    843,
+    1394,
+    170
+   ],
+   "widths": [
+    720,
+    1394,
+    2091
+   ]
+  },
+  {
+   "name": "humanize",
+   "src": "r2/scene-humanize.png",
+   "scale": 1.5,
+   "crop": [
+    48,
     80,
-    913,
-    704
+    932,
+    728
    ],
    "widths": [
     640,
-    913,
-    1370
+    932,
+    1398
    ],
    "q": 0.84
   },
   {
    "name": "run",
-   "src": "m15/scene-firing.png",
+   "src": "r2/scene-firing.png",
    "scale": 1.5,
    "crop": [
-    868,
+    840,
     85,
-    574,
+    602,
     340
    ],
    "widths": [
-    574,
-    861
+    602,
+    903
    ],
    "q": 0.86
   },
   {
    "name": "shelf",
-   "src": "m15/scene-looks.png",
+   "src": "r2/scene-looks.png",
    "scale": 1.5,
    "crop": [
-    76,
+    48,
     78,
-    1366,
+    1394,
     355
    ],
    "widths": [
     720,
-    1366,
-    2049
+    1394,
+    2091
    ],
    "q": 0.84
   },
   {
    "name": "look-light",
-   "src": "m15/scene-light.png",
+   "src": "r2/scene-light.png",
    "scale": 1.5,
    "widths": [
     720,
@@ -159,7 +175,7 @@
   },
   {
    "name": "look-liquid",
-   "src": "m15/scene-liquid.png",
+   "src": "r2/scene-liquid.png",
    "scale": 1.5,
    "widths": [
     720,
@@ -171,7 +187,7 @@
   },
   {
    "name": "look-sharp",
-   "src": "m15/scene-sharp.png",
+   "src": "r2/scene-sharp.png",
    "scale": 1.5,
    "widths": [
     720,
@@ -183,7 +199,7 @@
   },
   {
    "name": "look-brass",
-   "src": "m15/scene-brass.png",
+   "src": "r2/scene-brass.png",
    "scale": 1.5,
    "widths": [
     720,
@@ -195,7 +211,7 @@
   },
   {
    "name": "pill",
-   "src": "compact/pill-dark-firing.png",
+   "src": "r2/compact/pill-dark-firing.png",
    "scale": 2,
    "widths": [
     380,
@@ -205,7 +221,7 @@
   },
   {
    "name": "orb",
-   "src": "compact/orb-dark-firing.png",
+   "src": "r2/compact/orb-dark-firing.png",
    "scale": 2,
    "widths": [
     88,
@@ -215,7 +231,7 @@
   },
   {
    "name": "orb-idle",
-   "src": "compact/orb-dark-idle.png",
+   "src": "r2/compact/orb-dark-idle.png",
    "scale": 2,
    "widths": [
     88,
@@ -225,7 +241,7 @@
   },
   {
    "name": "launch-poster",
-   "src": "launch/dark/f051.png",
+   "src": "r2/launch/f051.png",
    "scale": 1,
    "widths": [
     720,
@@ -235,7 +251,7 @@
   },
   {
    "name": "launch-a",
-   "src": "launch/dark/f004.png",
+   "src": "r2/launch/f004.png",
    "scale": 1,
    "widths": [
     480,
@@ -245,7 +261,7 @@
   },
   {
    "name": "launch-b",
-   "src": "launch/dark/f009.png",
+   "src": "r2/launch/f009.png",
    "scale": 1,
    "widths": [
     480,
@@ -255,7 +271,7 @@
   },
   {
    "name": "launch-c",
-   "src": "launch/dark/f014.png",
+   "src": "r2/launch/f014.png",
    "scale": 1,
    "widths": [
     480,
@@ -265,7 +281,7 @@
   },
   {
    "name": "launch-d",
-   "src": "launch/dark/f020.png",
+   "src": "r2/launch/f020.png",
    "scale": 1,
    "widths": [
     480,
@@ -277,7 +293,7 @@
  "videos": [
   {
    "name": "launch",
-   "frames": "launch/dark",
+   "frames": "r2/launch",
    "fps": 30,
    "width": 1440,
    "hold": 6,
@@ -286,7 +302,7 @@
   }
  ],
  "og": {
-  "src": "m15/scene-hero.png",
+  "src": "r2/scene-hero.png",
   "width": 1200,
   "height": 630,
   "shotX": 500,

@@ -101,9 +101,14 @@ const tokens = blocks(fs.readFileSync(path.join(kit, 'styles', 'tokens.css'), 'u
 for (const need of ['--bg-canvas', '--ink-1', '--accent', '--dial-face-1', '--ease-spring', 'html[data-theme="light"]', 'html.calm-motion']) {
   if (!tokens.includes(need)) throw new Error(`tokens.css no longer has ${need}; the site's colours would be missing`);
 }
+// The dial's right-click menu is the app's popover with select rows: only those rules of controls.css.
+const menuRules = blocks(fs.readFileSync(path.join(kit, 'styles', 'controls.css'), 'utf8'))
+  .filter(b => selectorOf(b).split(',').some(sel => /^\.(pop|select-list|select-opt)\b/.test(sel.trim())))
+  .join('');
 const cssSource = [
-  `/* Cadence ${rev}: tokens.css (Mercury Frost), fx.css, instruments.css */`,
+  `/* Cadence ${rev}: tokens.css (Mercury Frost), fx.css, instruments.css, the popover and select rows of controls.css */`,
   tokens,
+  menuRules,
   fs.readFileSync(path.join(kit, 'fx', 'fx.css'), 'utf8'),
   fs.readFileSync(path.join(kit, 'instruments', 'instruments.css'), 'utf8'),
   fs.readFileSync(path.join(root, 'src', 'styles', 'site.css'), 'utf8')
@@ -125,6 +130,20 @@ const js = await esbuild.build({
   entryNames: '[name]-[hash]',
   chunkNames: '[name]-[hash]',
   alias: { 'cadence-kit': kit, 'cadence-shared': shared },
+  // The kit's own stylesheet imports are already in the page's one stylesheet.
+  loader: { '.css': 'empty' },
+  // import.meta.glob is Vite's. The kit uses it for optional layers (lens glass, edge light) that "simply do
+  // nothing" when absent, so on the site each glob is an empty set and those layers fall back to plain styles.
+  plugins: [{
+    name: 'no-vite-glob',
+    setup(b) {
+      b.onLoad({ filter: /\.ts$/ }, args => {
+        const src = fs.readFileSync(args.path, 'utf8');
+        if (!src.includes('import.meta.glob')) return undefined;
+        return { contents: src.replace(/import\.meta\.glob(?:<[^>]*>)?\((?:[^()]|\([^()]*\))*\)/g, '({})'), loader: 'ts' };
+      });
+    }
+  }],
   metafile: true,
   legalComments: 'none',
   logLevel: 'warning'
