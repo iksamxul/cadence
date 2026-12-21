@@ -98,7 +98,8 @@ kbd {
   border-radius: var(--r-xs);
   background: var(--well);
   color: var(--ink-1);
-  font: 500 0.8em/1.5 var(--font-mono);
+  font: 500 0.8em/1.3 var(--font-mono);
+  vertical-align: 0.08em;
   text-align: center;
   white-space: nowrap;
 }
@@ -373,9 +374,11 @@ html.calm-motion .glint { display: none; }
 
 /* ── 404 ─────────────────────────────────────────────────────────────── */
 .lost { min-height: calc(100vh - var(--bar-h) - 160px); display: grid; align-content: center; justify-items: start; gap: 20px; padding-block: 80px; }
-.lost-fig { font: 500 clamp(72px, 12vw, 160px)/0.9 var(--font-display); color: var(--ink-1); font-variant-numeric: tabular-nums; }
+.lost .lost-fig { font: 500 clamp(72px, 12vw, 160px)/0.9 var(--font-display); color: var(--ink-1); font-variant-numeric: tabular-nums; max-width: none; }
 .lost p { color: var(--ink-2); font-size: var(--t-lede); max-width: 32em; }
 .lost .ruler { width: min(560px, 100%); }
+/* The needle rests past the last mark: off the scale. */
+.lost .lost-mark { left: auto; right: -14px; background: var(--status-warn, var(--dial-needle)); }
 
 /* Ruler labels sit under their decades; the end labels stay inside the ruler. */
 .ruler-labels { position: absolute; left: 0; right: 0; top: 24px; height: 18px; }

@@ -474,6 +474,27 @@ async function checks() {
     order.push(await k.js(`(() => { const a = document.activeElement; return a.tagName + ' ' + (a.getAttribute('aria-label') || a.textContent.trim().slice(0, 30)); })()`));
   }
   report.tabOrder = order;
+  // The looks switcher by keyboard: focus the chosen look, arrow right twice (Liquid Crystal), and see the picture change.
+  await k.js(`(() => { const r = document.getElementById('looks').getBoundingClientRect(); scrollTo({ top: scrollY + r.top, behavior: 'instant' }); })()`);
+  await wait(900);
+  await k.js(`document.querySelector('.seg [aria-checked=true]').focus()`);
+  for (const key of ['Right', 'Right']) {
+    k.win.webContents.sendInputEvent({ type: 'keyDown', keyCode: key });
+    k.win.webContents.sendInputEvent({ type: 'keyUp', keyCode: key });
+    await wait(150);
+  }
+  await wait(1200);
+  report.looks = await k.js(`({ checked: document.querySelector('.seg [aria-checked=true]').textContent, focused: document.activeElement.textContent, note: document.querySelector('.look-note').textContent, shown: Array.from(document.querySelectorAll('.look-frame img.is-on')).map(i => i.dataset.img + ' ' + getComputedStyle(i).opacity) })`);
+  await viewport(k, path.join(mkdir(path.join(out, 'shots')), 'looks-liquid-1440-dark.png'));
+  // The theme button.
+  const t0 = await k.js('document.documentElement.dataset.theme');
+  await k.js(`document.querySelector('.theme').click()`);
+  await wait(300);
+  report.theme = { before: t0, after: await k.js('document.documentElement.dataset.theme'), label: await k.js(`document.querySelector('.theme').getAttribute('aria-label')`), dialCanvasLight: await k.js(`getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim()`) };
+  // The launch video: in view it loads and plays once.
+  await k.js(`(() => { const v = document.querySelector('.launch-video'); const r = v.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - 100, behavior: 'instant' }); })()`);
+  await wait(2500);
+  report.launch = await k.js(`(() => { const v = document.querySelector('.launch-video'); return { src: v.currentSrc.split('/').pop(), played: v.played.length ? v.played.end(0) : 0, shown: v.classList.contains('is-on'), button: document.querySelector('#launch-play span').textContent }; })()`);
   k.win.destroy();
 }
 

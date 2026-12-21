@@ -70,7 +70,7 @@ repository is expected at `../../Klick`, or wherever `KLICK` points.
 | Build | `node tools/build.mjs` | Compiles `src/` into `docs/`: the page, the 404 page, the CSS (Cadence's tokens, motion kit and instrument styles first, then `src/styles/site.css`) and the scripts. Takes the dial's source from the commit in `src/klick-rev.txt` with `git archive`, never from files being edited. |
 | Preview | `node tools/serve.mjs` | Serves `docs/` at <http://localhost:4173/cadence/> the way Pages will, 404 page included. |
 | Pictures | `<Klick>/node_modules/electron/dist/electron.exe tools/encode.cjs [names]` | Crops and encodes the captures listed in `tools/assets.json` into `docs/img/` (WebP at several widths), the launch video (MP4), `docs/og.jpg` and the icons. It records sizes in `src/images.json`. Captures are read from `CAPTURES`, by default `../../Klick/lab/site/shots`. |
-| Proof | `<Klick>/node_modules/electron/dist/electron.exe tools/proof.cjs [jobs]` | Runs offscreen. It captures the page at 360, 768, 1440 and 2560 wide in dark and light, with reduced motion, as frame strips of the opening and of the dial being turned. It also checks links, layout, contrast and tab order, and measures weight and timing. Results go to `proof/`, which is not committed. |
+| Proof | `<Klick>/node_modules/electron/dist/electron.exe tools/proof.cjs [jobs]` | Runs offscreen. It captures the page at 360, 768, 1440 and 2560 wide in dark and light, with reduced motion, as frame strips of the opening and of the dial being turned. It also checks links, layout, contrast and tab order, works the looks switcher, the theme button and the launch video, and measures weight and timing. Results go to `proof/`, which is not committed. |
 
 ### Taking new captures
 
