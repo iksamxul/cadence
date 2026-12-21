@@ -70,8 +70,8 @@ installer, and publish it. The button needs no change.
 - The code and the Studio captures are from commit `8577f0b` (see
   `src/klick-rev.txt`), with the machined instrument family. The ten looks in
   the looks switcher, each in the dark and the light theme, were captured from
-  commit `03507cf`. The 0.1.0 installer on GitHub is older than both; the
-  release notes on the page say which parts it does not have yet.
+  commit `03507cf`. The 0.2.0 installer on GitHub is built from commit
+  `21170bc`, which has both.
 
 ## Working on it
 
