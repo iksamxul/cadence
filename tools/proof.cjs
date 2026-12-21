@@ -18,12 +18,15 @@ const docs = path.join(root, 'docs');
 const out = path.join(root, 'proof');
 const PORT = 4179;
 const URL0 = `http://127.0.0.1:${PORT}/cadence/`;
-const want = new Set((process.argv.find(a => /^[a-z,]+$/.test(a) && !a.includes('.')) || 'links,weight,first,shots,calm,hero,dial,scroll,checks').split(','));
+const want = new Set((process.argv.find(a => /^[a-z,]+$/.test(a) && !a.includes('.')) || 'links,weight,first,shots,calm,hero,film,scroll,checks').split(','));
+// Software GL by default: an offscreen window shows a WebGL canvas in its captures only without the GPU.
+// --gpu turns the GPU on for timing runs (scroll), where nothing is captured.
+const GPU = process.argv.includes('--gpu');
 const report = { when: new Date().toISOString() };
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('force-color-profile', 'srgb');
-app.disableHardwareAcceleration();
+if (!GPU) app.disableHardwareAcceleration();
 // One window closes before the next opens; that is not the end of the run.
 app.on('window-all-closed', () => {});
 
@@ -50,6 +53,8 @@ async function open({ width, height, theme = 'dark', reduce = false, mobile = wi
   dbg.attach('1.3');
   const send = (m, p = {}) => within(30000, m, dbg.sendCommand(m, p));
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+  // A hidden window never has focus, and an unfocused page fires no focus events: act as if it had it.
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true });
   if (mobile) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: reduce ? 'reduce' : 'no-preference' }] });
   log('emulated');
@@ -86,7 +91,8 @@ async function walk(p) {
     await wait(260);
   }
   await wait(900);
-  await p.js(`Promise.all(Array.from(document.images).filter(i => !i.closest('template')).map(i => i.decode().catch(() => null))).then(() => true)`);
+  // Only pictures that are laid out: a lazy picture in a hidden figure (the film's posters, while the film runs) never loads, and its decode() never settles.
+  await within(15000, 'decoding the pictures', p.js(`Promise.all(Array.from(document.images).filter(i => !i.closest('template') && i.getClientRects().length).map(i => i.decode().catch(() => null))).then(() => true)`));
   await p.js(`scrollTo({ top: 0, behavior: 'instant' })`);
   await wait(500);
 }
@@ -151,7 +157,7 @@ const CONTRAST = `(() => {
     for (const c of stack.reverse()) base = mix(c, base);
     return base;
   };
-  const pick = ['.hero h1', '.lede', '.fine', '.eyebrow', '.nav a', '.section-lede', '.ro-fig', '.ro-unit', '.zone-range', '.beat > p:not(.eyebrow)', '.card p', '.rules p', '.look-list button', '.look-list button[aria-current=true]', '.look-note', '.foot', '.btn', '.btn-primary', 'kbd'];
+  const pick = ['.ch-0 h1', '.lede', '.fine', '.eyebrow', '.nav a', '.ch-copy h2', '.ch-copy p:not(.eyebrow)', '.ch-note', '.section-lede', '.card p', '.foot', '.btn', '.btn-primary', 'kbd', '.hud-lb', '.hud-vl', '.hud-k', '.hud-v'];
   return pick.map(sel => {
     const el = document.querySelector(sel);
     if (!el) return { sel, missing: true };
@@ -164,22 +170,22 @@ const CONTRAST = `(() => {
   });
 })()`;
 
-/** In each held scene, every beat and every figure fits inside the stage, below the bar. */
+/** On the held stage, every chapter's words fit below the bar, above the ruler, inside the screen. */
 const FIT = `(() => {
   const out = [];
-  const bar = document.querySelector('.bar').getBoundingClientRect().height;
-  for (const scene of document.querySelectorAll('[data-scene]')) {
-    const stage = scene.querySelector('.stage');
-    if (getComputedStyle(stage).position !== 'sticky') continue;
-    const s = stage.getBoundingClientRect();
-    for (const el of stage.querySelectorAll('.beat, figure, .hero-dial, .looks-copy')) {
-      const r = el.getBoundingClientRect();
-      const t = getComputedStyle(el).transform;
-      // Measured without the scroll story's own offsets: the layout box.
-      const dy = t && t !== 'none' ? new DOMMatrix(t).m42 : 0;
-      const top = r.top - dy, bottom = r.bottom - dy;
-      if (top < s.top + bar - 1 || bottom > s.bottom + 1 || r.left < s.left - 1 || r.right > s.right + 1) out.push(scene.id + ' ' + (el.className || el.tagName) + ' ' + Math.round(top - s.top) + '..' + Math.round(bottom - s.top) + ' of ' + Math.round(s.height));
-    }
+  const stage = document.querySelector('.film-stage');
+  if (!stage || getComputedStyle(stage).position !== 'sticky') return out;
+  const s = stage.getBoundingClientRect();
+  const bar = document.querySelector('.bar-in').getBoundingClientRect().bottom - s.top;
+  const ruler = document.querySelector('.hud-ruler');
+  const floor = ruler ? ruler.getBoundingClientRect().top - s.top - 24 : s.height;
+  for (const el of stage.querySelectorAll('.ch-copy')) {
+    const r = el.getBoundingClientRect();
+    const t = getComputedStyle(el).transform;
+    // Measured without the film's own offsets: the layout box.
+    const dy = t && t !== 'none' ? new DOMMatrix(t).m42 : 0;
+    const top = r.top - dy - s.top, bottom = r.bottom - dy - s.top;
+    if (top < bar - 1 || bottom > floor + 1 || r.left < s.left - 1 || r.right > s.right + 1) out.push(el.closest('.chapter').id + ' ' + Math.round(top) + '..' + Math.round(bottom) + ' of ' + Math.round(s.height) + ' (bar ' + Math.round(bar) + ', ruler ' + Math.round(floor) + ')');
   }
   return out;
 })()`;
@@ -204,16 +210,10 @@ async function shots() {
       await wait(2400);
       await walk(p);
       const check = await p.js(CHECK);
-      // The fit of every held scene, checked at each beat.
-      const fit = new Set();
-      const scenes = await p.js(`Array.from(document.querySelectorAll('[data-scene]')).map(s => ({ id: s.id, top: s.getBoundingClientRect().top + scrollY, beats: s.querySelectorAll('.beat').length || s.querySelectorAll('.shot').length }))`);
-      for (const sc of scenes) {
-        for (let b = 0; b < sc.beats; b++) {
-          await p.js(`scrollTo({ top: ${Math.round(sc.top)} + ${b} * 0.8 * innerHeight, behavior: 'instant' })`);
-          await wait(120);
-          for (const f of await p.js(FIT)) fit.add(f);
-        }
-      }
+      // The fit of every chapter's words on the held stage.
+      await p.js(`scrollTo({ top: innerHeight, behavior: 'instant' })`);
+      await wait(300);
+      const fit = new Set(await p.js(FIT));
       report.layout[`${s.width}-${theme}`] = { ...check, stageFit: [...fit], errors: p.errors };
       if (theme === 'dark' || s.width === 1440) report[`contrast-${s.width}-${theme}`] = await p.js(CONTRAST);
       if (theme === 'dark' && s.width >= 1440) {
@@ -268,15 +268,19 @@ async function calm() {
   await load(p);
   await wait(400);
   // Reduced motion: nothing waits for a scroll; the page is whole at once.
-  const hidden = await p.js(`Array.from(document.querySelectorAll('[data-reveal], .beat, .cam .shot, .morph > *, .hero-intro > *')).filter(e => getComputedStyle(e).opacity !== '1' || getComputedStyle(e).visibility === 'hidden').length`);
-  const held = await p.js(`Array.from(document.querySelectorAll('.stage')).filter(s => getComputedStyle(s).position === 'sticky').length`);
+  const hidden = await p.js(`Array.from(document.querySelectorAll('[data-reveal], .chapter, .ch-copy, .ch-fig')).filter(e => getComputedStyle(e).opacity !== '1' || getComputedStyle(e).visibility === 'hidden' || getComputedStyle(e).display === 'none').length`);
+  const held = await p.js(`Array.from(document.querySelectorAll('.film-stage')).filter(s => getComputedStyle(s).position === 'sticky').length`);
+  await walk(p);
+  // The still story: every chapter shows its poster (the finished drawing, not the ghost) and its words.
+  const posters = await p.js(`Array.from(document.querySelectorAll('.chapter')).map(li => { const i = li.querySelector('.ch-img'); return li.id + ' ' + (i && i.complete && i.naturalWidth ? i.currentSrc.split('/').pop() : 'none'); })`);
+  const canvas = await p.js(`(() => { const c = document.querySelector('.film-canvas'); return c ? (c.getClientRects().length ? 'shown' : 'not shown') + ', ' + c.width + ' px wide' : 'none'; })()`);
   const check = await p.js(CHECK);
   const running = await p.js(`document.getAnimations().filter(a => a.playState === 'running').length`);
   const file = path.join(dir, 'page-1440-dark-reduced.png');
   await fullPage(p, file);
   await wait(800);
   const autoplay = await p.js(`(() => { const v = document.querySelector('.launch-video'); return !!v && !v.paused; })()`);
-  report.calm = { file, hiddenAtOnce: hidden, heldScenes: held, runningAnimations: running, videoPlaying: autoplay, layout: { pageOverflow: check.pageOverflow, wide: check.wide, clipped: check.clipped } };
+  report.calm = { file, hiddenAtOnce: hidden, heldScenes: held, posters, canvas, runningAnimations: running, videoPlaying: autoplay, layout: { pageOverflow: check.pageOverflow, wide: check.wide, clipped: check.clipped } };
   p.win.destroy();
 }
 
@@ -347,68 +351,29 @@ async function hero() {
   p.win.destroy();
 }
 
-async function dial() {
+/** The film by its links: the hero's second button, a bar link and focus all move the film to their chapter. */
+async function film() {
   const p = await open({ width: 1440, height: 900 });
   await load(p);
-  await wait(1500);
-  for (let i = 0; i < 40 && (await p.js(`document.getElementById('live-dial').dataset.state`)) !== 'live'; i++) await wait(100);
-  await wait(1200);
-  const box = await p.js(`(() => { const r = document.querySelector('#live-dial .ins-dial-host').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 }; })()`);
-  const before = await p.js(`document.querySelector('#live-dial [role=slider]')?.getAttribute('aria-valuetext')`);
-  const wc = p.win.webContents;
-  const at = a => ({ x: Math.round(box.x + Math.cos(a) * box.r * 0.55), y: Math.round(box.y + Math.sin(a) * box.r * 0.55) });
-  const frames = await paintStrip(p, 1650, 150, async () => {
-    // A quarter turn clockwise from nine o'clock to twelve, in 30 steps over 0.6 s; then let go.
-    let a = Math.PI;
-    let pt = at(a);
-    wc.sendInputEvent({ type: 'mouseMove', ...pt });
-    wc.sendInputEvent({ type: 'mouseDown', ...pt, button: 'left', clickCount: 1 });
-    for (let i = 1; i <= 30; i++) {
-      await wait(20);
-      a = Math.PI + (Math.PI / 2) * (i / 30);
-      pt = at(a);
-      wc.sendInputEvent({ type: 'mouseMove', ...pt, button: 'left', modifiers: ['leftButtonDown'] });
-    }
-    wc.sendInputEvent({ type: 'mouseUp', ...pt, button: 'left', clickCount: 1 });
-  }, { fromAct: true });
-  const sheet = writeStrip(frames, path.join(out, 'dial'), 'dial');
-  await wait(600);
-  const read = await p.js(`({ cps: document.getElementById('ro-cps').textContent, every: document.getElementById('ro-iv').textContent, zone: document.getElementById('ro-zone').textContent, label: document.querySelector('#live-dial [role=slider]')?.getAttribute('aria-valuetext') })`);
-  // The keyboard: focus the dial, Page Up twice, End, Home.
-  const keys = [];
-  await p.js(`document.querySelector('#live-dial [role=slider]').focus()`);
-  for (const k of ['PageUp', 'PageUp', 'Up', 'End', 'Home']) {
-    wc.sendInputEvent({ type: 'keyDown', keyCode: k });
-    wc.sendInputEvent({ type: 'keyUp', keyCode: k });
-    await wait(250);
-    keys.push([k, await p.js(`document.querySelector('#live-dial [role=slider]').getAttribute('aria-valuetext') + ' / ' + document.getElementById('ro-zone').textContent`)]);
+  for (let i = 0; i < 60 && !(await p.js('!!window.__film && __film.ready()')); i++) {
+    if (i === 5) await p.js('window.__film && __film.preload()');
+    await wait(100);
   }
-  // The wheel over the dial, not yet taken in hand, scrolls the page: the pointer leaves, focus leaves, the pointer comes back.
-  const W = { x: Math.round(box.x + Math.cos(2.36) * box.r * 0.75), y: Math.round(box.y + Math.sin(2.36) * box.r * 0.75) };
-  const mouse = (type, pt, extra = {}) => p.send('Input.dispatchMouseEvent', { type, ...pt, ...extra });
-  await mouse('mouseMoved', { x: Math.max(4, Math.round(box.x - box.r - 60)), y: W.y });
-  await p.js(`document.activeElement.blur()`);
-  await p.js(`window.__wheel = []; addEventListener('wheel', e => { window.__wheel.push(String(e.target.className)); setTimeout(() => window.__wheel.push('prevented ' + e.defaultPrevented), 0); }, { capture: true, passive: true })`);
-  const y0 = await p.js('scrollY');
-  await mouse('mouseMoved', W);
-  await mouse('mouseWheel', W, { deltaX: 0, deltaY: 240 });
-  await wait(800);
-  const y1 = await p.js('scrollY');
-  const wheelLog = await p.js('window.__wheel.slice()');
-  await p.js(`scrollTo({ top: ${y0}, behavior: 'instant' })`);
-  await wait(300);
-  // Taken in hand (pressed on its scale), the same wheel turns the dial a detent and the page stays.
-  const c0 = await p.js(`document.querySelector('#live-dial [role=slider]').getAttribute('aria-valuetext')`);
-  await mouse('mousePressed', W, { button: 'left', clickCount: 1 });
-  await mouse('mouseReleased', W, { button: 'left', clickCount: 1 });
-  await wait(300);
-  const c1 = await p.js(`document.querySelector('#live-dial [role=slider]').getAttribute('aria-valuetext')`);
-  const ry = await p.js('scrollY');
-  await mouse('mouseWheel', W, { deltaX: 0, deltaY: -120 });
-  await wait(700);
-  const c2 = await p.js(`document.querySelector('#live-dial [role=slider]').getAttribute('aria-valuetext')`);
-  const ry1 = await p.js('scrollY');
-  report.dial = { sheet, frames: frames.map(f => f.t), before, after: read, keys, wheelBeforePress: { pageScrolled: y1 !== y0, y0, y1, wheelLog }, wheelAfterPress: { pageScrolled: ry1 !== ry, beforePress: c0, afterPress: c1, afterWheel: c2 }, errors: p.errors };
+  const at = async () => p.js(`({ P: Math.round(__film.P() * 100) / 100, on: document.querySelector('.chapter.is-on')?.id, focused: document.activeElement.tagName + ' ' + document.activeElement.textContent.trim().slice(0, 40), moving: __film.moving() })`);
+  const res = { start: await at() };
+  await p.js(`document.querySelector('.ch-0 a[href="#assembly"]').click()`);
+  await wait(2600);
+  res.seeHowItIsBuilt = await at();
+  await p.js(`document.querySelector('.nav a[href="#looks"]').click()`);
+  await wait(2600);
+  res.navLooks = await at();
+  await viewport(p, path.join(mkdir(path.join(out, 'shots')), 'film-looks-1440-dark.png'));
+  await p.js(`document.querySelector('#download .btn-primary').focus()`);
+  await wait(2600);
+  res.focusDownload = await at();
+  res.glass = await p.js(`(() => { const b = document.querySelector('.bar-in'); return { liquid: document.documentElement.classList.contains('glass-liquid'), lens: b.dataset.lgLens || null, filter: getComputedStyle(b).backdropFilter }; })()`);
+  res.errors = p.errors;
+  report.film = res;
   p.win.destroy();
 }
 
@@ -443,15 +408,15 @@ async function scroll() {
     const loaf = await p.js('window.__loaf.slice()');
     // At rest: stopped at the top of each scene and between, nothing asks for frames and no animation runs.
     const rest = [];
-    for (const id of ['top', 'studio', 'looks', 'compact', 'download']) {
-      await p.js(`(() => { const r = document.getElementById('${id}').getBoundingClientRect(); scrollTo({ top: scrollY + r.top + innerHeight * 0.9, behavior: 'instant' }); })()`);
+    for (const id of ['top', 'calibration', 'studio', 'looks', 'download', 'safety']) {
+      await p.js(`(() => { const i = window.__film ? __film.indexOf('${id}') : -1; if (i >= 0) return __film.go(i, 0.55, false); const r = document.getElementById('${id}').getBoundingClientRect(); scrollTo({ top: scrollY + r.top, behavior: 'instant' }); })()`);
       await wait(2000);
       const r0 = await p.js('window.__raf');
       await wait(1000);
       const r1 = await p.js('window.__raf');
-      rest.push({ at: id, framesAskedInOneSecond: r1 - r0, running: await p.js(`document.getAnimations().filter(a => a.playState === 'running').map(a => a.effect?.target?.className || '?')`), moving: await p.js('window.__scenes ? window.__scenes() : null') });
+      rest.push({ at: id, framesAskedInOneSecond: r1 - r0, running: await p.js(`document.getAnimations().filter(a => a.playState === 'running').map(a => a.effect?.target?.className || '?')`), moving: await p.js('window.__film ? __film.moving() : null') });
     }
-    res[`cpu${cpu}x`] = { scrollPx: h, scrollMs: ms, frames, longAnimationFrames: { count: loaf.length, over50ms: loaf.filter(x => x > 50).length, max: loaf.length ? Math.max(...loaf) : 0 }, cls: Math.round((await p.js('window.__cls')) * 10000) / 10000, shifts: await p.js('window.__shifts.slice(0, 10)'), rest, errors: p.errors };
+    res[`cpu${cpu}x`] = { gpu: GPU, scrollPx: h, scrollMs: ms, frames, longAnimationFrames: { count: loaf.length, over50ms: loaf.filter(x => x > 50).length, max: loaf.length ? Math.max(...loaf) : 0 }, cls: Math.round((await p.js('window.__cls')) * 10000) / 10000, shifts: await p.js('window.__shifts.slice(0, 10)'), rest, errors: p.errors };
     p.win.destroy();
   }
   report.scroll = res;
@@ -572,20 +537,11 @@ async function checks() {
     order.push(await k.js(`(() => { const a = document.activeElement; return a.tagName + ' ' + (a.getAttribute('aria-label') || a.textContent.trim().slice(0, 30)); })()`));
   }
   report.tabOrder = order;
-  // The looks by keyboard: focus Liquid Crystal in the list and press Enter; the scene scrolls to it and its picture is in front.
-  await k.js(`(() => { const r = document.getElementById('looks').getBoundingClientRect(); scrollTo({ top: scrollY + r.top, behavior: 'instant' }); })()`);
-  await wait(900);
-  await k.js(`document.querySelector('.look-list [data-goto="2"]').focus()`);
-  k.win.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Enter' });
-  k.win.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'Enter' });
-  await wait(2200);
-  report.looks = await k.js(`({ current: document.querySelector('.look-list [aria-current=true]')?.textContent.trim(), focused: document.activeElement.textContent.trim(), shown: Array.from(document.querySelectorAll('#looks .shot')).filter(i => Number(getComputedStyle(i).opacity) > 0.5).map(i => i.dataset.img + ' ' + getComputedStyle(i).opacity) })`);
-  await viewport(k, path.join(mkdir(path.join(out, 'shots')), 'looks-liquid-1440-dark.png'));
   // The theme button.
   const t0 = await k.js('document.documentElement.dataset.theme');
   await k.js(`document.querySelector('.theme').click()`);
   await wait(300);
-  report.theme = { before: t0, after: await k.js('document.documentElement.dataset.theme'), label: await k.js(`document.querySelector('.theme').getAttribute('aria-label')`), dialCanvasLight: await k.js(`getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim()`) };
+  report.theme = { before: t0, after: await k.js('document.documentElement.dataset.theme'), label: await k.js(`document.querySelector('.theme').getAttribute('aria-label')`), canvasLight: await k.js(`getComputedStyle(document.documentElement).getPropertyValue('--bg-canvas').trim()`), filmStaysDark: await k.js(`document.getElementById('film').dataset.theme`) };
   // The launch video: in view it loads and plays once.
   await k.js(`(() => { const v = document.querySelector('.launch-video'); const r = v.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - 100, behavior: 'instant' }); })()`);
   await wait(2500);
@@ -606,7 +562,7 @@ app.whenReady().then(async () => {
     if (want.has('shots')) await shots();
     if (want.has('calm')) await calm();
     if (want.has('hero')) await hero();
-    if (want.has('dial')) await dial();
+    if (want.has('film')) await film();
     if (want.has('scroll')) await scroll();
     if (want.has('checks')) await checks();
   } catch (err) {

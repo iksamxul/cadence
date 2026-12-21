@@ -47,28 +47,22 @@
     "w": 960,
     "h": 600,
     "file": "img/studio-960.webp",
-    "bytes": 44982
+    "bytes": 45072
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/studio-1440.webp",
-    "bytes": 79720
+    "bytes": 82242
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/studio-1920.webp",
-    "bytes": 116212
-   },
-   {
-    "w": 2559,
-    "h": 1599,
-    "file": "img/studio-2559.webp",
-    "bytes": 177466
+    "bytes": 115760
    }
   ],
-  "src": "w2/scene-hero.png",
+  "src": "w4/scene-hero.png",
   "crop": null,
   "scale": 1.5
  },
@@ -251,28 +245,22 @@
     "w": 960,
     "h": 600,
     "file": "img/look-light-960.webp",
-    "bytes": 46884
+    "bytes": 45746
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/look-light-1440.webp",
-    "bytes": 88684
+    "bytes": 86196
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/look-light-1920.webp",
-    "bytes": 130676
-   },
-   {
-    "w": 2559,
-    "h": 1599,
-    "file": "img/look-light-2559.webp",
-    "bytes": 198032
+    "bytes": 124422
    }
   ],
-  "src": "w2/scene-light.png",
+  "src": "w4/scene-light.png",
   "crop": null,
   "scale": 1.5
  },
@@ -285,28 +273,22 @@
     "w": 960,
     "h": 600,
     "file": "img/look-liquid-960.webp",
-    "bytes": 50528
+    "bytes": 48844
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/look-liquid-1440.webp",
-    "bytes": 90464
+    "bytes": 87262
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/look-liquid-1920.webp",
-    "bytes": 131156
-   },
-   {
-    "w": 2559,
-    "h": 1599,
-    "file": "img/look-liquid-2559.webp",
-    "bytes": 186254
+    "bytes": 126806
    }
   ],
-  "src": "w2/scene-liquid.png",
+  "src": "w4/scene-liquid.png",
   "crop": null,
   "scale": 1.5
  },
@@ -319,28 +301,22 @@
     "w": 960,
     "h": 600,
     "file": "img/look-sharp-960.webp",
-    "bytes": 46986
+    "bytes": 44666
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/look-sharp-1440.webp",
-    "bytes": 81026
+    "bytes": 77934
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/look-sharp-1920.webp",
-    "bytes": 115926
-   },
-   {
-    "w": 2559,
-    "h": 1599,
-    "file": "img/look-sharp-2559.webp",
-    "bytes": 163822
+    "bytes": 111668
    }
   ],
-  "src": "w2/scene-sharp.png",
+  "src": "w4/scene-sharp.png",
   "crop": null,
   "scale": 1.5
  },
@@ -353,28 +329,22 @@
     "w": 960,
     "h": 600,
     "file": "img/look-brass-960.webp",
-    "bytes": 49334
+    "bytes": 47678
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/look-brass-1440.webp",
-    "bytes": 93532
+    "bytes": 90904
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/look-brass-1920.webp",
-    "bytes": 145924
-   },
-   {
-    "w": 2559,
-    "h": 1599,
-    "file": "img/look-brass-2559.webp",
-    "bytes": 223436
+    "bytes": 134806
    }
   ],
-  "src": "w2/scene-brass.png",
+  "src": "w4/scene-brass.png",
   "crop": null,
   "scale": 1.5
  },
@@ -387,16 +357,16 @@
     "w": 380,
     "h": 132,
     "file": "img/pill-380.webp",
-    "bytes": 6168
+    "bytes": 6166
    },
    {
     "w": 760,
     "h": 264,
     "file": "img/pill-760.webp",
-    "bytes": 11830
+    "bytes": 11730
    }
   ],
-  "src": "w2/compact/pill-dark-firing.png",
+  "src": "w4/compact/pill-dark-firing.png",
   "crop": null,
   "scale": 2
  },
@@ -409,38 +379,38 @@
     "w": 88,
     "h": 88,
     "file": "img/orb-88.webp",
-    "bytes": 8860
+    "bytes": 9098
    },
    {
     "w": 176,
     "h": 176,
     "file": "img/orb-176.webp",
-    "bytes": 21200
+    "bytes": 22500
    }
   ],
-  "src": "w2/compact/orb-dark-firing.png",
+  "src": "w4/compact/orb-dark-firing.png",
   "crop": null,
   "scale": 2
  },
  "launch-poster": {
-  "w": 1440,
-  "h": 900,
+  "w": 2559,
+  "h": 1599,
   "css": null,
   "files": [
    {
     "w": 720,
     "h": 450,
     "file": "img/launch-poster-720.webp",
-    "bytes": 32536
+    "bytes": 30236
    },
    {
     "w": 1440,
     "h": 900,
     "file": "img/launch-poster-1440.webp",
-    "bytes": 86734
+    "bytes": 82774
    }
   ],
-  "src": "w2/launch/f051.png",
+  "src": "w4/launch/launch/f051.png",
   "crop": null,
   "scale": 1
  },
@@ -451,14 +421,388 @@
   "frames": 58,
   "ms": 1933,
   "file": "img/launch-1440.mp4",
-  "bytes": 758765,
+  "bytes": 733696,
   "mime": "video/mp4"
  },
  "og": {
   "w": 1200,
   "h": 630,
   "file": "og.jpg",
-  "bytes": 72413,
-  "src": "w3/scene-hero.png"
+  "bytes": 71719,
+  "src": "w5/scene-hero.png"
+ },
+ "poster-ghost": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-ghost-720.webp",
+    "bytes": 5420
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-ghost-1280.webp",
+    "bytes": 15578
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-ghost-1920.webp",
+    "bytes": 32338
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-ghost-2560.webp",
+    "bytes": 48918
+   }
+  ],
+  "src": "film/poster-ghost.png",
+  "crop": null,
+  "scale": 1
+ },
+ "poster-0": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-0-720.webp",
+    "bytes": 24456
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-0-1280.webp",
+    "bytes": 60478
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-0-1920.webp",
+    "bytes": 106632
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-0-2560.webp",
+    "bytes": 153802
+   }
+  ],
+  "src": "film/poster-0.png",
+  "crop": null,
+  "scale": 1
+ },
+ "poster-1": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-1-720.webp",
+    "bytes": 14734
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-1-1280.webp",
+    "bytes": 33784
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-1-1920.webp",
+    "bytes": 58880
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-1-2560.webp",
+    "bytes": 84990
+   }
+  ],
+  "src": "film/poster-1.png",
+  "crop": null,
+  "scale": 1
+ },
+ "poster-2": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-2-720.webp",
+    "bytes": 14628
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-2-1280.webp",
+    "bytes": 31550
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-2-1920.webp",
+    "bytes": 52758
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-2-2560.webp",
+    "bytes": 74778
+   }
+  ],
+  "src": "film/poster-2.png",
+  "crop": null,
+  "scale": 1
+ },
+ "poster-3": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-3-720.webp",
+    "bytes": 14472
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-3-1280.webp",
+    "bytes": 37112
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-3-1920.webp",
+    "bytes": 65306
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-3-2560.webp",
+    "bytes": 93496
+   }
+  ],
+  "src": "film/poster-3.png",
+  "crop": null,
+  "scale": 1
+ },
+ "poster-4": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-4-720.webp",
+    "bytes": 18416
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-4-1280.webp",
+    "bytes": 49266
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-4-1920.webp",
+    "bytes": 83992
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-4-2560.webp",
+    "bytes": 115862
+   }
+  ],
+  "src": "film/poster-4.png",
+  "crop": null,
+  "scale": 1
+ },
+ "poster-5": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-5-720.webp",
+    "bytes": 14364
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-5-1280.webp",
+    "bytes": 38070
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-5-1920.webp",
+    "bytes": 67834
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-5-2560.webp",
+    "bytes": 98138
+   }
+  ],
+  "src": "film/poster-5.png",
+  "crop": null,
+  "scale": 1
+ },
+ "poster-6": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-6-720.webp",
+    "bytes": 14034
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-6-1280.webp",
+    "bytes": 32808
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-6-1920.webp",
+    "bytes": 58888
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-6-2560.webp",
+    "bytes": 82318
+   }
+  ],
+  "src": "film/poster-6.png",
+  "crop": null,
+  "scale": 1
+ },
+ "poster-7": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-7-720.webp",
+    "bytes": 15258
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-7-1280.webp",
+    "bytes": 36724
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-7-1920.webp",
+    "bytes": 64142
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-7-2560.webp",
+    "bytes": 90762
+   }
+  ],
+  "src": "film/poster-7.png",
+  "crop": null,
+  "scale": 1
+ },
+ "poster-8": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-8-720.webp",
+    "bytes": 10518
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-8-1280.webp",
+    "bytes": 25532
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-8-1920.webp",
+    "bytes": 44962
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-8-2560.webp",
+    "bytes": 63358
+   }
+  ],
+  "src": "film/poster-8.png",
+  "crop": null,
+  "scale": 1
+ },
+ "poster-9": {
+  "w": 2560,
+  "h": 1600,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/poster-9-720.webp",
+    "bytes": 14236
+   },
+   {
+    "w": 1280,
+    "h": 800,
+    "file": "img/poster-9-1280.webp",
+    "bytes": 34090
+   },
+   {
+    "w": 1920,
+    "h": 1200,
+    "file": "img/poster-9-1920.webp",
+    "bytes": 60654
+   },
+   {
+    "w": 2560,
+    "h": 1600,
+    "file": "img/poster-9-2560.webp",
+    "bytes": 87652
+   }
+  ],
+  "src": "film/poster-9.png",
+  "crop": null,
+  "scale": 1
  }
 }

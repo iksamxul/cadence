@@ -1,0 +1,15 @@
+{
+  "source": "Cadence Studio, Stage tab, 1706 x 1066 at 1.5x, measured in the capture (lab/site/shots/w4/rects-main.json)",
+  "view": [1706, 1066],
+  "dial": [8, 96, 946, 946],
+  "bezel": 0.484,
+  "panels": [
+    { "name": "Command bar, with the tabs", "box": [8, 8, 1690, 36], "r": 10 },
+    { "name": "Idle · Arm", "box": [966, 96, 732, 147], "r": 13 },
+    { "name": "Click", "box": [966, 255, 369, 165], "r": 13 },
+    { "name": "Limits", "box": [1347, 255, 351, 165], "r": 13 },
+    { "name": "Rate shape", "box": [966, 432, 732, 59], "r": 13 },
+    { "name": "16-step groove", "box": [966, 503, 732, 429], "r": 13 },
+    { "name": "Humanize", "box": [966, 946, 732, 106], "r": 13 }
+  ]
+}

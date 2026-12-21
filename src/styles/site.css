@@ -33,7 +33,8 @@
   --gutter: clamp(16px, 4.2vw, 56px);
   --page: 1200px;
   --page-wide: 1440px;
-  --bar-h: 56px;
+  /* The bar: a 56px capsule with 12px of air above and below. */
+  --bar-h: 80px;
   --band: clamp(64px, 7.5vw, 120px);
   --t-hero: clamp(40px, 6.4vw, 84px);
   --t-h2: clamp(30px, 3.8vw, 52px);
@@ -108,31 +109,44 @@ kbd {
 .wrap-wide { width: min(var(--page-wide), 100% - 2 * var(--gutter)); margin-inline: auto; }
 
 /* ── The bar ─────────────────────────────────────────────────────────── */
+/* One capsule of glass floating over the page. Where the browser can (Chromium),
+   main.ts makes it the app's own liquid glass (cadence-kit/lib/liquidGlass.ts):
+   the page bends at its rim like the edge of a lens. Elsewhere it stays frosted. */
 .bar {
   position: sticky; top: 0; z-index: 40;
-  height: var(--bar-h);
-  background: var(--glass-fill);
+  height: var(--bar-h); padding-top: 12px;
+  pointer-events: none;
+}
+/* Over the film it takes no room: the stage runs under the glass from the first frame. */
+html.motion .bar { margin-bottom: calc(-1 * var(--bar-h)); }
+.bar-in {
+  pointer-events: auto;
+  width: min(var(--page-wide), 100% - 2 * var(--gutter)); height: 56px; margin-inline: auto;
+  padding: 0 7px 0 19px;
+  display: flex; align-items: center; gap: 24px;
+  border: 1px solid var(--hairline-strong); border-radius: 28px;
+  background-color: var(--glass-fill);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-  border-bottom: 1px solid var(--hairline);
 }
-.bar-in { width: min(var(--page-wide), 100% - 2 * var(--gutter)); height: 100%; margin-inline: auto; display: flex; align-items: center; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; text-decoration: none; }
 .emblem-gem { fill: var(--ink-1); }
 .nav { display: flex; gap: 4px; margin-left: 12px; }
 .nav a {
-  padding: 6px 12px; border-radius: var(--r-sm); text-decoration: none; color: var(--ink-2); font-size: 15px;
+  white-space: nowrap;
+  padding: 8px 14px; border-radius: 20px; text-decoration: none; color: var(--ink-2); font-size: 15px;
   transition: color var(--dur-1) var(--ease-calm), background-color var(--dur-1) var(--ease-calm);
 }
 .nav a:hover { color: var(--ink-1); background: var(--hairline); }
 .bar-end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .icon-btn {
   display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
-  border: 1px solid transparent; border-radius: var(--r-sm); background: none; color: var(--ink-2); cursor: pointer;
+  border: 1px solid transparent; border-radius: 20px; background: none; color: var(--ink-2); cursor: pointer;
   transition: color var(--dur-1) var(--ease-calm), background-color var(--dur-1) var(--ease-calm), border-color var(--dur-1) var(--ease-calm);
 }
 .icon-btn:hover { color: var(--ink-1); background: var(--hairline); }
 .icon-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.bar .btn-sm { min-height: 40px; border-radius: 20px; padding: 0 16px; }
 .theme { position: relative; }
 .theme svg { position: absolute; }
 html[data-theme='dark'] .theme .i-moon, html[data-theme='light'] .theme .i-sun { opacity: 0; transform: rotate(-40deg) scale(0.6); }
@@ -166,74 +180,120 @@ figure { margin: 0; }
 h2 { font-size: var(--t-h2); line-height: 1.08; letter-spacing: -0.02em; }
 h3 { font-size: var(--t-h3); line-height: 1.25; letter-spacing: -0.01em; }
 
-/* A product shot: the Studio window, 1706 by 1066, in a thin frame. */
+/* A product shot in a thin frame. */
 .device {
   position: relative;
-  aspect-ratio: 1706 / 1066;
   overflow: hidden;
   border-radius: 12px;
   border: 1px solid var(--hairline-strong);
   background: #07090d;
   box-shadow: 0 40px 80px -32px rgba(0, 0, 0, 0.6), 0 12px 24px -12px rgba(0, 0, 0, 0.4);
 }
-.cam { position: absolute; inset: 0; transform-origin: 0 0; }
-.cam > .shot { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cam > .shot:not(.is-on) { opacity: 0; }
+html[data-theme='light'] .eyebrow:not(.film *) { color: color-mix(in srgb, var(--accent) 72%, #000); }
 
-/* The sight: four brackets and a ring of ticks, the launch sequence's own marks. */
-.sight { position: absolute; inset: 0; pointer-events: none; }
-.bk { position: absolute; width: 20px; height: 20px; border: 0 solid var(--accent); opacity: 0.85; }
-.bk-tl { left: 0; top: 0; border-left-width: 1.5px; border-top-width: 1.5px; }
-.bk-tr { right: 0; top: 0; border-right-width: 1.5px; border-top-width: 1.5px; }
-.bk-bl { left: 0; bottom: 0; border-left-width: 1.5px; border-bottom-width: 1.5px; }
-.bk-br { right: 0; bottom: 0; border-right-width: 1.5px; border-bottom-width: 1.5px; }
-.sight-ring { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; overflow: visible; }
-.sight-ring line { stroke: var(--dial-tick); stroke-width: 0.5; }
-.sight-ring line.major { stroke: var(--ink-3); stroke-width: 0.6; }
+/* ── The film ────────────────────────────────────────────────────────────
+   Always the dark workshop (.look-scope re-declares the dark tokens), in both themes.
+   Still (reduced motion, Calm Motion, no WebGL 2, no script): each chapter is its poster and its words.
+   Moving: one held stage; the canvas and the HUD draw the story, the words hand off in place. */
+.film { position: relative; background: var(--bg-canvas); color: var(--ink-1); }
+.film-back { display: none; }
+.chapters { list-style: none; margin: 0; padding: 0; }
+.chapter {
+  width: min(var(--page-wide), 100% - 2 * var(--gutter)); margin-inline: auto;
+  display: grid; gap: 24px 56px; align-items: center;
+  padding-block: clamp(40px, 6vw, 96px);
+}
+.chapter + .chapter { border-top: 1px solid var(--hairline); }
+.ch-copy { display: grid; gap: 16px; justify-items: start; max-width: 34rem; }
+.ch-copy > p:not(.eyebrow):not(.fine) { color: var(--ink-2); }
+.ch-copy h1 { font-size: var(--t-hero); line-height: 1.02; letter-spacing: -0.03em; max-width: 11em; }
+.ch-copy .cta { margin-top: 4px; }
+.ch-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--hairline); }
+@media (min-width: 900px) {
+  .chapter { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .chapter > .ch-fig { order: 2; }
+}
 
-/* ── Scenes: in the still page every beat is in the flow; with motion the stage holds and the beats hand off ── */
-.scene { position: relative; }
-.stage { position: relative; }
-.beats { list-style: none; margin: 0; padding: 0; display: grid; gap: 40px; }
-.beat { display: grid; gap: 12px; align-content: start; max-width: 34em; }
-.beat > p:not(.eyebrow) { color: var(--ink-2); }
+/* The HUD: thin lines, monospace figures, one accent. */
+.hud { position: absolute; inset: 0; pointer-events: none; overflow: hidden; font-size: 13px; line-height: 20px; }
+.hud > * { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; }
+.hud-co::before { content: ''; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.hud-ln { position: absolute; left: 0; top: 0; width: 34px; height: 1px; background: var(--accent); transform-origin: 0 0; transform: rotate(-45deg); }
+.hud-ln::after { content: ''; position: absolute; left: 34px; top: 0; width: 20px; height: 1px; background: inherit; transform: rotate(45deg); transform-origin: 0 0; }
+.hud-tx { position: absolute; left: 0; top: -36px; display: grid; padding: 2px 6px; border-radius: 4px; background: rgba(7, 9, 13, 0.66); white-space: nowrap; text-align: left; }
+/* On a phone a long figure wraps rather than leaving the screen. */
+@media (max-width: 599px) {
+  .hud-tx { width: max-content; max-width: min(240px, 100vw - 32px); white-space: normal; }
+  html.motion .hud-ro { width: calc(100vw - 32px); padding: 8px 12px; gap: 0; }
+}
+.hud-lb { color: var(--ink-1); font-weight: 500; }
+.hud-vl { color: var(--ink-2); font: 400 12px/18px var(--font-mono); font-variant-numeric: tabular-nums; }
+.hud-vl:empty { display: none; }
+.hud-co.l .hud-ln { transform: rotate(-135deg); }
+.hud-co.l .hud-ln::after { transform: rotate(-45deg); }
+.hud-co.l .hud-tx { text-align: right; }
+.hud-bk { width: 16px; height: 16px; border: 0 solid var(--accent); }
+.hud-bk-tl { border-left-width: 1.5px; border-top-width: 1.5px; }
+.hud-bk-tr { border-right-width: 1.5px; border-top-width: 1.5px; }
+.hud-bk-br { border-right-width: 1.5px; border-bottom-width: 1.5px; }
+.hud-bk-bl { border-left-width: 1.5px; border-bottom-width: 1.5px; }
+.hud-ring { width: 200px; height: 200px; margin: -100px 0 0 -100px; }
+.hud-ring svg { width: 200px; height: 200px; overflow: visible; }
+.hud-ring line { stroke: var(--ink-3); stroke-width: 0.6; }
+.hud-ring line.major { stroke: var(--accent); stroke-width: 0.9; }
+.hud-ro {
+  width: 300px; padding: 12px 16px; display: grid; gap: 4px;
+  border: 1px solid var(--hairline-strong); border-radius: 10px; background: rgba(7, 9, 13, 0.72);
+}
+.hud-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.hud-k { color: var(--ink-3); font-size: 12px; }
+.hud-v { color: var(--ink-1); font: 500 13px/20px var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hud-tk { margin: -10px 0 0 -20px; width: 40px; text-align: center; color: var(--ink-2); font: 500 12px/20px var(--font-mono); }
+.hud-ruler { left: var(--gutter); right: var(--gutter); top: auto; bottom: 20px; height: 9px; opacity: 1; border-bottom: 1px solid var(--hairline-strong); will-change: auto; }
+.hud-rt { position: absolute; bottom: 0; width: 1px; height: 6px; background: var(--ink-3); }
+.hud-rt-end { margin-left: -1px; }
+.hud-mk { position: absolute; left: 0; bottom: -1px; width: 2px; height: 9px; margin-left: -1px; background: var(--accent); opacity: 1; }
+.hud-name { left: var(--gutter); top: auto; bottom: 36px; opacity: 1; color: var(--ink-3); font: 500 12px/16px var(--font-mono); white-space: pre; will-change: auto; }
 
-/* ── The hero: the dial ──────────────────────────────────────────────── */
-.hero { padding-block: clamp(32px, 5vw, 72px); }
-.hero-grid { width: min(1600px, 100% - 2 * var(--gutter)); margin-inline: auto; display: grid; gap: 40px; align-items: center; }
-.hero-text { display: grid; }
-.hero h1 { font-size: var(--t-hero); line-height: 1.02; letter-spacing: -0.03em; max-width: 11em; }
-.hero-intro { gap: 20px; max-width: 40em; }
-.hero-intro .cta { margin-top: 4px; }
-.zone h2 { font-size: clamp(36px, 4.4vw, 64px); }
-.zone-range { font: 500 clamp(17px, 1.4vw, 20px)/1.4 var(--font-sans); color: var(--ink-1) !important; }
-.zone-range .mono { font-size: 1.1em; margin-right: 4px; }
-.hero-dial { position: relative; display: grid; justify-items: center; gap: 16px; }
-.hero-dial .sight { inset: 0 auto auto 50%; width: var(--dial); height: var(--dial); margin-left: calc(var(--dial) / -2); }
-.hero-dial .sight .bk { width: 28px; height: 28px; }
-.dial-tilt { width: var(--dial); height: var(--dial); perspective: 1400px; }
-.hero-dial { --dial: min(88vw, 560px); }
-.dial-host { position: relative; width: 100%; height: 100%; border-radius: 50%; }
-.dial-host > .dial-still { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
-.dial-host > .ins-dial-host { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* What the app's base.css gives the dial: its type, and plain buttons and fields. */
-.dial-host { font-size: var(--fs-body); line-height: 1.45; -webkit-user-select: none; user-select: none; }
-.dial-host button, .dial-host input { font: inherit; color: inherit; letter-spacing: inherit; }
-.dial-host button { background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
-.dial-host input { -webkit-user-select: text; user-select: text; }
-.dial-host :focus:not(:focus-visible) { outline: none; }
-.dial-host canvas { display: block; }
-.readout { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 8px; margin-top: 4px; color: var(--ink-2); font-size: 15px; }
-.ro-fig { font: 500 20px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink-1); }
-.ro-sep { width: 1px; height: 14px; background: var(--hairline-strong); margin-inline: 8px; align-self: center; }
-.ro-zone { color: var(--ink-1); }
-.dial-note { max-width: 34em; text-align: center; }
-.scroll-cue { display: none; }
-
-/* ── The Studio tour ─────────────────────────────────────────────────── */
-.tour-grid { width: min(1680px, 100% - 2 * var(--gutter)); margin-inline: auto; display: grid; gap: 32px; align-items: center; }
-.tour-shot, .look-shot { position: relative; }
-.tour-cues { display: none; }
+/* Moving: the film holds the screen for its chapters. */
+html.motion .film { height: calc((var(--film-screens) + 1) * 100svh); }
+html.motion .film-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+html.motion .film-back { display: block; position: absolute; inset: 0; z-index: 1; }
+html.motion .film-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+html.motion .chapters { position: absolute; inset: 0; display: grid; }
+html.motion .chapter {
+  grid-area: 1 / 1; width: auto; margin: 0; display: flex; align-items: center;
+  padding: calc(var(--bar-h) + 24px) var(--gutter) 72px; border: 0;
+}
+html.motion .ch-copy { position: relative; z-index: 2; width: min(30rem, 36vw); max-width: none; will-change: transform, opacity; pointer-events: none; }
+html.motion .chapter.is-on .ch-copy { pointer-events: auto; }
+html.motion .chapter:not(.ch-0) .ch-copy { opacity: 0; }
+html.motion .ch-fig { display: none; }
+/* The first chapter's poster is the stage's first paint, under the canvas until the canvas has drawn. */
+html.motion .ch-0 .ch-fig { display: block; position: absolute; inset: 0; z-index: 0; }
+html.motion .ch-0 .ch-img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
+html.motion .ch-copy h2 { font-size: clamp(30px, 3.2vw, 48px); }
+/* Wide screens: a soft shade behind the words, so the scene can pass under them. */
+@media (min-width: 900px) and (min-aspect-ratio: 23/20) {
+  html.motion .chapters::before {
+    content: ''; position: absolute; inset: 0 auto 0 0; width: min(52rem, 56vw); z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, rgba(7, 9, 13, 0.82), rgba(7, 9, 13, 0.56) 50%, rgba(7, 9, 13, 0));
+  }
+}
+/* Tall or narrow screens: the subject above, the words below on a quiet scrim. */
+@media (max-width: 899px), (max-aspect-ratio: 23/20) {
+  html.motion .chapter { align-items: flex-end; padding-bottom: 64px; }
+  html.motion .ch-copy { width: 100%; max-width: 36rem; gap: 12px; }
+  html.motion .chapters::before { content: ''; position: absolute; inset: auto 0 0 0; height: 58%; z-index: 1; background: linear-gradient(to top, rgba(7, 9, 13, 0.94) 40%, rgba(7, 9, 13, 0)); pointer-events: none; }
+  html.motion .ch-copy h1 { font-size: clamp(34px, 8vw, 56px); }
+  html.motion .ch-copy h2 { font-size: clamp(26px, 6vw, 36px); }
+  html.motion .ch-copy > p { font-size: 15px; line-height: 1.5; }
+  html.motion .ch-copy .lede { font-size: 16px; }
+  html.motion .hud-ro { width: 260px; }
+}
+@media (max-width: 899px) and (max-height: 760px) {
+  html.motion .ch-copy .fine { display: none; }
+}
 
 /* ── Safety ──────────────────────────────────────────────────────────── */
 .band { padding-block: var(--band); position: relative; }
@@ -254,31 +314,6 @@ h3 { font-size: var(--t-h3); line-height: 1.25; letter-spacing: -0.01em; }
 .rules { display: grid; gap: 12px; margin-top: clamp(40px, 5vw, 64px); padding-top: 32px; border-top: 1px solid var(--hairline); max-width: 48em; }
 .rules p { color: var(--ink-2); }
 
-/* ── Looks ───────────────────────────────────────────────────────────── */
-.looks-copy { display: grid; gap: 16px; align-content: start; max-width: 34em; }
-.looks-copy > p:not(.eyebrow):not(.fine) { color: var(--ink-2); }
-.look-list { position: relative; list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; }
-.look-list button {
-  position: relative; z-index: 1; width: 100%; min-height: 48px; padding: 8px 16px;
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px;
-  border: 1px solid transparent; border-radius: var(--r-md); background: none; cursor: pointer; text-align: left;
-  color: var(--ink-2); font: 500 16px/1.3 var(--font-sans);
-}
-.look-list button:hover { color: var(--ink-1); }
-.look-list button[aria-current='true'] { color: var(--ink-1); border-color: var(--frost-stroke); background: var(--frost-fill); }
-.look-note { font: 400 14px/1.3 var(--font-sans); color: var(--ink-3); }
-
-/* ── Pill and orb ────────────────────────────────────────────────────── */
-.morph { position: relative; display: grid; gap: 24px; justify-items: center; }
-.pill-img { width: min(380px, 100%); }
-.orb-img { width: 88px; }
-/* Held on screen, the pill and orb are shown at twice their size, the scale they were captured at. */
-@media (min-width: 1000px) and (min-height: 640px), (max-width: 999px) and (min-height: 720px) {
-  html.motion .compact-scene .pill-img { width: min(760px, 100%); }
-  html.motion .compact-scene .orb-img { width: 176px; }
-}
-.morph-pill, .morph-orb { display: grid; place-items: center; }
-
 /* ── Launch ──────────────────────────────────────────────────────────── */
 .launch { display: grid; gap: clamp(28px, 4vw, 64px); align-items: center; }
 .launch-copy { display: grid; gap: 16px; justify-items: start; max-width: 34em; }
@@ -288,103 +323,28 @@ h3 { font-size: var(--t-h3); line-height: 1.25; letter-spacing: -0.01em; }
 .launch-video { opacity: 0; transition: opacity var(--dur-2) var(--ease-calm); }
 .launch-video.is-on { opacity: 1; }
 
-/* ── Download and foot ───────────────────────────────────────────────── */
-.download { position: relative; display: grid; justify-items: center; text-align: center; padding: clamp(40px, 6vw, 88px) 24px; }
-.download .section-lede { margin-inline: auto; }
-.download .cta { margin-top: 32px; justify-content: center; }
-.download .sight .bk { width: 32px; height: 32px; }
+/* ── Foot ──────────────────────────────────────────────────────────── */
 .foot { padding-block: 48px 64px; border-top: 1px solid var(--hairline); color: var(--ink-2); font-size: 15px; }
 .foot-in { display: grid; gap: 8px; }
 .foot-brand { display: flex; align-items: center; gap: 8px; color: var(--ink-1); }
 
-/* ── The still page's layout of the scenes ───────────────────────────── */
-.tour .cam, .looks-scene .cam { position: static; display: grid; gap: 16px; }
-.tour .cam > .shot, .looks-scene .cam > .shot { position: static; opacity: 1; border-radius: 12px; border: 1px solid var(--hairline-strong); }
-.tour .device, .looks-scene .device { aspect-ratio: auto; overflow: visible; border: 0; background: none; box-shadow: none; }
-.tour .sight-box { display: none; }
-.morph-studio { width: 100%; }
-.morph-studio .shot { width: 100%; }
-.tour, .looks-scene, .compact-scene { padding-block: var(--band); border-top: 1px solid var(--hairline); }
 
 @media (min-width: 640px) {
   .safety-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tour .cam, .looks-scene .cam { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1000px) {
   .safety-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .launch { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  .hero-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; }
-  .hero-dial { --dial: min(44vw, 680px, 100svh - 260px); }
-  .tour-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: clamp(40px, 4vw, 80px); }
 }
-@media (max-width: 760px) {
+@media (max-width: 879px) {
   .nav { display: none; }
 }
 @media (max-width: 420px) {
+  .bar-in { padding-left: 15px; }
   .bar-end .btn-sm { padding: 0 12px; }
   .cta .btn { width: 100%; }
 }
 
-/* ── Motion: the scenes hold and the beats hand off (never with reduced motion or Calm Motion) ──
-   A scene holds only where it fits one screen: the hero from 1000 by 640, the others from 1000 by 640 or,
-   on narrow screens, from 720 tall. main.ts reads the same two queries. */
-@media (min-width: 1000px) and (min-height: 640px) {
-  html.motion .hero { --beats: 4; }
-}
-@media (min-width: 1000px) and (min-height: 640px), (max-width: 999px) and (min-height: 720px) {
-  html.motion .tour { --beats: 7; }
-  html.motion .looks-scene { --beats: 5; }
-  html.motion .compact-scene { --beats: 3; }
-  html.motion .scene:not(.hero) { --hold: 80svh; height: calc(100svh + (var(--beats) - 1) * var(--hold) + 30svh); padding-block: 0; border-top: 0; }
-  html.motion .scene:not(.hero) .stage {
-    position: sticky; top: 0; height: 100svh; overflow: hidden;
-    display: grid; align-items: center; padding-top: var(--bar-h);
-  }
-  html.motion .scene:not(.hero) .beats { gap: 0; }
-  html.motion .scene:not(.hero) .beats > .beat { grid-area: 1 / 1; }
-  html.motion .scene:not(.hero) .beats > .beat:not([data-beat='0']) { opacity: 0; }
-  html.motion .tour .cam, html.motion .looks-scene .cam { position: absolute; display: block; }
-  html.motion .tour .cam > .shot, html.motion .looks-scene .cam > .shot { position: absolute; border: 0; border-radius: 0; }
-  html.motion .tour .cam > .shot:not(.is-on), html.motion .looks-scene .cam > .shot:not(.is-on) { opacity: 0; }
-  html.motion .tour .device, html.motion .looks-scene .device {
-    aspect-ratio: 1706 / 1066; overflow: hidden; border: 1px solid var(--hairline-strong); background: #07090d;
-    box-shadow: 0 40px 80px -32px rgba(0, 0, 0, 0.6), 0 12px 24px -12px rgba(0, 0, 0, 0.4);
-  }
-  html.motion .tour .sight-box { display: block; }
-  html.motion .tour-shot, html.motion .look-shot { width: min(100%, (100svh - var(--bar-h) - 64px) * 1.6); justify-self: center; }
-  html.motion .compact-scene .morph { display: grid; place-items: center; }
-  html.motion .compact-scene .morph > * { grid-area: 1 / 1; }
-  html.motion .morph-pill:not(.is-on), html.motion .morph-orb:not(.is-on) { opacity: 0; }
-  html.motion .morph-studio { width: min(100%, (100svh - var(--bar-h) - 64px) * 1.6); }
-  html.motion .cam, html.motion .shot, html.motion .scene:not(.hero) .beat, html.motion .morph > *, html.motion .tour-shot { will-change: transform, opacity; }
-}
-@media (min-width: 1000px) and (min-height: 640px) {
-  html.motion .hero { height: calc(100svh + (var(--beats) - 1) * 80svh + 30svh); padding-block: 0; }
-  html.motion .hero .stage {
-    position: sticky; top: 0; height: 100svh; overflow: hidden;
-    display: grid; align-items: center; padding-top: var(--bar-h);
-  }
-  html.motion .hero .beats { gap: 0; }
-  html.motion .hero .beats > .beat { grid-area: 1 / 1; align-self: center; }
-  html.motion .hero .beats > .beat:not([data-beat='0']) { opacity: 0; }
-  html.motion .hero .beat, html.motion .dial-tilt, html.motion .hero-dial .sight-ring { will-change: transform, opacity; }
-  html.motion .scroll-cue { display: block; position: absolute; left: 50%; bottom: 24px; width: 1px; height: 40px; margin-left: -0.5px; background: var(--hairline-strong); overflow: hidden; }
-  html.motion .scroll-cue span { display: block; width: 1px; height: 12px; background: var(--ink-2); }
-}
-@media (max-width: 999px) and (min-height: 720px) {
-  html.motion .scene:not(.hero) .stage { align-items: start; padding-top: calc(var(--bar-h) + 16px); }
-  html.motion .scene:not(.hero) .tour-grid { gap: 16px; align-content: start; }
-  html.motion .scene:not(.hero) .beat p:not(.eyebrow) { font-size: 15px; line-height: 1.5; }
-  html.motion .scene:not(.hero) .beat h2 { font-size: 28px; }
-  html.motion .scene:not(.hero) .beat h3 { font-size: 20px; }
-  html.motion .looks-copy > p:not(.eyebrow):not(.fine), html.motion .looks-copy .fine { display: none; }
-  html.motion .look-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  html.motion .look-list button { min-height: 44px; padding: 6px 12px; font-size: 14px; }
-  html.motion .look-list .look-note { display: none; }
-}
-
-/* Before the script runs, the opening waits a little low but in view, so the first paint is the whole page. */
-html.motion:not(.motion-ready) .hero-intro > * { transform: translateY(16px); }
 /* Before the script runs, the reveals wait in place; the script fades them in. */
 html.motion-ready.motion [data-reveal]:not([data-shown]) { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {

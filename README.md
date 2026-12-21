@@ -3,8 +3,14 @@
 The showcase page for Cadence, an auto-clicker for Windows. GitHub Pages serves
 it from `docs/` at <https://iksamxul.github.io/cadence/>.
 
-Every picture on the page is a capture of the app. The dial in the page is the
-app's own rate dial, compiled from its source. The page sets no cookies and
+The page is a scroll film: one held stage, drawn in WebGL 2 by the page's own
+code (no library), that tells how Cadence is built in ten chapters, from the
+rate dial's blueprint to the whole Studio. The Studio, the looks, the pill and
+the orb in it are captures of the app; every figure on screen (rates,
+intervals, the timing spreads) is worked out at build time by the app's own
+code. The bar is the app's liquid glass. With reduced motion, or without
+WebGL 2, the page is a still story: one poster frame and the words for each
+chapter. The page sets no cookies and
 loads nothing from other sites: fonts, pictures, the video and the scripts all
 come from `docs/`. Both pages carry a content security policy that allows only
 their own files, so a stray outside request would be blocked.
@@ -52,12 +58,17 @@ installer, and publish it. The button needs no change.
 
 ### Before you publish: what becomes public
 
-- `docs/js/` holds Cadence's rate dial and motion kit, minified and compiled
-  from the app's source. Cadence's `package.json` says `"license": "UNLICENSED"`.
+- `docs/js/` holds parts of Cadence compiled from the app's source: its motion
+  kit, its liquid glass, and the formatters and timing maths behind the
+  film's figures. Cadence's `package.json` says `"license": "UNLICENSED"`.
   Publishing the page makes that compiled code public. No source files, source
   maps or comments are included.
-- The captures show the app at commit `61df821` (see `src/klick-rev.txt`).
-  The dial in the page is compiled from that same commit, so the two match.
+- The code is taken from commit `2fd8520` (see `src/klick-rev.txt`), the
+  newest when this was built, so the film's figures and its seven timing
+  kinds (ex-Gaussian and Weibull included) are the app's current ones. The
+  captures were taken on 21 December 2026 from the working tree whose layout
+  work became that commit (tabs in the command bar). Work on the Stage tab
+  was still in progress then; recapture when it is committed.
 
 ## Working on it
 
@@ -67,10 +78,11 @@ repository is expected at `../../Klick`, or wherever `KLICK` points.
 
 | Step | Command | What it does |
 | --- | --- | --- |
-| Build | `node tools/build.mjs` | Compiles `src/` into `docs/`: the page, the 404 page, the CSS (Cadence's tokens, motion kit and instrument styles first, then `src/styles/site.css`) and the scripts. Takes the dial's source from the commit in `src/klick-rev.txt` with `git archive`, never from files being edited. |
+| Build | `node tools/build.mjs` | Compiles `src/` into `docs/`: the page, the 404 page, the CSS (Cadence's tokens, glass and motion kit styles first, then `src/styles/site.css`) and the scripts. Works out the film's figures with the app's own humanize code. Takes Cadence's source from the commit in `src/klick-rev.txt` with `git archive`, never from files being edited. |
 | Preview | `node tools/serve.mjs` | Serves `docs/` at <http://localhost:4173/cadence/> the way Pages will, 404 page included. |
 | Pictures | `<Klick>/node_modules/electron/dist/electron.exe tools/encode.cjs [names]` | Crops and encodes the captures listed in `tools/assets.json` into `docs/img/` (WebP at several widths), the launch video (MP4), `docs/og.jpg` and the icons. It records sizes in `src/images.json`. Captures are read from `CAPTURES`, by default `../../Klick/lab/site/shots`. |
-| Proof | `<Klick>/node_modules/electron/dist/electron.exe tools/proof.cjs [jobs]` | Runs offscreen. It captures the page at 360, 768, 1440 and 2560 wide in dark and light, with reduced motion, as frame strips of the opening and of the dial being turned. It also checks links, layout, contrast and tab order, works the looks switcher, the theme button and the launch video, and measures weight and timing. Results go to `proof/`, which is not committed. |
+| Film frames | `<Klick>/node_modules/electron/dist/electron.exe tools/film.cjs posters` | Draws the poster frames of the still story from the film itself, offscreen, into `film/` beside the captures; `tools/encode.cjs poster-ghost,poster-0,...,poster-9` then encodes them. `film.cjs frames 1440x900 0.5,1.5` draws any frames for a look. |
+| Proof | `<Klick>/node_modules/electron/dist/electron.exe tools/proof.cjs [jobs] [--gpu]` | Runs offscreen. It captures the page at 360, 768, 1440 and 2560 wide in dark and light, with reduced motion, and as a frame strip down the film. It checks links, layout, the fit of every chapter's words, contrast and tab order, follows the film's links, works the theme button and the launch video, and measures weight and timing. Software GL unless `--gpu` (an offscreen window shows a WebGL canvas in captures only without the GPU), so time the scroll with `scroll --gpu`. Results go to `proof/`, which is not committed. |
 
 ### Taking new captures
 
@@ -84,7 +96,9 @@ new captures:
 1. Put the commit they were taken from in `src/klick-rev.txt`.
 2. Check the crop boxes in `tools/assets.json`, which are in CSS pixels of a
    1440 by 900 window, if the app's layout moved.
-3. Run `tools/encode.cjs`, then `tools/build.mjs`, then `tools/proof.cjs`.
+3. Run `tools/encode.cjs`, then `tools/build.mjs`, then `tools/film.cjs posters`,
+   `tools/encode.cjs` for the posters and `tools/build.mjs` again, then
+   `tools/proof.cjs`.
 
 ## Layout
 
@@ -92,9 +106,11 @@ new captures:
 src/index.html        the page, with placeholders the build fills (pictures, video, CSS, script)
 src/404.html          the not-found page
 src/styles/site.css   the page's own layout; colours, type and motion come from Cadence's tokens
-src/ts/main.ts        theme, reveals, the opening, the looks switcher, the launch video
-src/ts/dial.ts        mounts Cadence's rate dial and the readouts around it
+src/ts/main.ts        theme, the bar's liquid glass, reveals, the film's links, the launch video
+src/ts/film/          the film: gl.ts (WebGL 2 helpers), world.ts (the scene, camera and
+                      what each chapter shows), hud.ts (callouts, readout, ruler), index.ts
+src/film-studio.json  where the Studio's panels sit in the capture the film assembles
 src/images.json       what tools/encode.cjs wrote: every picture's widths and sizes
-tools/                build, serve, encode, proof
+tools/                build, serve, encode, film frames, proof
 docs/                 what Pages serves (built; commit it)
 ```

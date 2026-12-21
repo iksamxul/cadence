@@ -1,135 +1,58 @@
 {
  "images": [
   {
-   "name": "dial-still",
-   "src": "w2/scene-hero.png",
-   "scale": 1.5,
-   "crop": [
-    184,
-    90,
-    950,
-    950
-   ],
-   "widths": [
-    480,
-    720,
-    1080,
-    1425
-   ]
-  },
-  {
    "name": "studio",
-   "src": "w2/scene-hero.png",
+   "src": "w4/scene-hero.png",
    "scale": 1.5,
    "widths": [
     960,
     1440,
-    1920,
-    2559
-   ]
-  },
-  {
-   "name": "groove",
-   "src": "w2/scene-groove.png",
-   "scale": 1.5,
-   "widths": [
-    960,
-    1440,
-    1920,
-    2559
-   ]
-  },
-  {
-   "name": "spatial",
-   "src": "w2/scene-spatial.png",
-   "scale": 1.5,
-   "widths": [
-    960,
-    1440,
-    1920,
-    2559
-   ]
-  },
-  {
-   "name": "flow",
-   "src": "w2f/scene-flow.png",
-   "scale": 1.5,
-   "widths": [
-    960,
-    1440,
-    1920,
-    2559
-   ]
-  },
-  {
-   "name": "humanize",
-   "src": "w2/scene-humanize.png",
-   "scale": 1.5,
-   "widths": [
-    960,
-    1440,
-    1920,
-    2559
-   ]
-  },
-  {
-   "name": "run",
-   "src": "w2/scene-firing.png",
-   "scale": 1.5,
-   "widths": [
-    960,
-    1440,
-    1920,
-    2559
+    1920
    ]
   },
   {
    "name": "look-light",
-   "src": "w2/scene-light.png",
+   "src": "w4/scene-light.png",
    "scale": 1.5,
    "widths": [
     960,
     1440,
-    1920,
-    2559
+    1920
    ]
   },
   {
    "name": "look-liquid",
-   "src": "w2/scene-liquid.png",
+   "src": "w4/scene-liquid.png",
    "scale": 1.5,
    "widths": [
     960,
     1440,
-    1920,
-    2559
+    1920
    ]
   },
   {
    "name": "look-sharp",
-   "src": "w2/scene-sharp.png",
+   "src": "w4/scene-sharp.png",
    "scale": 1.5,
    "widths": [
     960,
     1440,
-    1920,
-    2559
+    1920
    ]
   },
   {
    "name": "look-brass",
-   "src": "w2/scene-brass.png",
+   "src": "w4/scene-brass.png",
    "scale": 1.5,
    "widths": [
     960,
     1440,
-    1920,
-    2559
+    1920
    ]
   },
   {
    "name": "pill",
-   "src": "w2/compact/pill-dark-firing.png",
+   "src": "w4/compact/pill-dark-firing.png",
    "scale": 2,
    "widths": [
     380,
@@ -138,7 +61,7 @@
   },
   {
    "name": "orb",
-   "src": "w2/compact/orb-dark-firing.png",
+   "src": "w4/compact/orb-dark-firing.png",
    "scale": 2,
    "widths": [
     88,
@@ -147,18 +70,139 @@
   },
   {
    "name": "launch-poster",
-   "src": "w2/launch/f051.png",
+   "src": "w4/launch/launch/f051.png",
    "scale": 1,
    "widths": [
     720,
     1440
+   ]
+  },
+  {
+   "name": "poster-ghost",
+   "src": "film/poster-ghost.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
+   ]
+  },
+  {
+   "name": "poster-0",
+   "src": "film/poster-0.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
+   ]
+  },
+  {
+   "name": "poster-1",
+   "src": "film/poster-1.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
+   ]
+  },
+  {
+   "name": "poster-2",
+   "src": "film/poster-2.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
+   ]
+  },
+  {
+   "name": "poster-3",
+   "src": "film/poster-3.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
+   ]
+  },
+  {
+   "name": "poster-4",
+   "src": "film/poster-4.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
+   ]
+  },
+  {
+   "name": "poster-5",
+   "src": "film/poster-5.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
+   ]
+  },
+  {
+   "name": "poster-6",
+   "src": "film/poster-6.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
+   ]
+  },
+  {
+   "name": "poster-7",
+   "src": "film/poster-7.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
+   ]
+  },
+  {
+   "name": "poster-8",
+   "src": "film/poster-8.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
+   ]
+  },
+  {
+   "name": "poster-9",
+   "src": "film/poster-9.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1280,
+    1920,
+    2560
    ]
   }
  ],
  "videos": [
   {
    "name": "launch",
-   "frames": "w2/launch",
+   "frames": "w4/launch/launch",
    "fps": 30,
    "width": 1440,
    "hold": 6,
@@ -167,7 +211,7 @@
   }
  ],
  "og": {
-  "src": "w3/scene-hero.png",
+  "src": "w5/scene-hero.png",
   "width": 1200,
   "height": 630,
   "shotX": 500,

@@ -16,7 +16,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const klick = path.resolve(process.env.KLICK || path.join(root, '..', '..', 'Klick'));
@@ -101,23 +101,62 @@ const tokens = blocks(fs.readFileSync(path.join(kit, 'styles', 'tokens.css'), 'u
 for (const need of ['--bg-canvas', '--ink-1', '--accent', '--dial-face-1', '--ease-spring', 'html[data-theme="light"]', 'html.calm-motion']) {
   if (!tokens.includes(need)) throw new Error(`tokens.css no longer has ${need}; the site's colours would be missing`);
 }
-// The dial's right-click menu is the app's popover with select rows: only those rules of controls.css.
-const menuRules = blocks(fs.readFileSync(path.join(kit, 'styles', 'controls.css'), 'utf8'))
-  .filter(b => selectorOf(b).split(',').some(sel => /^\.(pop|select-list|select-opt)\b/.test(sel.trim())))
+// The bar is the app's liquid glass: glass.css, less its popover and toast rules.
+const glassRules = blocks(fs.readFileSync(path.join(kit, 'styles', 'glass.css'), 'utf8'))
+  .filter(b => !/\.(pop|toast)\b/.test(selectorOf(b)))
   .join('');
 const cssSource = [
-  `/* Cadence ${rev}: tokens.css (Mercury Frost), fx.css, instruments.css, the popover and select rows of controls.css */`,
+  `/* Cadence ${rev}: tokens.css (Mercury Frost), glass.css (less popovers and toasts), fx.css */`,
   tokens,
-  menuRules,
+  glassRules,
   fs.readFileSync(path.join(kit, 'fx', 'fx.css'), 'utf8'),
-  fs.readFileSync(path.join(kit, 'instruments', 'instruments.css'), 'utf8'),
   fs.readFileSync(path.join(root, 'src', 'styles', 'site.css'), 'utf8')
 ].join('\n');
 const css = (await esbuild.transform(cssSource, { loader: 'css', minify: true, target: ['chrome110', 'firefox115', 'safari16'] })).code;
 const cssName = `site-${hash(css)}.css`;
 write(cssName, css);
 
-/* ───────────── Script: the page, and the dial as its own chunk ───────────── */
+/* ───────────── Figures the film shows, computed by the app's own code ───────────── */
+
+// The timing curves and the 90% band of gaps come from the Humanize tab's own
+// computeCurve, run here on the default profile, so every figure is the app's.
+const figEntry = path.join(root, '.cache', 'figures-entry.ts');
+fs.mkdirSync(path.dirname(figEntry), { recursive: true });
+fs.writeFileSync(figEntry, `
+import { computeCurve } from ${JSON.stringify(path.join(kit, 'studio', 'tabs', 'humanize', 'curve.ts').replace(/\\/g, '/'))};
+import { defaultHumanize } from ${JSON.stringify(path.join(shared, 'model.ts').replace(/\\/g, '/'))};
+export function figures() {
+  const base = defaultHumanize().interval;
+  const kinds = {};
+  for (const kind of ['uniform', 'gaussian', 'lognormal', 'pink', 'custom', 'exgauss', 'weibull']) {
+    const d = computeCurve({ ...base, kind }, 1);
+    const src = d.curve ?? d.hist;
+    const n = 72, ys = [];
+    for (let i = 0; i < n; i++) {
+      const f = (i / (n - 1)) * (src.length - 1), k = Math.floor(f), w = f - k;
+      ys.push(src[k] * (1 - w) + (src[Math.min(src.length - 1, k + 1)] ?? 0) * w);
+    }
+    const peak = Math.max(...ys) || 1;
+    kinds[kind] = { lo: d.lo, hi: d.hi, ys: ys.map(y => Math.round((y / peak) * 1000) / 1000), p05: d.p05, p95: d.p95, mean: d.mean };
+  }
+  return { kind: base.kind, kinds };
+}
+`);
+const figOut = path.join(root, '.cache', 'figures.mjs');
+await esbuild.build({ entryPoints: [figEntry], outfile: figOut, bundle: true, format: 'esm', platform: 'node', logLevel: 'warning', plugins: [{
+  name: 'no-vite-glob-fig',
+  setup(b) {
+    b.onLoad({ filter: /\.ts$/ }, args => {
+      const src = fs.readFileSync(args.path, 'utf8');
+      if (!src.includes('import.meta.glob')) return undefined;
+      return { contents: src.replace(/import\.meta\.glob(?:<[^>]*>)?\((?:[^()]|\([^()]*\))*\)/g, '({})'), loader: 'ts' };
+    });
+  }
+}] });
+const figures = (await import(`${pathToFileURL(figOut).href}?t=${Date.now()}`)).figures();
+console.log(`Figures: default ${figures.kind}, 90% of gaps ${figures.kinds[figures.kind].p05.toFixed(3)}–${figures.kinds[figures.kind].p95.toFixed(3)} of the base gap`);
+
+/* ───────────── Script: the page, and the film as its own chunk ───────────── */
 
 const js = await esbuild.build({
   entryPoints: { main: path.join(root, 'src', 'ts', 'main.ts') },
@@ -130,6 +169,7 @@ const js = await esbuild.build({
   entryNames: '[name]-[hash]',
   chunkNames: '[name]-[hash]',
   alias: { 'cadence-kit': kit, 'cadence-shared': shared },
+  define: { __FIGURES__: JSON.stringify(figures) },
   // The kit's own stylesheet imports are already in the page's one stylesheet.
   loader: { '.css': 'empty' },
   // import.meta.glob is Vite's. The kit uses it for optional layers (lens glass, edge light) that "simply do
@@ -183,10 +223,17 @@ function render(file, { abs = false } = {}) {
     sizesOf[name] ??= sizes;
     return img(name, sizes, alt, loading || 'lazy', cls || '');
   });
-  html = html.replace(/<!--preload:([^>]+?)-->/g, (_, name) => {
+  // A <source> for a <picture>: another image for a media query (the film's faint first frame).
+  html = html.replace(/<!--source:([^|>]+)\|([^|>]*)\|([^|>]*)-->/g, (_, name, sizes, media) => {
+    const m = images[name];
+    if (!m) throw new Error(`no image named ${name}; run tools/encode.cjs`);
+    sizesOf[name] ??= sizes;
+    return `<source media="${esc(media)}" srcset="${m.files.map(f => `${f.file} ${f.w}w`).join(', ')}" sizes="${esc(sizes)}">`;
+  });
+  html = html.replace(/<!--preload:([^|>]+?)(?:\|([^>]+?))?-->/g, (_, name, media) => {
     const m = images[name];
     const srcset = m.files.map(f => `${f.file} ${f.w}w`).join(', ');
-    return `<link rel="preload" as="image" imagesrcset="${srcset}" imagesizes="${esc(sizesOf[name] ?? '100vw')}" fetchpriority="high">`;
+    return `<link rel="preload" as="image" imagesrcset="${srcset}" imagesizes="${esc(sizesOf[name] ?? '100vw')}"${media ? ` media="${esc(media)}"` : ''} fetchpriority="high">`;
   });
   html = html.replace(/<!--video:([^|]+)\|([^>]*?)-->/g, (_, name, label) => {
     const v = images[name];
@@ -197,7 +244,7 @@ function render(file, { abs = false } = {}) {
   html = html.replace('<!--css:abs-->', `<link rel="stylesheet" href="${BASE}${cssName}">`);
   html = html.replace('<!--js-->', `<script type="module" src="js/${mainName}"></script>`);
   if (abs) html = html.replace('<g class="lost-ticks"></g>', `<g class="lost-ticks">${ticks()}</g>`);
-  if (/<!--(img|video|preload|css|js)/.test(html)) throw new Error(`${file}: a placeholder was left unfilled`);
+  if (/<!--(img|video|preload|source|css|js)/.test(html)) throw new Error(`${file}: a placeholder was left unfilled`);
   // A content security policy that holds the page to its own files: the one inline script is allowed by its hash.
   const hashes = Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g), m => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`);
   const csp = [
