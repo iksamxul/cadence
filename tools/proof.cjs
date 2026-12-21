@@ -18,7 +18,7 @@ const docs = path.join(root, 'docs');
 const out = path.join(root, 'proof');
 const PORT = 4179;
 const URL0 = `http://127.0.0.1:${PORT}/cadence/`;
-const want = new Set((process.argv.find(a => /^[a-z,]+$/.test(a) && !a.includes('.')) || 'links,weight,first,shots,calm,hero,dial,checks').split(','));
+const want = new Set((process.argv.find(a => /^[a-z,]+$/.test(a) && !a.includes('.')) || 'links,weight,first,shots,calm,hero,dial,scroll,checks').split(','));
 const report = { when: new Date().toISOString() };
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
@@ -151,7 +151,7 @@ const CONTRAST = `(() => {
     for (const c of stack.reverse()) base = mix(c, base);
     return base;
   };
-  const pick = ['.hero h1', '.lede', '.fine', '.spec-txt', '.nav a', '.section-lede', '.ro-label', '.ro-fig', '.keys li', '.feature-copy p', '.card p', '.look-note', '.seg button', '.seg button[aria-checked=true]', '.compact-card p', '.orbs figcaption', '.foot', '.btn', '.btn-primary', 'kbd', '.ruler-labels span'];
+  const pick = ['.hero h1', '.lede', '.fine', '.eyebrow', '.nav a', '.section-lede', '.ro-fig', '.ro-unit', '.zone-range', '.beat > p:not(.eyebrow)', '.card p', '.rules p', '.look-list button', '.look-list button[aria-current=true]', '.look-note', '.foot', '.btn', '.btn-primary', 'kbd'];
   return pick.map(sel => {
     const el = document.querySelector(sel);
     if (!el) return { sel, missing: true };
@@ -162,6 +162,26 @@ const CONTRAST = `(() => {
     const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
     return { sel, ratio: Math.round(ratio * 100) / 100, size: getComputedStyle(el).fontSize };
   });
+})()`;
+
+/** In each held scene, every beat and every figure fits inside the stage, below the bar. */
+const FIT = `(() => {
+  const out = [];
+  const bar = document.querySelector('.bar').getBoundingClientRect().height;
+  for (const scene of document.querySelectorAll('[data-scene]')) {
+    const stage = scene.querySelector('.stage');
+    if (getComputedStyle(stage).position !== 'sticky') continue;
+    const s = stage.getBoundingClientRect();
+    for (const el of stage.querySelectorAll('.beat, figure, .hero-dial, .looks-copy')) {
+      const r = el.getBoundingClientRect();
+      const t = getComputedStyle(el).transform;
+      // Measured without the scroll story's own offsets: the layout box.
+      const dy = t && t !== 'none' ? new DOMMatrix(t).m42 : 0;
+      const top = r.top - dy, bottom = r.bottom - dy;
+      if (top < s.top + bar - 1 || bottom > s.bottom + 1 || r.left < s.left - 1 || r.right > s.right + 1) out.push(scene.id + ' ' + (el.className || el.tagName) + ' ' + Math.round(top - s.top) + '..' + Math.round(bottom - s.top) + ' of ' + Math.round(s.height));
+    }
+  }
+  return out;
 })()`;
 
 /* ───────────── Jobs ───────────── */
@@ -183,13 +203,45 @@ async function shots() {
       await load(p);
       await wait(2400);
       await walk(p);
-      const file = path.join(dir, `page-${s.width}-${theme}.png`);
-      const size = await fullPage(p, file);
       const check = await p.js(CHECK);
-      report.layout[`${s.width}-${theme}`] = { ...check, errors: p.errors };
+      // The fit of every held scene, checked at each beat.
+      const fit = new Set();
+      const scenes = await p.js(`Array.from(document.querySelectorAll('[data-scene]')).map(s => ({ id: s.id, top: s.getBoundingClientRect().top + scrollY, beats: s.querySelectorAll('.beat').length || s.querySelectorAll('.shot').length }))`);
+      for (const sc of scenes) {
+        for (let b = 0; b < sc.beats; b++) {
+          await p.js(`scrollTo({ top: ${Math.round(sc.top)} + ${b} * 0.8 * innerHeight, behavior: 'instant' })`);
+          await wait(120);
+          for (const f of await p.js(FIT)) fit.add(f);
+        }
+      }
+      report.layout[`${s.width}-${theme}`] = { ...check, stageFit: [...fit], errors: p.errors };
       if (theme === 'dark' || s.width === 1440) report[`contrast-${s.width}-${theme}`] = await p.js(CONTRAST);
-      report.shots.push({ file, ...size, theme, conditions: `offscreen Electron ${process.versions.electron}, viewport ${s.width}x${s.height} @1x, prefers-color-scheme ${theme}, motion on, page walked top to bottom then back` });
+      if (theme === 'dark' && s.width >= 1440) {
+        // The scroll story, a frame every 60% of a screen.
+        await p.js(`scrollTo({ top: 0, behavior: 'instant' })`);
+        await wait(600);
+        const h = await p.js('document.documentElement.scrollHeight');
+        const frames = [];
+        for (let y = 0; y < h; y += Math.round(s.height * 0.6)) {
+          await p.js(`scrollTo({ top: ${y}, behavior: 'instant' })`);
+          await wait(700);
+          const shot = await p.send('Page.captureScreenshot', { format: 'png' });
+          frames.push({ t: y, img: nativeImage.createFromBuffer(Buffer.from(shot.data, 'base64')).resize({ width: 480, quality: 'good' }) });
+        }
+        report.shots.push({ file: writeStrip(frames, path.join(out, 'story'), `story-${s.width}-dark`, 6), frames: frames.length, theme, conditions: `offscreen, viewport ${s.width}x${s.height}, motion on, one frame every 60% of a screen` });
+      }
       p.win.destroy();
+      if (theme === 'dark' && s.width >= 1440) {
+        // The whole page in one picture: the still page that reduced motion gets, every beat in the flow.
+        const q = await open({ ...s, theme, reduce: true });
+        await load(q);
+        await wait(1200);
+        await walk(q);
+        const file = path.join(dir, `page-${s.width}-${theme}.png`);
+        const size = await fullPage(q, file);
+        report.shots.push({ file, ...size, theme, conditions: `offscreen Electron ${process.versions.electron}, viewport ${s.width}x${s.height} @1x, prefers-color-scheme ${theme}, reduced motion: the still page` });
+        q.win.destroy();
+      }
     }
   }
 }
@@ -216,13 +268,15 @@ async function calm() {
   await load(p);
   await wait(400);
   // Reduced motion: nothing waits for a scroll; the page is whole at once.
-  const hidden = await p.js(`Array.from(document.querySelectorAll('[data-reveal], [data-enter]')).filter(e => getComputedStyle(e).opacity !== '1').length`);
+  const hidden = await p.js(`Array.from(document.querySelectorAll('[data-reveal], .beat, .cam .shot, .morph > *, .hero-intro > *')).filter(e => getComputedStyle(e).opacity !== '1' || getComputedStyle(e).visibility === 'hidden').length`);
+  const held = await p.js(`Array.from(document.querySelectorAll('.stage')).filter(s => getComputedStyle(s).position === 'sticky').length`);
+  const check = await p.js(CHECK);
   const running = await p.js(`document.getAnimations().filter(a => a.playState === 'running').length`);
   const file = path.join(dir, 'page-1440-dark-reduced.png');
   await fullPage(p, file);
   await wait(800);
   const autoplay = await p.js(`(() => { const v = document.querySelector('.launch-video'); return !!v && !v.paused; })()`);
-  report.calm = { file, hiddenAtOnce: hidden, runningAnimations: running, videoPlaying: autoplay };
+  report.calm = { file, hiddenAtOnce: hidden, heldScenes: held, runningAnimations: running, videoPlaying: autoplay, layout: { pageOverflow: check.pageOverflow, wide: check.wide, clipped: check.clipped } };
   p.win.destroy();
 }
 
@@ -297,7 +351,6 @@ async function dial() {
   const p = await open({ width: 1440, height: 900 });
   await load(p);
   await wait(1500);
-  await p.js(`(() => { const r = document.getElementById('dial').getBoundingClientRect(); scrollTo({ top: scrollY + r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); })()`);
   for (let i = 0; i < 40 && (await p.js(`document.getElementById('live-dial').dataset.state`)) !== 'live'; i++) await wait(100);
   await wait(1200);
   const box = await p.js(`(() => { const r = document.querySelector('#live-dial .ins-dial-host').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 }; })()`);
@@ -320,7 +373,7 @@ async function dial() {
   }, { fromAct: true });
   const sheet = writeStrip(frames, path.join(out, 'dial'), 'dial');
   await wait(600);
-  const read = await p.js(`({ cps: document.querySelector('#ro-cps .fx-sr').textContent, every: document.getElementById('ro-iv').textContent, minute: document.querySelector('#ro-cpm .fx-sr').textContent, zone: document.getElementById('ro-zone').textContent, label: document.querySelector('#live-dial [role=slider]')?.getAttribute('aria-valuetext') })`);
+  const read = await p.js(`({ cps: document.getElementById('ro-cps').textContent, every: document.getElementById('ro-iv').textContent, zone: document.getElementById('ro-zone').textContent, label: document.querySelector('#live-dial [role=slider]')?.getAttribute('aria-valuetext') })`);
   // The keyboard: focus the dial, Page Up twice, End, Home.
   const keys = [];
   await p.js(`document.querySelector('#live-dial [role=slider]').focus()`);
@@ -357,6 +410,51 @@ async function dial() {
   const ry1 = await p.js('scrollY');
   report.dial = { sheet, frames: frames.map(f => f.t), before, after: read, keys, wheelBeforePress: { pageScrolled: y1 !== y0, y0, y1, wheelLog }, wheelAfterPress: { pageScrolled: ry1 !== ry, beforePress: c0, afterPress: c1, afterWheel: c2 }, errors: p.errors };
   p.win.destroy();
+}
+
+/* ───────────── The scroll scenes: no layout shift, nothing running at rest, smooth under a 4x slower CPU ───────────── */
+
+async function scroll() {
+  const res = {};
+  for (const cpu of [1, 4]) {
+    const p = await open({ width: 1440, height: 900, cpu });
+    // Counted from the first byte: layout shifts, long animation frames, and every frame the page asks for.
+    await p.send('Page.enable');
+    await p.send('Page.addScriptToEvaluateOnNewDocument', { source: `
+      window.__cls = 0; window.__shifts = []; window.__loaf = []; window.__raf = 0;
+      new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput) { window.__cls += e.value; window.__shifts.push(Math.round(e.startTime) + ' ' + e.value.toFixed(4)); } }).observe({ type: 'layout-shift', buffered: true });
+      try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__loaf.push(Math.round(e.duration)); }).observe({ type: 'long-animation-frame', buffered: true }); } catch {}
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = cb => { window.__raf++; return raf(cb); };
+    ` });
+    await load(p);
+    await wait(3000);
+    const h = await p.js('document.documentElement.scrollHeight');
+    // A steady scroll down the page with the wheel, 100 px every 16 ms, frames timed in the page.
+    await p.js(`window.__frames = []; (function tick(t) { window.__frames.push(t); if (!window.__stop) requestAnimationFrame(tick); })(performance.now()); window.__loaf.length = 0; true`);
+    const t0 = Date.now();
+    for (let y = 0; y < h; y += 100) {
+      await p.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 700, y: 450, deltaX: 0, deltaY: 100 });
+      await wait(16);
+    }
+    const ms = Date.now() - t0;
+    await p.js('window.__stop = true; true');
+    const frames = await p.js(`(() => { const f = window.__frames.slice(); const d = []; for (let i = 1; i < f.length; i++) d.push(f[i] - f[i - 1]); d.sort((a, b) => a - b); const q = x => Math.round(d[Math.min(d.length - 1, Math.floor(d.length * x))] * 10) / 10; return { n: d.length, p50: q(0.5), p95: q(0.95), p99: q(0.99), over25ms: d.filter(x => x > 25).length, over50ms: d.filter(x => x > 50).length }; })()`);
+    const loaf = await p.js('window.__loaf.slice()');
+    // At rest: stopped at the top of each scene and between, nothing asks for frames and no animation runs.
+    const rest = [];
+    for (const id of ['top', 'studio', 'looks', 'compact', 'download']) {
+      await p.js(`(() => { const r = document.getElementById('${id}').getBoundingClientRect(); scrollTo({ top: scrollY + r.top + innerHeight * 0.9, behavior: 'instant' }); })()`);
+      await wait(2000);
+      const r0 = await p.js('window.__raf');
+      await wait(1000);
+      const r1 = await p.js('window.__raf');
+      rest.push({ at: id, framesAskedInOneSecond: r1 - r0, running: await p.js(`document.getAnimations().filter(a => a.playState === 'running').map(a => a.effect?.target?.className || '?')`), moving: await p.js('window.__scenes ? window.__scenes() : null') });
+    }
+    res[`cpu${cpu}x`] = { scrollPx: h, scrollMs: ms, frames, longAnimationFrames: { count: loaf.length, over50ms: loaf.filter(x => x > 50).length, max: loaf.length ? Math.max(...loaf) : 0 }, cls: Math.round((await p.js('window.__cls')) * 10000) / 10000, shifts: await p.js('window.__shifts.slice(0, 10)'), rest, errors: p.errors };
+    p.win.destroy();
+  }
+  report.scroll = res;
 }
 
 /* ───────────── Links and weight ───────────── */
@@ -420,7 +518,7 @@ async function measure(label, opts) {
   let all = null;
   if (!opts.net && opts.cpu === 1) {
     await walk(p);
-    await p.js(`(() => { const r = document.getElementById('dial').getBoundingClientRect(); scrollTo({ top: scrollY + r.top, behavior: 'instant' }); })()`);
+    await p.js(`(() => { const r = document.getElementById('studio').getBoundingClientRect(); scrollTo({ top: scrollY + r.top, behavior: 'instant' }); })()`);
     await wait(1500);
     await p.js(`(() => { const v = document.querySelector('.launch-video'); v.scrollIntoView({ block: 'center' }); })()`);
     await wait(3500);
@@ -467,24 +565,21 @@ async function checks() {
   await load(k);
   await wait(500);
   const order = [];
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 18; i++) {
     k.win.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Tab' });
     k.win.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'Tab' });
     await wait(60);
     order.push(await k.js(`(() => { const a = document.activeElement; return a.tagName + ' ' + (a.getAttribute('aria-label') || a.textContent.trim().slice(0, 30)); })()`));
   }
   report.tabOrder = order;
-  // The looks switcher by keyboard: focus the chosen look, arrow right twice (Liquid Crystal), and see the picture change.
+  // The looks by keyboard: focus Liquid Crystal in the list and press Enter; the scene scrolls to it and its picture is in front.
   await k.js(`(() => { const r = document.getElementById('looks').getBoundingClientRect(); scrollTo({ top: scrollY + r.top, behavior: 'instant' }); })()`);
   await wait(900);
-  await k.js(`document.querySelector('.seg [aria-checked=true]').focus()`);
-  for (const key of ['Right', 'Right']) {
-    k.win.webContents.sendInputEvent({ type: 'keyDown', keyCode: key });
-    k.win.webContents.sendInputEvent({ type: 'keyUp', keyCode: key });
-    await wait(150);
-  }
-  await wait(1200);
-  report.looks = await k.js(`({ checked: document.querySelector('.seg [aria-checked=true]').textContent, focused: document.activeElement.textContent, note: document.querySelector('.look-note').textContent, shown: Array.from(document.querySelectorAll('.look-frame img.is-on')).map(i => i.dataset.img + ' ' + getComputedStyle(i).opacity) })`);
+  await k.js(`document.querySelector('.look-list [data-goto="2"]').focus()`);
+  k.win.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Enter' });
+  k.win.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'Enter' });
+  await wait(2200);
+  report.looks = await k.js(`({ current: document.querySelector('.look-list [aria-current=true]')?.textContent.trim(), focused: document.activeElement.textContent.trim(), shown: Array.from(document.querySelectorAll('#looks .shot')).filter(i => Number(getComputedStyle(i).opacity) > 0.5).map(i => i.dataset.img + ' ' + getComputedStyle(i).opacity) })`);
   await viewport(k, path.join(mkdir(path.join(out, 'shots')), 'looks-liquid-1440-dark.png'));
   // The theme button.
   const t0 = await k.js('document.documentElement.dataset.theme');
@@ -512,6 +607,7 @@ app.whenReady().then(async () => {
     if (want.has('calm')) await calm();
     if (want.has('hero')) await hero();
     if (want.has('dial')) await dial();
+    if (want.has('scroll')) await scroll();
     if (want.has('checks')) await checks();
   } catch (err) {
     report.failure = String(err && err.stack || err);

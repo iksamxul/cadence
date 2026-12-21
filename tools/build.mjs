@@ -179,7 +179,7 @@ function img(name, sizes, alt, loading = 'lazy', cls = '') {
 function render(file, { abs = false } = {}) {
   let html = fs.readFileSync(path.join(root, 'src', file), 'utf8');
   const sizesOf = {};
-  html = html.replace(/<!--img:([^|]+)\|([^|]*)\|([^|]*)(?:\|([^|]*))?(?:\|([^|]*))?-->/g, (_, name, sizes, alt, loading, cls) => {
+  html = html.replace(/<!--img:([^|>]+)\|([^|>]*)\|([^|>]*)(?:\|([^|>]*))?(?:\|([^|>]*))?-->/g, (_, name, sizes, alt, loading, cls) => {
     sizesOf[name] ??= sizes;
     return img(name, sizes, alt, loading || 'lazy', cls || '');
   });

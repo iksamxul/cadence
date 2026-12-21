@@ -56,7 +56,7 @@ installer, and publish it. The button needs no change.
   from the app's source. Cadence's `package.json` says `"license": "UNLICENSED"`.
   Publishing the page makes that compiled code public. No source files, source
   maps or comments are included.
-- The captures show the app at commit `a3fe4c2` (see `src/klick-rev.txt`).
+- The captures show the app at commit `61df821` (see `src/klick-rev.txt`).
   The dial in the page is compiled from that same commit, so the two match.
 
 ## Working on it
