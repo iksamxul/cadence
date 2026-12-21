@@ -82,20 +82,55 @@ const HEAD = '#version 300 es\nprecision highp float;\n';
 
 const SOLID_VS = `${HEAD}
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor;
-uniform mat4 uModel, uVP; out vec3 vW; out vec3 vN;
-void main(){ vec4 w = uModel*vec4(aPos,1.); vW = w.xyz; vN = mat3(uModel)*aNor; gl_Position = uVP*w; }`;
+uniform mat4 uModel, uVP; out vec3 vW; out vec3 vN; out vec3 vO; out vec3 vT;
+void main(){
+  vec4 w = uModel*vec4(aPos,1.); vW = w.xyz; vN = mat3(uModel)*aNor; vO = aPos;
+  vT = mat3(uModel)*vec3(-aPos.y, aPos.x, 0.);
+  gl_Position = uVP*w;
+}`;
+// Metal lit by a dark studio rather than by point lights: what a polished or
+// brushed part shows is the room it reflects. The room is a broad softbox
+// overhead, a long strip light low on the left, a thin kicker on the right and
+// a floor that falls to black. Roughness widens the lights. Fine knurling is a
+// ripple in the normal, faded out before it is finer than a pixel.
 const SOLID_FS = `${HEAD}
-in vec3 vW; in vec3 vN; out vec4 o;
-uniform vec3 uColor, uEye, uBg, uRimColor; uniform float uSpec, uGloss, uAlpha, uFogN, uFogF, uRim;
+in vec3 vW; in vec3 vN; in vec3 vO; in vec3 vT; out vec4 o;
+uniform vec3 uColor, uEye, uBg, uRimColor; uniform float uMetal, uRough, uAlpha, uFogN, uFogF, uRim, uKnurl;
+float band(float x, float w){ return exp(-x*x/(w*w)); }
+vec3 room(vec3 r, float g){
+  float w = .045 + g*.42;
+  vec3 c = vec3(.03,.036,.044) + vec3(.06,.068,.078)*smoothstep(-.2,.6,r.y);
+  c += vec3(.78,.82,.88) * smoothstep(.72 - w, .92, r.y);
+  c += vec3(1.,1.,1.) * band(r.y - .16, w) * smoothstep(.55, -.75, r.x) * 1.15;
+  c += vec3(.7,.78,.86) * band(r.x - .82, w*.9) * smoothstep(-.35, .45, r.y) * .55;
+  c *= mix(.22, 1., smoothstep(-.32, .02, r.y));
+  return c;
+}
 void main(){
   vec3 n = normalize(vN); vec3 v = normalize(uEye - vW);
   if (dot(n, v) < 0.) n = -n;
-  vec3 L1 = normalize(vec3(-.5, .8, .6)), L2 = normalize(vec3(.8, .15, -.5)), L3 = normalize(vec3(.2, -.6, .7));
-  float d = max(dot(n, L1), 0.) * .8 + max(dot(n, L2), 0.) * .3 + max(dot(n, L3), 0.) * .12 + .14;
-  float s = pow(max(dot(n, normalize(L1 + v)), 0.), uGloss) * uSpec + pow(max(dot(n, normalize(L2 + v)), 0.), uGloss * .5) * uSpec * .35;
-  float r = pow(1. - max(dot(n, v), 0.), 4.) * uRim;
-  vec3 c = uColor * d + vec3(s) + uRimColor * r;
+  if (uKnurl > 0.) {
+    float rr = length(vO.xy);
+    float a = atan(vO.y, vO.x) * uKnurl;
+    float wall = smoothstep(.985, .998, rr) * step(0., vO.z) * step(vO.z, .104);
+    float fine = 1. - smoothstep(.6, 1.6, fwidth(a));
+    n = normalize(n + normalize(vT) * sin(a) * .42 * wall * fine);
+  }
+  float nv = max(dot(n, v), 1e-3);
+  vec3 r = reflect(-v, n);
+  vec3 f0 = mix(vec3(.04), uColor, uMetal);
+  vec3 F = f0 + (1. - f0) * pow(1. - nv, 5.) * (1. - uRough*.7);
+  vec3 spec = room(r, uRough) * F;
+  vec3 L = normalize(vec3(-.45, .8, .55)); vec3 h = normalize(L + v);
+  float a2 = max(uRough*uRough, .002); a2 *= a2;
+  float nh = max(dot(n, h), 0.); float dd = nh*nh*(a2 - 1.) + 1.;
+  spec += F * (a2 / (3.14159 * dd * dd)) * max(dot(n, L), 0.) * .08;
+  float diff = max(dot(n, L), 0.) * .55 + .5 * (.5 + .5 * n.y) * .35 + .06;
+  vec3 c = uColor * diff * (1. - uMetal) * (1. - F*.5) + spec;
+  c += uRimColor * pow(1. - nv, 3.) * uRim;
+  c = (c * (2.51 * c + .03)) / (c * (2.43 * c + .59) + .14);
   c = mix(c, uBg, smoothstep(uFogN, uFogF, length(uEye - vW)) * .9);
+  c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.;
   o = vec4(c * uAlpha, uAlpha);
 }`;
 
@@ -211,18 +246,61 @@ export function mesh(gl: WebGL2RenderingContext, data: number[] | Float32Array, 
 
 /* ───────────── Geometry, built in code ───────────── */
 
-/** A surface of revolution about z from [r, z] pairs; `bump(theta, i)` adds to the radius of profile point i. */
-export function lathe(prof: [number, number][], segs: number, bump: (th: number, i: number) => number = () => 0): number[] {
+/**
+ * A profile's corners rounded with arcs of radius `r` (a machined part has no
+ * knife edges: the small radius is what catches the light). Corners listed in
+ * `keep` stay sharp.
+ */
+export function fillet(prof: [number, number][], r: number, steps = 4, keep: number[] = []): [number, number][] {
+  const out: [number, number][] = [prof[0]];
+  for (let i = 1; i < prof.length - 1; i++) {
+    const p = prof[i], a = prof[i - 1], b = prof[i + 1];
+    const da = [a[0] - p[0], a[1] - p[1]], db = [b[0] - p[0], b[1] - p[1]];
+    const la = Math.hypot(da[0], da[1]), lb = Math.hypot(db[0], db[1]);
+    const t = Math.min(r, la * 0.45, lb * 0.45);
+    if (keep.includes(i) || t <= 1e-5) {
+      out.push(p);
+      continue;
+    }
+    const s0: [number, number] = [p[0] + (da[0] / la) * t, p[1] + (da[1] / la) * t];
+    const s1: [number, number] = [p[0] + (db[0] / lb) * t, p[1] + (db[1] / lb) * t];
+    // A quadratic curve through the corner: close to an arc, and tangent at both ends.
+    for (let k = 0; k <= steps; k++) {
+      const u = k / steps;
+      out.push([(1 - u) * (1 - u) * s0[0] + 2 * u * (1 - u) * p[0] + u * u * s1[0], (1 - u) * (1 - u) * s0[1] + 2 * u * (1 - u) * p[1] + u * u * s1[1]]);
+    }
+  }
+  out.push(prof[prof.length - 1]);
+  return out;
+}
+
+/**
+ * A surface of revolution about z from [r, z] pairs. Normals are smooth across
+ * the profile except at creases sharper than `crease` degrees, which stay crisp.
+ */
+export function lathe(prof: [number, number][], segs: number, crease = 32): number[] {
   const out: number[] = [];
-  // Each band of the profile is lit as a flat ring of its own: machined edges stay crisp.
-  const at = (j: number, i: number, band: number): number[] => {
-    const th = (j / segs) * Math.PI * 2;
-    const r = prof[i][0] + bump(th, i);
-    const a = prof[band], b = prof[band + 1];
+  const nb = prof.slice(0, -1).map((a, i) => {
+    const b = prof[i + 1];
     const dr = b[0] - a[0], dz = b[1] - a[1];
     const l = Math.hypot(dr, dz) || 1;
-    const nr = dz / l, nz = -dr / l;
-    return [r * Math.cos(th), r * Math.sin(th), prof[i][1], nr * Math.cos(th), nr * Math.sin(th), nz];
+    return [dz / l, -dr / l];
+  });
+  const cosC = Math.cos((crease * Math.PI) / 180);
+  // The normal of profile point i as seen from band b.
+  const nAt = (i: number, b: number): number[] => {
+    const o = i === b ? b - 1 : b + 1;
+    if (o < 0 || o >= nb.length) return nb[b];
+    const d = nb[b][0] * nb[o][0] + nb[b][1] * nb[o][1];
+    if (d < cosC) return nb[b];
+    const x = nb[b][0] + nb[o][0], y = nb[b][1] + nb[o][1], l = Math.hypot(x, y) || 1;
+    return [x / l, y / l];
+  };
+  const at = (j: number, i: number, b: number): number[] => {
+    const th = (j / segs) * Math.PI * 2, c = Math.cos(th), s = Math.sin(th);
+    const r = prof[i][0];
+    const [nr, nz] = nAt(i, b);
+    return [r * c, r * s, prof[i][1], nr * c, nr * s, nz];
   };
   for (let j = 0; j < segs; j++)
     for (let i = 0; i < prof.length - 1; i++) {

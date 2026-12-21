@@ -1,5 +1,5 @@
 // The film: one held stage, a WebGL canvas, the HUD and the chapters' words.
-// Scroll sets a target P; a first-order filter (τ 0.11 s) follows it and the
+// Scroll sets a target P; a first-order filter (τ 0.07 s) follows it and the
 // frame is drawn only while P is still moving, so at rest nothing runs.
 
 import { texture } from './gl.ts';
@@ -58,9 +58,11 @@ export function startFilm(film: HTMLElement, base: string): FilmApi | null {
   /* Layout. */
   const L: Layout & { center: boolean } = { w: 1, h: 1, css: 1, cssH: 1, wide: true, center: poster && query.get('poster') !== 'shift' };
   const measure = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     L.css = stage.clientWidth;
     L.cssH = stage.clientHeight;
+    // At most 1.5 device pixels per CSS pixel and about 3.7 million pixels in all
+    // (a 2560 by 1440 screen at 1x): past that, sharper costs more than it shows.
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(3.7e6 / Math.max(1, L.css * L.cssH)));
     L.w = Math.max(1, Math.round(L.css * dpr));
     L.h = Math.max(1, Math.round(L.cssH * dpr));
     L.wide = L.css >= 900 && L.css / L.cssH >= 1.15;
@@ -158,7 +160,7 @@ export function startFilm(film: HTMLElement, base: string): FilmApi | null {
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
     last = now;
     const target = targetP();
-    const k = 1 - Math.exp(-dt / 0.11);
+    const k = 1 - Math.exp(-dt / 0.07);
     const before = P;
     P = Math.abs(target - P) < 0.0004 ? target : P + (target - P) * k;
     if (intro < 1) {

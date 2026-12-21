@@ -10,7 +10,7 @@
 import { formatCps, formatInterval } from 'cadence-shared/expr.ts';
 import { fmtRange } from 'cadence-kit/studio/tabs/humanize/format.ts';
 import studio from '../../film-studio.json';
-import { Lines, add, cross, gem, lathe, m4, mesh, mix3, mul, norm, programs, quadMesh, slab, sub } from './gl.ts';
+import { Lines, add, cross, fillet, lathe, m4, mesh, mix3, mul, norm, programs, quadMesh, slab, sub } from './gl.ts';
 import type { M4, Mesh, Programs, V3 } from './gl.ts';
 
 /* ───────────── Figures, from the app's own code at build time ───────────── */
@@ -45,11 +45,11 @@ export const BG = hex('#07090d');
 const ACCENT = hex('#179fd4');
 const INK = hex('#dfe8f1');
 const NEUTRAL = hex('#7d8da0');
-const BEZEL = hex('#6a7482');
-const BAND = hex('#121921');
+const BEZEL = hex('#a7b1bd');
+const BAND = hex('#1b232d');
 const FACE = hex('#0c1118');
-const JEWEL = hex('#bfe3f2');
-const PIN = hex('#8a96a6');
+const JEWEL = hex('#d6e3ec');
+const PIN = hex('#b4bfcc');
 
 /* ───────────── The dial's scale, as the app's: 0.01 to 10,000 a second over 300° ───────────── */
 
@@ -216,19 +216,27 @@ export function createWorld(gl: WebGL2RenderingContext, F: Figures) {
   };
 
   /* The dial's parts, machined. */
-  const knurl = (th: number, i: number) => (i === 5 || i === 6 ? (Math.round((th / (Math.PI * 2)) * 360) % 2 ? 0.008 : -0.003) : 0);
-  const bezel = solid(lathe([[0.9, 0.02], [0.9, 0.075], [0.935, 0.11], [0.95, 0.12], [0.985, 0.12], [1.0, 0.105], [1.0, 0.0], [0.985, -0.025], [0.92, -0.025]], 360, knurl));
-  const band = solid(lathe([[0.585, 0.045], [0.6, 0.03], [0.9, 0.03], [0.9, -0.01]], 120));
+  // Smooth surfaces with small filleted edges; the bezel's knurling is drawn in its
+  // shading, not cut into its outline.
+  const bezel = solid(lathe(fillet([[0.9, 0.02], [0.9, 0.075], [0.935, 0.11], [0.95, 0.12], [0.985, 0.12], [1.0, 0.105], [1.0, 0.0], [0.985, -0.025], [0.92, -0.025]], 0.007, 5), 256));
+  const band = solid(lathe(fillet([[0.585, 0.045], [0.6, 0.03], [0.9, 0.03], [0.9, -0.01]], 0.005, 4), 192));
   const face = solid([
-    ...lathe([[0, 0], [0.455, 0], [0.455, -0.02]], 96),
-    ...lathe([[0.455, 0.0], [0.455, 0.05], [0.47, 0.062], [0.572, 0.062], [0.585, 0.05], [0.585, 0.0]], 120)
+    ...lathe([[0, 0], [0.455, 0], [0.455, -0.02]], 128),
+    ...lathe(fillet([[0.455, 0.0], [0.455, 0.05], [0.47, 0.062], [0.572, 0.062], [0.585, 0.05], [0.585, 0.0]], 0.006, 4), 192)
   ]);
   const needle = solid([
     ...shift(slab([[-0.017, 0.48], [0.017, 0.48], [0.006, 0.8], [-0.006, 0.8]], 0.014), 0, 0, 0.082),
-    ...shift(lathe([[0, 0.02], [0.03, 0.02], [0.034, 0.008], [0.034, 0]], 32), 0, 0.48, 0.07)
+    ...shift(lathe(fillet([[0, 0.02], [0.03, 0.02], [0.034, 0.008], [0.034, 0]], 0.004, 4), 64), 0, 0.48, 0.07)
   ]);
-  const jewel = solid(gem(0.07, 0.05, 0.03, 10));
-  const pin = solid(lathe([[0, 0], [0.012, 0.05], [0.02, 0.16], [0.045, 0.19], [0.056, 0.215], [0.045, 0.24], [0, 0.25]], 24));
+  // The centre: a polished cap, not a cut stone.
+  const dome: [number, number][] = [];
+  for (let k = 0; k <= 14; k++) {
+    const a = (k / 14) * (Math.PI / 2);
+    dome.push([0.068 * Math.sin(a), 0.006 + 0.044 * Math.cos(a)]);
+  }
+  dome.push([0.068, -0.02]);
+  const jewel = solid(lathe(dome, 96, 50));
+  const pin = solid(lathe(fillet([[0, 0], [0.012, 0.05], [0.02, 0.16], [0.045, 0.19], [0.056, 0.215], [0.045, 0.24], [0, 0.25]], 0.01, 4), 64));
 
   /* The dial's scale as lines: the arc, decade ticks, 1-2-5 ticks and the outer minute ring. */
   const scaleLines = (L: Lines, z: number, u0: number, u1: number): Lines => {
@@ -399,13 +407,15 @@ export function createWorld(gl: WebGL2RenderingContext, F: Figures) {
     gl.uniform1f(u.uFogF, 34);
     gl.uniform3fv(u.uRimColor, ACCENT);
   };
-  const drawSolid = (m: Mesh, model: M4, color: V3, alpha: number, spec = 0.4, gloss = 40, rim = 0.15) => {
+  /** `metal` 0 (paint, glass) to 1 (bare metal); `rough` 0 (polished) to 1 (matte). */
+  const drawSolid = (m: Mesh, model: M4, color: V3, alpha: number, metal = 1, rough = 0.35, rim = 0.1, knurl = 0) => {
     if (alpha <= 0.002) return;
     const u = prog.solid.u;
     gl.uniformMatrix4fv(u.uModel, false, model);
     gl.uniform3fv(u.uColor, color);
-    gl.uniform1f(u.uSpec, spec);
-    gl.uniform1f(u.uGloss, gloss);
+    gl.uniform1f(u.uMetal, metal);
+    gl.uniform1f(u.uRough, rough);
+    gl.uniform1f(u.uKnurl, knurl);
     gl.uniform1f(u.uRim, rim);
     gl.uniform1f(u.uAlpha, alpha);
     gl.depthMask(alpha > 0.995);
@@ -619,11 +629,11 @@ export function createWorld(gl: WebGL2RenderingContext, F: Figures) {
 
     /* Solids. */
     useSolid();
-    drawSolid(face, partM('face'), FACE, dA, 0.25, 30, 0.1);
-    drawSolid(band, partM('band'), BAND, dA, 0.35, 40, 0.12);
-    drawSolid(bezel, partM('bezel'), BEZEL, dA, 0.9, 70, 0.25);
-    drawSolid(needle, needleM, ACCENT, dA, 0.7, 60, 0.1);
-    drawSolid(jewel, partM('jewel'), JEWEL, dA, 1.2, 90, 0.3);
+    drawSolid(face, partM('face'), FACE, dA, 0, 0.62, 0.05);
+    drawSolid(band, partM('band'), BAND, dA, 0.7, 0.42, 0.06);
+    drawSolid(bezel, partM('bezel'), BEZEL, dA, 1, 0.3, 0.08, 220);
+    drawSolid(needle, needleM, ACCENT, dA, 0.55, 0.3, 0.05);
+    drawSolid(jewel, partM('jewel'), JEWEL, dA, 1, 0.2, 0.05);
 
     // Pins, dropping onto the map with weight.
     const mA = mapAlpha(P);
@@ -632,7 +642,7 @@ export function createWorld(gl: WebGL2RenderingContext, F: Figures) {
     if (mA > 0.002) {
       pinsAt.forEach((p, j) => {
         const u = seg(t3, 0.4 + 0.07 * j, 0.58 + 0.07 * j);
-        if (u > 0) drawSolid(pin, m4.mul(MG, m4.trs([p[0], p[1], 1.4 * (1 - settle(u))])), PIN, mA * sm(seg(u, 0, 0.3)), 0.8, 60, 0.3);
+        if (u > 0) drawSolid(pin, m4.mul(MG, m4.trs([p[0], p[1], 1.4 * (1 - settle(u))])), PIN, mA * sm(seg(u, 0, 0.3)), 1, 0.22, 0.08);
       });
     }
 
@@ -650,8 +660,8 @@ export function createWorld(gl: WebGL2RenderingContext, F: Figures) {
         const { m, g } = ribM(j);
         if (g <= 0.002) continue;
         const def = RIB_KINDS[j].kind === F.kind;
-        drawSolid(ribbons[j].wall, m, def ? ACCENT : NEUTRAL, rA * 0.14 * g, 0.1, 20, 0);
-        drawSolid(ribbons[j].top, m, def ? ACCENT : NEUTRAL, rA * (def ? 0.5 : 0.28) * g, 0.6, 30, 0.2);
+        drawSolid(ribbons[j].wall, m, def ? ACCENT : NEUTRAL, rA * 0.14 * g, 0, 0.8, 0);
+        drawSolid(ribbons[j].top, m, def ? ACCENT : NEUTRAL, rA * (def ? 0.5 : 0.28) * g, 0.2, 0.5, 0.2);
       }
     }
 
@@ -696,7 +706,7 @@ export function createWorld(gl: WebGL2RenderingContext, F: Figures) {
 
     /* Lines. */
     useLine();
-    drawLine(floor, I, NEUTRAL, 0.2, { draw: intro * 1.05 });
+    drawLine(floor, I, NEUTRAL, 0.11, { draw: intro * 1.05 });
 
     // The blueprint: a faint ghost of the whole drawing, and the lit lines drawing over it.
     const constructA = P < 1 ? 1 : 1 - sm(seg(ch(P, 1), 0.0, 0.15));

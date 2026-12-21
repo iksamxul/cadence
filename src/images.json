@@ -440,25 +440,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-ghost-720.webp",
-    "bytes": 5420
+    "bytes": 5216
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-ghost-1280.webp",
-    "bytes": 15578
+    "bytes": 14458
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-ghost-1920.webp",
-    "bytes": 32338
+    "bytes": 29416
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-ghost-2560.webp",
-    "bytes": 48918
+    "bytes": 42598
    }
   ],
   "src": "film/poster-ghost.png",
@@ -474,25 +474,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-0-720.webp",
-    "bytes": 24456
+    "bytes": 22082
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-0-1280.webp",
-    "bytes": 60478
+    "bytes": 53534
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-0-1920.webp",
-    "bytes": 106632
+    "bytes": 92478
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-0-2560.webp",
-    "bytes": 153802
+    "bytes": 129446
    }
   ],
   "src": "film/poster-0.png",
@@ -508,25 +508,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-1-720.webp",
-    "bytes": 14734
+    "bytes": 12594
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-1-1280.webp",
-    "bytes": 33784
+    "bytes": 29124
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-1-1920.webp",
-    "bytes": 58880
+    "bytes": 49718
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-1-2560.webp",
-    "bytes": 84990
+    "bytes": 70812
    }
   ],
   "src": "film/poster-1.png",
@@ -542,25 +542,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-2-720.webp",
-    "bytes": 14628
+    "bytes": 14030
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-2-1280.webp",
-    "bytes": 31550
+    "bytes": 30166
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-2-1920.webp",
-    "bytes": 52758
+    "bytes": 50352
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-2-2560.webp",
-    "bytes": 74778
+    "bytes": 70314
    }
   ],
   "src": "film/poster-2.png",
@@ -576,25 +576,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-3-720.webp",
-    "bytes": 14472
+    "bytes": 11376
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-3-1280.webp",
-    "bytes": 37112
+    "bytes": 28810
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-3-1920.webp",
-    "bytes": 65306
+    "bytes": 50682
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-3-2560.webp",
-    "bytes": 93496
+    "bytes": 72384
    }
   ],
   "src": "film/poster-3.png",
@@ -610,25 +610,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-4-720.webp",
-    "bytes": 18416
+    "bytes": 14580
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-4-1280.webp",
-    "bytes": 49266
+    "bytes": 38270
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-4-1920.webp",
-    "bytes": 83992
+    "bytes": 63550
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-4-2560.webp",
-    "bytes": 115862
+    "bytes": 87610
    }
   ],
   "src": "film/poster-4.png",
@@ -644,25 +644,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-5-720.webp",
-    "bytes": 14364
+    "bytes": 11428
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-5-1280.webp",
-    "bytes": 38070
+    "bytes": 29176
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-5-1920.webp",
-    "bytes": 67834
+    "bytes": 51444
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-5-2560.webp",
-    "bytes": 98138
+    "bytes": 73188
    }
   ],
   "src": "film/poster-5.png",
@@ -678,25 +678,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-6-720.webp",
-    "bytes": 14034
+    "bytes": 12054
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-6-1280.webp",
-    "bytes": 32808
+    "bytes": 27138
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-6-1920.webp",
-    "bytes": 58888
+    "bytes": 47162
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-6-2560.webp",
-    "bytes": 82318
+    "bytes": 65010
    }
   ],
   "src": "film/poster-6.png",
@@ -712,25 +712,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-7-720.webp",
-    "bytes": 15258
+    "bytes": 13376
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-7-1280.webp",
-    "bytes": 36724
+    "bytes": 31228
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-7-1920.webp",
-    "bytes": 64142
+    "bytes": 53702
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-7-2560.webp",
-    "bytes": 90762
+    "bytes": 72928
    }
   ],
   "src": "film/poster-7.png",
@@ -746,25 +746,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-8-720.webp",
-    "bytes": 10518
+    "bytes": 8876
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-8-1280.webp",
-    "bytes": 25532
+    "bytes": 20718
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-8-1920.webp",
-    "bytes": 44962
+    "bytes": 36088
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-8-2560.webp",
-    "bytes": 63358
+    "bytes": 50692
    }
   ],
   "src": "film/poster-8.png",
@@ -780,25 +780,25 @@
     "w": 720,
     "h": 450,
     "file": "img/poster-9-720.webp",
-    "bytes": 14236
+    "bytes": 11850
    },
    {
     "w": 1280,
     "h": 800,
     "file": "img/poster-9-1280.webp",
-    "bytes": 34090
+    "bytes": 28426
    },
    {
     "w": 1920,
     "h": 1200,
     "file": "img/poster-9-1920.webp",
-    "bytes": 60654
+    "bytes": 49302
    },
    {
     "w": 2560,
     "h": 1600,
     "file": "img/poster-9-2560.webp",
-    "bytes": 87652
+    "bytes": 69284
    }
   ],
   "src": "film/poster-9.png",

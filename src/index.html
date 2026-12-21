@@ -68,14 +68,14 @@
 <main id="main">
   <!-- The film: ten chapters on one held stage. With motion and WebGL 2 the words are its captions and the
        canvas draws the story as you scroll; without them each chapter is its poster frame and its words. -->
-  <section class="film look-scope" data-theme="dark" id="film" aria-label="How Cadence is built, in ten chapters" style="--film-screens: 16.6">
+  <section class="film look-scope" data-theme="dark" id="film" aria-label="How Cadence is built, in ten chapters" style="--film-screens: 9.4">
     <div class="film-stage">
       <div class="film-back" aria-hidden="true">
         <canvas class="film-canvas"></canvas>
         <div class="hud"></div>
       </div>
       <ol class="chapters">
-        <li class="chapter ch-0 is-on" id="top" data-len="1.3" data-name="Workshop">
+        <li class="chapter ch-0 is-on" id="top" data-len="0.8" data-name="Workshop">
           <figure class="ch-fig"><picture><!--source:poster-ghost|100vw|(prefers-reduced-motion: no-preference)--><!--img:poster-0|(min-width: 900px) min(58vw, 1400px), 100vw|A blueprint of the Cadence rate dial, drawn in thin cyan lines in a dark workshop|eager|ch-img--></picture></figure>
           <div class="ch-copy">
             <p class="eyebrow">Cadence for Windows</p>
@@ -91,7 +91,7 @@
             <p class="fine">No account, no sign-in, no connection needed.</p>
           </div>
         </li>
-        <li class="chapter" id="assembly" data-len="1.7" data-name="Assembly">
+        <li class="chapter" id="assembly" data-len="0.95" data-name="Assembly">
         <figure class="ch-fig"><!--img:poster-1|(min-width: 900px) min(58vw, 1400px), 100vw|The dial's parts, from the face to the pivot, locking together into one machined dial|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">The rate dial</p>
@@ -99,7 +99,7 @@
             <p>A bezel you turn to set a time limit, a scale from 0.01 to 10,000 clicks a second, a jog ring of 100 steps and one needle. Drag the dial, scroll a digit, or click the figure and type a rate.</p>
           </div>
         </li>
-        <li class="chapter" id="calibration" data-len="1.9" data-name="Calibration">
+        <li class="chapter" id="calibration" data-len="1.05" data-name="Calibration">
         <figure class="ch-fig"><!--img:poster-2|(min-width: 900px) min(58vw, 1400px), 100vw|The machined dial with its needle swept to the batch burst end of the scale, the scale lit up to it|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Calibration</p>
@@ -108,7 +108,7 @@
             <p class="fine">The jitter shown is the default human timing, a log-normal reflex, worked out by the app's own code.</p>
           </div>
         </li>
-        <li class="chapter" id="spatial" data-len="1.6" data-name="Spatial">
+        <li class="chapter" id="spatial" data-len="0.9" data-name="Spatial">
         <figure class="ch-fig"><!--img:poster-3|(min-width: 900px) min(58vw, 1400px), 100vw|A map of the screens tilted in space, five pins standing on it and joined by a curved path|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Spatial</p>
@@ -116,7 +116,7 @@
             <p>Lay out a path of pins on a map of your screens. Each pin can scatter its clicks over a circle, an ellipse, a box or a shape you draw, and the pointer glides between pins along curves you bend.</p>
           </div>
         </li>
-        <li class="chapter" id="recorder" data-len="1.4" data-name="Recorder">
+        <li class="chapter" id="recorder" data-len="0.8" data-name="Recorder">
         <figure class="ch-fig"><!--img:poster-4|(min-width: 900px) min(58vw, 1400px), 100vw|A recorded pointer path replaying over the map of the screens as a trail of light|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Recorder</p>
@@ -125,7 +125,7 @@
             <p class="fine">Recording keys is off by default. You turn it on for one recording at a time, and a badge shows for as long as keys are being recorded.</p>
           </div>
         </li>
-        <li class="chapter" id="humanize" data-len="1.6" data-name="Humanize">
+        <li class="chapter" id="humanize" data-len="1.0" data-name="Humanize">
         <figure class="ch-fig"><!--img:poster-5|(min-width: 900px) min(58vw, 1400px), 100vw|Five timing curves raised as ribbons: a uniform band, a Gaussian bell, a log-normal reflex, a pink-noise drift and a custom curve|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Humanize</p>
@@ -134,7 +134,7 @@
             <p class="fine">Each ribbon is the curve the app draws for that kind, from its own code.</p>
           </div>
         </li>
-        <li class="chapter" id="studio" data-len="2" data-name="The Studio">
+        <li class="chapter" id="studio" data-len="1.05" data-name="The Studio">
         <figure class="ch-fig"><!--img:poster-6|(min-width: 900px) min(58vw, 1400px), 100vw|The Cadence Studio assembled round its dial: the command bar with the tabs, the run, click, limits, rate shape, groove and humanize panels|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">The Studio</p>
@@ -142,7 +142,7 @@
             <p>The dial sits on the Stage, with the run, the click, its limits and a 16-step groove beside it. Spatial, Flow, Humanize, Looks and Arena are tabs along the command bar.</p>
           </div>
         </li>
-        <li class="chapter" id="looks" data-len="2.2" data-name="Looks">
+        <li class="chapter" id="looks" data-len="1.15" data-name="Looks">
         <figure class="ch-fig"><!--img:poster-7|(min-width: 900px) min(58vw, 1400px), 100vw|The Studio changing look, a line of light sweeping from Liquid Crystal to Tactical Chamfer|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Looks</p>
@@ -151,7 +151,7 @@
             <p class="fine">Also on the shelf: Obsidian Phosphor, Aurora Velvet, Ceramic Daylight and a custom look with your own accents.</p>
           </div>
         </li>
-        <li class="chapter" id="compact" data-len="1.6" data-name="Pill and orb">
+        <li class="chapter" id="compact" data-len="0.9" data-name="Pill and orb">
         <figure class="ch-fig"><!--img:poster-8|(min-width: 900px) min(58vw, 1400px), 100vw|The HUD pill and the orb docked at the corners of the screen, the Studio behind them|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Compact</p>
@@ -160,7 +160,7 @@
             <p>The orb parks the Studio in 88 pixels in a corner. Click it to open the Studio, hold it to arm or fire, drag it to another corner.</p>
           </div>
         </li>
-        <li class="chapter" id="download" data-len="1.3" data-name="Cadence">
+        <li class="chapter" id="download" data-len="0.8" data-name="Cadence">
         <figure class="ch-fig"><!--img:poster-9|(min-width: 900px) min(58vw, 1400px), 100vw|The whole machine from above: the Studio, the map with its pins and the timing ribbons on a dark floor|lazy|ch-img--></figure>
           <div class="ch-copy">
             <p class="eyebrow">Get Cadence</p>
