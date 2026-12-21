@@ -1,0 +1,253 @@
+// Builds the site into docs/ (what GitHub Pages serves).
+//
+//   node tools/build.mjs
+//
+// It compiles the page's script with Cadence's own motion kit and rate dial,
+// taken from one commit of the product repository (never from files being
+// edited there): `git archive <rev>` of src/renderer and src/shared into
+// .cache/. The commit is the one the captures were taken from, named in
+// src/klick-rev.txt (or KLICK_REV), so the live dial and the pictures agree.
+// The product repository is ../../Klick next to this one, or KLICK.
+// esbuild comes from that repository's node_modules; this site adds no
+// dependency of its own.
+
+import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const klick = path.resolve(process.env.KLICK || path.join(root, '..', '..', 'Klick'));
+const out = path.join(root, 'docs');
+const BASE = '/cadence/';
+const esbuild = createRequire(path.join(klick, 'package.json'))('esbuild');
+
+const hash = data => crypto.createHash('sha256').update(data).digest('hex').slice(0, 10);
+const write = (rel, data) => {
+  const file = path.join(out, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, data);
+  return file;
+};
+
+/* ───────────── The product's source at its last commit ───────────── */
+
+const wanted = (process.env.KLICK_REV || fs.readFileSync(path.join(root, 'src', 'klick-rev.txt'), 'utf8')).trim();
+const full = execFileSync('git', ['-C', klick, 'rev-parse', '--verify', `${wanted}^{commit}`], { encoding: 'utf8' }).trim();
+const rev = full.slice(0, 7);
+const snap = path.join(root, '.cache', `klick-${rev}`);
+if (!fs.existsSync(path.join(snap, 'src', 'renderer'))) {
+  fs.mkdirSync(snap, { recursive: true });
+  // tar runs inside the folder with a bare file name, so no drive letter reaches it.
+  execFileSync('git', ['-C', klick, 'archive', '--format=tar', '-o', path.join(snap, 'src.tar'), full, 'src/renderer', 'src/shared']);
+  execFileSync('tar', ['-xf', 'src.tar'], { cwd: snap });
+  fs.rmSync(path.join(snap, 'src.tar'));
+}
+const kit = path.join(snap, 'src', 'renderer');
+const shared = path.join(snap, 'src', 'shared');
+console.log(`Cadence source: ${klick} at ${rev}`);
+
+/* ───────────── Clean output (images, video, icons and og.jpg are made by tools/encode.cjs and kept) ───────────── */
+
+for (const name of fs.readdirSync(out, { withFileTypes: true })) {
+  if (name.isDirectory() && name.name === 'js') fs.rmSync(path.join(out, 'js'), { recursive: true });
+  if (name.isFile() && /^(site-[0-9a-f]+\.css|index\.html|404\.html)$/.test(name.name)) fs.rmSync(path.join(out, name.name));
+}
+
+/* ───────────── CSS: the product's tokens, motion kit and instruments, then the site ───────────── */
+
+/** Top-level blocks of a stylesheet, comments kept with the block that follows them. */
+function blocks(css) {
+  const list = [];
+  let i = 0;
+  let start = 0;
+  while (i < css.length) {
+    if (css.startsWith('/*', i)) {
+      i = css.indexOf('*/', i + 2) + 2;
+      continue;
+    }
+    if (css[i] === '{') {
+      let depth = 1;
+      i++;
+      while (i < css.length && depth) {
+        if (css.startsWith('/*', i)) {
+          i = css.indexOf('*/', i + 2) + 2;
+          continue;
+        }
+        if (css[i] === '{') depth++;
+        else if (css[i] === '}') depth--;
+        i++;
+      }
+      list.push(css.slice(start, i));
+      start = i;
+      continue;
+    }
+    if (css[i] === ';' && !css.slice(start, i).includes('{')) {
+      list.push(css.slice(start, i + 1));
+      start = i + 1;
+    }
+    i++;
+  }
+  return list;
+}
+
+const selectorOf = block => block.replace(/\/\*[\s\S]*?\*\//g, '').trim().split('{')[0].trim();
+const tokens = blocks(fs.readFileSync(path.join(kit, 'styles', 'tokens.css'), 'utf8'))
+  // The site declares its own faces (Latin only, shown while loading); the other six looks are not on the page.
+  .filter(b => !/^@font-face/.test(selectorOf(b)) && !/data-look=/.test(selectorOf(b)))
+  .join('');
+for (const need of ['--bg-canvas', '--ink-1', '--accent', '--dial-face-1', '--ease-spring', 'html[data-theme="light"]', 'html.calm-motion']) {
+  if (!tokens.includes(need)) throw new Error(`tokens.css no longer has ${need}; the site's colours would be missing`);
+}
+const cssSource = [
+  `/* Cadence ${rev}: tokens.css (Mercury Frost), fx.css, instruments.css */`,
+  tokens,
+  fs.readFileSync(path.join(kit, 'fx', 'fx.css'), 'utf8'),
+  fs.readFileSync(path.join(kit, 'instruments', 'instruments.css'), 'utf8'),
+  fs.readFileSync(path.join(root, 'src', 'styles', 'site.css'), 'utf8')
+].join('\n');
+const css = (await esbuild.transform(cssSource, { loader: 'css', minify: true, target: ['chrome110', 'firefox115', 'safari16'] })).code;
+const cssName = `site-${hash(css)}.css`;
+write(cssName, css);
+
+/* ───────────── Script: the page, and the dial as its own chunk ───────────── */
+
+const js = await esbuild.build({
+  entryPoints: { main: path.join(root, 'src', 'ts', 'main.ts') },
+  outdir: path.join(out, 'js'),
+  bundle: true,
+  splitting: true,
+  format: 'esm',
+  minify: true,
+  target: ['chrome110', 'firefox115', 'safari16'],
+  entryNames: '[name]-[hash]',
+  chunkNames: '[name]-[hash]',
+  alias: { 'cadence-kit': kit, 'cadence-shared': shared },
+  metafile: true,
+  legalComments: 'none',
+  logLevel: 'warning'
+});
+const mainJs = Object.keys(js.metafile.outputs).find(f => /\/main-[A-Z0-9]+\.js$/i.test(f));
+const mainName = path.basename(mainJs);
+
+/* ───────────── HTML ───────────── */
+
+const images = JSON.parse(fs.readFileSync(path.join(root, 'src', 'images.json'), 'utf8'));
+const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+function img(name, sizes, alt, loading = 'lazy', cls = '') {
+  const m = images[name];
+  if (!m) throw new Error(`no image named ${name}; run tools/encode.cjs`);
+  const largest = m.files[m.files.length - 1];
+  const srcset = m.files.map(f => `${f.file} ${f.w}w`).join(', ');
+  const fallback = m.files.find(f => f.w >= 1000) ?? largest;
+  const attrs = [
+    `src="${fallback.file}"`,
+    m.files.length > 1 ? `srcset="${srcset}"` : '',
+    m.files.length > 1 ? `sizes="${esc(sizes)}"` : '',
+    `width="${largest.w}" height="${largest.h}"`,
+    `alt="${esc(alt)}"`,
+    loading === 'eager' ? 'fetchpriority="high"' : 'loading="lazy"',
+    'decoding="async"',
+    `data-img="${name}"`,
+    cls ? `class="${cls}"` : ''
+  ].filter(Boolean);
+  return `<img ${attrs.join(' ')}>`;
+}
+
+function render(file, { abs = false } = {}) {
+  let html = fs.readFileSync(path.join(root, 'src', file), 'utf8');
+  const sizesOf = {};
+  html = html.replace(/<!--img:([^|]+)\|([^|]*)\|([^|]*)(?:\|([^|]*))?(?:\|([^|]*))?-->/g, (_, name, sizes, alt, loading, cls) => {
+    sizesOf[name] ??= sizes;
+    return img(name, sizes, alt, loading || 'lazy', cls || '');
+  });
+  html = html.replace(/<!--preload:([^>]+?)-->/g, (_, name) => {
+    const m = images[name];
+    const srcset = m.files.map(f => `${f.file} ${f.w}w`).join(', ');
+    return `<link rel="preload" as="image" imagesrcset="${srcset}" imagesizes="${esc(sizesOf[name] ?? '100vw')}" fetchpriority="high">`;
+  });
+  html = html.replace(/<!--video:([^|]+)\|([^>]*?)-->/g, (_, name, label) => {
+    const v = images[name];
+    const poster = img(`${name}-poster`, '(min-width: 1000px) 66vw, calc(100vw - 32px)', 'The Studio once its launch sequence has finished', 'lazy', 'launch-poster');
+    return `${poster}<video class="launch-video" data-src="${v.file}" width="${v.w}" height="${v.h}" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="${esc(label)}"></video>`;
+  });
+  html = html.replace('<!--css-->', `<link rel="stylesheet" href="${cssName}">`);
+  html = html.replace('<!--css:abs-->', `<link rel="stylesheet" href="${BASE}${cssName}">`);
+  html = html.replace('<!--js-->', `<script type="module" src="js/${mainName}"></script>`);
+  if (abs) html = html.replace('<g class="lost-ticks"></g>', `<g class="lost-ticks">${ticks()}</g>`);
+  if (/<!--(img|video|preload|css|js)/.test(html)) throw new Error(`${file}: a placeholder was left unfilled`);
+  return html;
+}
+
+/** The rate ruler's graduation, 0.01 to 10,000 on a log scale, for the 404 page (the live page draws its own). */
+function ticks() {
+  const parts = [];
+  for (let d = -2; d <= 4; d++) {
+    for (let k = 1; k <= 9; k++) {
+      const v = Math.log10(k) + d;
+      if (v > 4 + 1e-9) break;
+      const x = (((v + 2) / 6) * 1000).toFixed(1);
+      parts.push(`<line class="${k === 1 ? 't t-major' : 't'}" x1="${x}" x2="${x}" y1="0" y2="${k === 1 ? 16 : k === 5 ? 11 : 7}" vector-effect="non-scaling-stroke"/>`);
+    }
+  }
+  return parts.join('');
+}
+
+write('index.html', render('index.html'));
+write('404.html', render('404.html', { abs: true }));
+
+/* ───────────── Fonts, icons and the small files Pages needs ───────────── */
+
+const fontsFrom = path.join(kit, 'assets', 'fonts');
+for (const f of ['Geist-Latin.woff2', 'GeistMono-Latin.woff2', 'BigShouldersDisplay-Latin.woff2', 'OFL-Geist.txt', 'OFL-GeistMono.txt', 'OFL-BigShouldersDisplay.txt']) {
+  write(path.join('fonts', f), fs.readFileSync(path.join(fontsFrom, f)));
+}
+write('favicon.svg', fs.readFileSync(path.join(root, 'src', 'favicon.svg')));
+
+/** favicon.ico: the product's own icon (assets/icon.ico), keeping its 16, 32 and 48 pixel entries. */
+function smallIco(buf) {
+  const count = buf.readUInt16LE(4);
+  const keep = [];
+  for (let i = 0; i < count; i++) {
+    const o = 6 + i * 16;
+    const size = buf[o] || 256;
+    if ([16, 32, 48].includes(size)) keep.push({ dir: buf.subarray(o, o + 16), data: buf.subarray(buf.readUInt32LE(o + 12), buf.readUInt32LE(o + 12) + buf.readUInt32LE(o + 8)) });
+  }
+  const head = Buffer.alloc(6);
+  head.writeUInt16LE(1, 2);
+  head.writeUInt16LE(keep.length, 4);
+  let offset = 6 + keep.length * 16;
+  const dirs = keep.map(k => {
+    const d = Buffer.from(k.dir);
+    d.writeUInt32LE(offset, 12);
+    offset += k.data.length;
+    return d;
+  });
+  return Buffer.concat([head, ...dirs, ...keep.map(k => k.data)]);
+}
+write('favicon.ico', smallIco(execFileSync('git', ['-C', klick, 'show', `${full}:assets/icon.ico`], { maxBuffer: 1 << 24 })));
+
+write('site.webmanifest', JSON.stringify({
+  name: 'Cadence',
+  short_name: 'Cadence',
+  start_url: BASE,
+  scope: BASE,
+  display: 'browser',
+  background_color: '#07090d',
+  theme_color: '#07090d',
+  icons: [
+    { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }
+  ]
+}, null, 1) + '\n');
+write('robots.txt', `User-agent: *\nAllow: /\nSitemap: https://iksamxul.github.io${BASE}sitemap.xml\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://iksamxul.github.io${BASE}</loc></url></urlset>\n`);
+// Pages serves the folder as it is: no Jekyll pass.
+write('.nojekyll', '');
+
+fs.writeFileSync(path.join(root, '.cache', 'build-info.json'), JSON.stringify({ klick: rev, css: cssName, js: Object.keys(js.metafile.outputs).filter(f => f.endsWith('.js')).map(f => [path.basename(f), js.metafile.outputs[f].bytes]) }, null, 1));
+const jsSizes = Object.entries(js.metafile.outputs).filter(([f]) => f.endsWith('.js')).map(([f, o]) => `${path.basename(f)} ${(o.bytes / 1024).toFixed(1)} KiB`);
+console.log(`docs/${cssName} ${(css.length / 1024).toFixed(1)} KiB; ${jsSizes.join('; ')}`);

@@ -1,0 +1,666 @@
+{
+ "launch": {
+  "w": 1440,
+  "h": 900,
+  "fps": 30,
+  "frames": 58,
+  "ms": 1933,
+  "file": "img/launch-1440.mp4",
+  "bytes": 774874,
+  "mime": "video/mp4"
+ },
+ "og": {
+  "w": 1200,
+  "h": 630,
+  "file": "og.jpg",
+  "bytes": 83058,
+  "src": "m15/scene-hero.png"
+ },
+ "dial-still": {
+  "w": 1170,
+  "h": 1170,
+  "css": null,
+  "files": [
+   {
+    "w": 600,
+    "h": 600,
+    "file": "img/dial-still-600.webp",
+    "bytes": 28686
+   },
+   {
+    "w": 1170,
+    "h": 1170,
+    "file": "img/dial-still-1170.webp",
+    "bytes": 77478
+   }
+  ],
+  "src": "m15/scene-hero.png",
+  "crop": [
+   86,
+   96,
+   780,
+   780
+  ],
+  "scale": 1.5
+ },
+ "studio": {
+  "w": 2160,
+  "h": 1350,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/studio-720.webp",
+    "bytes": 33814
+   },
+   {
+    "w": 1080,
+    "h": 675,
+    "file": "img/studio-1080.webp",
+    "bytes": 61106
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/studio-1440.webp",
+    "bytes": 90228
+   },
+   {
+    "w": 2160,
+    "h": 1350,
+    "file": "img/studio-2160.webp",
+    "bytes": 153628
+   }
+  ],
+  "src": "m15/scene-hero.png",
+  "crop": null,
+  "scale": 1.5
+ },
+ "groove": {
+  "w": 858,
+  "h": 603,
+  "css": null,
+  "files": [
+   {
+    "w": 574,
+    "h": 403,
+    "file": "img/groove-574.webp",
+    "bytes": 18554
+   },
+   {
+    "w": 858,
+    "h": 603,
+    "file": "img/groove-858.webp",
+    "bytes": 27588
+   }
+  ],
+  "src": "m15/scene-groove.png",
+  "crop": [
+   868,
+   416,
+   574,
+   402
+  ],
+  "scale": 1.5
+ },
+ "spatial": {
+  "w": 1491,
+  "h": 1131,
+  "css": null,
+  "files": [
+   {
+    "w": 640,
+    "h": 485,
+    "file": "img/spatial-640.webp",
+    "bytes": 26674
+   },
+   {
+    "w": 994,
+    "h": 754,
+    "file": "img/spatial-994.webp",
+    "bytes": 46384
+   },
+   {
+    "w": 1491,
+    "h": 1131,
+    "file": "img/spatial-1491.webp",
+    "bytes": 76172
+   }
+  ],
+  "src": "m15/scene-spatial.png",
+  "crop": [
+   76,
+   132,
+   994,
+   754
+  ],
+  "scale": 1.5
+ },
+ "flow": {
+  "w": 2046,
+  "h": 392,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 138,
+    "file": "img/flow-720.webp",
+    "bytes": 12396
+   },
+   {
+    "w": 1366,
+    "h": 262,
+    "file": "img/flow-1366.webp",
+    "bytes": 30950
+   },
+   {
+    "w": 2046,
+    "h": 392,
+    "file": "img/flow-2046.webp",
+    "bytes": 48058
+   }
+  ],
+  "src": "m15/scene-flow.png",
+  "crop": [
+   76,
+   85,
+   1366,
+   261
+  ],
+  "scale": 1.5
+ },
+ "tap": {
+  "w": 2046,
+  "h": 843,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 297,
+    "file": "img/tap-720.webp",
+    "bytes": 11890
+   },
+   {
+    "w": 1366,
+    "h": 563,
+    "file": "img/tap-1366.webp",
+    "bytes": 29304
+   },
+   {
+    "w": 2046,
+    "h": 843,
+    "file": "img/tap-2046.webp",
+    "bytes": 47576
+   }
+  ],
+  "src": "m15/scene-flow.png",
+  "crop": [
+   76,
+   338,
+   1366,
+   562
+  ],
+  "scale": 1.5
+ },
+ "humanize": {
+  "w": 1370,
+  "h": 1056,
+  "css": null,
+  "files": [
+   {
+    "w": 640,
+    "h": 493,
+    "file": "img/humanize-640.webp",
+    "bytes": 25630
+   },
+   {
+    "w": 913,
+    "h": 704,
+    "file": "img/humanize-913.webp",
+    "bytes": 40294
+   },
+   {
+    "w": 1370,
+    "h": 1056,
+    "file": "img/humanize-1370.webp",
+    "bytes": 63092
+   }
+  ],
+  "src": "m15/scene-humanize.png",
+  "crop": [
+   76,
+   80,
+   913,
+   704
+  ],
+  "scale": 1.5
+ },
+ "run": {
+  "w": 858,
+  "h": 510,
+  "css": null,
+  "files": [
+   {
+    "w": 574,
+    "h": 341,
+    "file": "img/run-574.webp",
+    "bytes": 15146
+   },
+   {
+    "w": 858,
+    "h": 510,
+    "file": "img/run-858.webp",
+    "bytes": 23548
+   }
+  ],
+  "src": "m15/scene-firing.png",
+  "crop": [
+   868,
+   85,
+   574,
+   340
+  ],
+  "scale": 1.5
+ },
+ "dial-run": {
+  "w": 1200,
+  "h": 1200,
+  "css": null,
+  "files": [
+   {
+    "w": 480,
+    "h": 480,
+    "file": "img/dial-run-480.webp",
+    "bytes": 20636
+   },
+   {
+    "w": 800,
+    "h": 800,
+    "file": "img/dial-run-800.webp",
+    "bytes": 43462
+   },
+   {
+    "w": 1200,
+    "h": 1200,
+    "file": "img/dial-run-1200.webp",
+    "bytes": 79730
+   }
+  ],
+  "src": "m15/scene-firing.png",
+  "crop": [
+   76,
+   86,
+   800,
+   800
+  ],
+  "scale": 1.5
+ },
+ "shelf": {
+  "w": 2046,
+  "h": 533,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 188,
+    "file": "img/shelf-720.webp",
+    "bytes": 17802
+   },
+   {
+    "w": 1366,
+    "h": 356,
+    "file": "img/shelf-1366.webp",
+    "bytes": 44346
+   },
+   {
+    "w": 2046,
+    "h": 533,
+    "file": "img/shelf-2046.webp",
+    "bytes": 74722
+   }
+  ],
+  "src": "m15/scene-looks.png",
+  "crop": [
+   76,
+   78,
+   1366,
+   355
+  ],
+  "scale": 1.5
+ },
+ "look-light": {
+  "w": 2160,
+  "h": 1350,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/look-light-720.webp",
+    "bytes": 33714
+   },
+   {
+    "w": 1080,
+    "h": 675,
+    "file": "img/look-light-1080.webp",
+    "bytes": 63104
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-light-1440.webp",
+    "bytes": 95092
+   },
+   {
+    "w": 2160,
+    "h": 1350,
+    "file": "img/look-light-2160.webp",
+    "bytes": 166562
+   }
+  ],
+  "src": "m15/scene-light.png",
+  "crop": null,
+  "scale": 1.5
+ },
+ "look-liquid": {
+  "w": 2160,
+  "h": 1350,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/look-liquid-720.webp",
+    "bytes": 34440
+   },
+   {
+    "w": 1080,
+    "h": 675,
+    "file": "img/look-liquid-1080.webp",
+    "bytes": 60782
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-liquid-1440.webp",
+    "bytes": 89526
+   },
+   {
+    "w": 2160,
+    "h": 1350,
+    "file": "img/look-liquid-2160.webp",
+    "bytes": 150610
+   }
+  ],
+  "src": "m15/scene-liquid.png",
+  "crop": null,
+  "scale": 1.5
+ },
+ "look-sharp": {
+  "w": 2160,
+  "h": 1350,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/look-sharp-720.webp",
+    "bytes": 34182
+   },
+   {
+    "w": 1080,
+    "h": 675,
+    "file": "img/look-sharp-1080.webp",
+    "bytes": 61652
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-sharp-1440.webp",
+    "bytes": 89634
+   },
+   {
+    "w": 2160,
+    "h": 1350,
+    "file": "img/look-sharp-2160.webp",
+    "bytes": 142228
+   }
+  ],
+  "src": "m15/scene-sharp.png",
+  "crop": null,
+  "scale": 1.5
+ },
+ "look-brass": {
+  "w": 2160,
+  "h": 1350,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/look-brass-720.webp",
+    "bytes": 35876
+   },
+   {
+    "w": 1080,
+    "h": 675,
+    "file": "img/look-brass-1080.webp",
+    "bytes": 66002
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/look-brass-1440.webp",
+    "bytes": 100576
+   },
+   {
+    "w": 2160,
+    "h": 1350,
+    "file": "img/look-brass-2160.webp",
+    "bytes": 192732
+   }
+  ],
+  "src": "m15/scene-brass.png",
+  "crop": null,
+  "scale": 1.5
+ },
+ "pill": {
+  "w": 760,
+  "h": 264,
+  "css": null,
+  "files": [
+   {
+    "w": 380,
+    "h": 132,
+    "file": "img/pill-380.webp",
+    "bytes": 7590
+   },
+   {
+    "w": 760,
+    "h": 264,
+    "file": "img/pill-760.webp",
+    "bytes": 14414
+   }
+  ],
+  "src": "compact/pill-dark-firing.png",
+  "crop": null,
+  "scale": 2
+ },
+ "pill-idle": {
+  "w": 760,
+  "h": 264,
+  "css": null,
+  "files": [
+   {
+    "w": 380,
+    "h": 132,
+    "file": "img/pill-idle-380.webp",
+    "bytes": 5962
+   },
+   {
+    "w": 760,
+    "h": 264,
+    "file": "img/pill-idle-760.webp",
+    "bytes": 10978
+   }
+  ],
+  "src": "compact/pill-dark-idle.png",
+  "crop": null,
+  "scale": 2
+ },
+ "orb": {
+  "w": 176,
+  "h": 176,
+  "css": null,
+  "files": [
+   {
+    "w": 88,
+    "h": 88,
+    "file": "img/orb-88.webp",
+    "bytes": 9588
+   },
+   {
+    "w": 176,
+    "h": 176,
+    "file": "img/orb-176.webp",
+    "bytes": 24688
+   }
+  ],
+  "src": "compact/orb-dark-firing.png",
+  "crop": null,
+  "scale": 2
+ },
+ "orb-idle": {
+  "w": 176,
+  "h": 176,
+  "css": null,
+  "files": [
+   {
+    "w": 88,
+    "h": 88,
+    "file": "img/orb-idle-88.webp",
+    "bytes": 4706
+   },
+   {
+    "w": 176,
+    "h": 176,
+    "file": "img/orb-idle-176.webp",
+    "bytes": 11048
+   }
+  ],
+  "src": "compact/orb-dark-idle.png",
+  "crop": null,
+  "scale": 2
+ },
+ "launch-poster": {
+  "w": 1440,
+  "h": 900,
+  "css": null,
+  "files": [
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/launch-poster-720.webp",
+    "bytes": 32062
+   },
+   {
+    "w": 1440,
+    "h": 900,
+    "file": "img/launch-poster-1440.webp",
+    "bytes": 85306
+   }
+  ],
+  "src": "launch/dark/f051.png",
+  "crop": null,
+  "scale": 1
+ },
+ "launch-a": {
+  "w": 1440,
+  "h": 900,
+  "css": null,
+  "files": [
+   {
+    "w": 480,
+    "h": 300,
+    "file": "img/launch-a-480.webp",
+    "bytes": 3090
+   },
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/launch-a-720.webp",
+    "bytes": 5128
+   }
+  ],
+  "src": "launch/dark/f004.png",
+  "crop": null,
+  "scale": 1
+ },
+ "launch-b": {
+  "w": 1440,
+  "h": 900,
+  "css": null,
+  "files": [
+   {
+    "w": 480,
+    "h": 300,
+    "file": "img/launch-b-480.webp",
+    "bytes": 5860
+   },
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/launch-b-720.webp",
+    "bytes": 9962
+   }
+  ],
+  "src": "launch/dark/f009.png",
+  "crop": null,
+  "scale": 1
+ },
+ "launch-c": {
+  "w": 1440,
+  "h": 900,
+  "css": null,
+  "files": [
+   {
+    "w": 480,
+    "h": 300,
+    "file": "img/launch-c-480.webp",
+    "bytes": 9762
+   },
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/launch-c-720.webp",
+    "bytes": 17594
+   }
+  ],
+  "src": "launch/dark/f014.png",
+  "crop": null,
+  "scale": 1
+ },
+ "launch-d": {
+  "w": 1440,
+  "h": 900,
+  "css": null,
+  "files": [
+   {
+    "w": 480,
+    "h": 300,
+    "file": "img/launch-d-480.webp",
+    "bytes": 18518
+   },
+   {
+    "w": 720,
+    "h": 450,
+    "file": "img/launch-d-720.webp",
+    "bytes": 33086
+   }
+  ],
+  "src": "launch/dark/f020.png",
+  "crop": null,
+  "scale": 1
+ }
+}

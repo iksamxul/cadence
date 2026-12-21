@@ -1,0 +1,324 @@
+{
+ "images": [
+  {
+   "name": "studio",
+   "src": "m15/scene-hero.png",
+   "scale": 1.5,
+   "widths": [
+    720,
+    1080,
+    1440,
+    2160
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "dial-still",
+   "src": "m15/scene-hero.png",
+   "scale": 1.5,
+   "crop": [
+    86,
+    96,
+    780,
+    780
+   ],
+   "widths": [
+    600,
+    1170
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "groove",
+   "src": "m15/scene-groove.png",
+   "scale": 1.5,
+   "crop": [
+    868,
+    416,
+    574,
+    402
+   ],
+   "widths": [
+    574,
+    861
+   ],
+   "q": 0.86
+  },
+  {
+   "name": "spatial",
+   "src": "m15/scene-spatial.png",
+   "scale": 1.5,
+   "crop": [
+    76,
+    132,
+    994,
+    754
+   ],
+   "widths": [
+    640,
+    994,
+    1491
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "flow",
+   "src": "m15/scene-flow.png",
+   "scale": 1.5,
+   "crop": [
+    76,
+    85,
+    1366,
+    261
+   ],
+   "widths": [
+    720,
+    1366,
+    2049
+   ],
+   "q": 0.86
+  },
+  {
+   "name": "tap",
+   "src": "m15/scene-flow.png",
+   "scale": 1.5,
+   "crop": [
+    76,
+    338,
+    1366,
+    562
+   ],
+   "widths": [
+    720,
+    1366,
+    2049
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "humanize",
+   "src": "m15/scene-humanize.png",
+   "scale": 1.5,
+   "crop": [
+    76,
+    80,
+    913,
+    704
+   ],
+   "widths": [
+    640,
+    913,
+    1370
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "run",
+   "src": "m15/scene-firing.png",
+   "scale": 1.5,
+   "crop": [
+    868,
+    85,
+    574,
+    340
+   ],
+   "widths": [
+    574,
+    861
+   ],
+   "q": 0.86
+  },
+  {
+   "name": "dial-run",
+   "src": "m15/scene-firing.png",
+   "scale": 1.5,
+   "crop": [
+    76,
+    86,
+    800,
+    800
+   ],
+   "widths": [
+    480,
+    800,
+    1200
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "shelf",
+   "src": "m15/scene-looks.png",
+   "scale": 1.5,
+   "crop": [
+    76,
+    78,
+    1366,
+    355
+   ],
+   "widths": [
+    720,
+    1366,
+    2049
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "look-light",
+   "src": "m15/scene-light.png",
+   "scale": 1.5,
+   "widths": [
+    720,
+    1080,
+    1440,
+    2160
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "look-liquid",
+   "src": "m15/scene-liquid.png",
+   "scale": 1.5,
+   "widths": [
+    720,
+    1080,
+    1440,
+    2160
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "look-sharp",
+   "src": "m15/scene-sharp.png",
+   "scale": 1.5,
+   "widths": [
+    720,
+    1080,
+    1440,
+    2160
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "look-brass",
+   "src": "m15/scene-brass.png",
+   "scale": 1.5,
+   "widths": [
+    720,
+    1080,
+    1440,
+    2160
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "pill",
+   "src": "compact/pill-dark-firing.png",
+   "scale": 2,
+   "widths": [
+    380,
+    760
+   ],
+   "q": 0.9
+  },
+  {
+   "name": "pill-idle",
+   "src": "compact/pill-dark-idle.png",
+   "scale": 2,
+   "widths": [
+    380,
+    760
+   ],
+   "q": 0.9
+  },
+  {
+   "name": "orb",
+   "src": "compact/orb-dark-firing.png",
+   "scale": 2,
+   "widths": [
+    88,
+    176
+   ],
+   "q": 0.9
+  },
+  {
+   "name": "orb-idle",
+   "src": "compact/orb-dark-idle.png",
+   "scale": 2,
+   "widths": [
+    88,
+    176
+   ],
+   "q": 0.9
+  },
+  {
+   "name": "launch-poster",
+   "src": "launch/dark/f051.png",
+   "scale": 1,
+   "widths": [
+    720,
+    1440
+   ],
+   "q": 0.84
+  },
+  {
+   "name": "launch-a",
+   "src": "launch/dark/f004.png",
+   "scale": 1,
+   "widths": [
+    480,
+    720
+   ],
+   "q": 0.82
+  },
+  {
+   "name": "launch-b",
+   "src": "launch/dark/f009.png",
+   "scale": 1,
+   "widths": [
+    480,
+    720
+   ],
+   "q": 0.82
+  },
+  {
+   "name": "launch-c",
+   "src": "launch/dark/f014.png",
+   "scale": 1,
+   "widths": [
+    480,
+    720
+   ],
+   "q": 0.82
+  },
+  {
+   "name": "launch-d",
+   "src": "launch/dark/f020.png",
+   "scale": 1,
+   "widths": [
+    480,
+    720
+   ],
+   "q": 0.82
+  }
+ ],
+ "videos": [
+  {
+   "name": "launch",
+   "frames": "launch/dark",
+   "fps": 30,
+   "width": 1440,
+   "hold": 6,
+   "bitrate": 2200000,
+   "mime": "video/mp4;codecs=avc1.640028"
+  }
+ ],
+ "og": {
+  "src": "m15/scene-hero.png",
+  "width": 1200,
+  "height": 630,
+  "shotX": 500,
+  "shotY": 64,
+  "shotW": 900,
+  "line": "Clicks at the rate you set, where you set them. For Windows."
+ }
+}

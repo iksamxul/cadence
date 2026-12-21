@@ -1,0 +1,11 @@
+{
+  "name": "cadence-site",
+  "private": true,
+  "description": "The showcase page for Cadence, served by GitHub Pages from docs/",
+  "author": "iksamxul",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs"
+  }
+}

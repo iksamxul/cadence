@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence · An auto-clicker for Windows</title>
+<meta name="description" content="Cadence is an auto-clicker for Windows. Set an exact rate on a chronometer dial, place clicks in space, chain them into flows, give the timing a human hand, and stop everything with one key.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://iksamxul.github.io/cadence/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cadence">
+<meta property="og:title" content="Cadence · An auto-clicker for Windows">
+<meta property="og:description" content="Clicks at the rate you set, where you set them, with a panic stop always in reach.">
+<meta property="og:url" content="https://iksamxul.github.io/cadence/">
+<meta property="og:image" content="https://iksamxul.github.io/cadence/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Cadence Studio with its rate dial set to 10 clicks a second">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/Geist-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/BigShouldersDisplay-Latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="img/studio-720.webp 720w, img/studio-1080.webp 1080w, img/studio-1440.webp 1440w, img/studio-2160.webp 2160w" imagesizes="(min-width: 1560px) 1440px, (min-width: 800px) calc(100vw - 96px), calc(100vw - 32px)" fetchpriority="high">
+<script>
+/* Before the first paint: the theme, and whether the page may move. Nothing is stored. */
+(function () {
+  var d = document.documentElement, m = window.matchMedia;
+  d.dataset.theme = m && m('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  if (m && m('(prefers-reduced-motion: reduce)').matches) d.classList.add('calm-motion');
+  else d.classList.add('motion');
+  /* If the script never arrives, nothing stays hidden. */
+  setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('motion'); }, 2500);
+})();
+</script>
+<link rel="stylesheet" href="site-fe4150d8d9.css">
+<script type="module" src="js/main-5NLK6UPE.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar" role="banner">
+  <div class="bar-in">
+    <a class="brand" href="#top" aria-label="Cadence, back to the top">
+      <svg class="emblem" viewBox="2.5 2.5 19 19" width="22" height="22" aria-hidden="true"><path d="M3.5 3.5h10.5l6.5 6.5H10Z" fill="#179fd4"/><path d="M3.5 3.5L10 10v10.5L3.5 14Z" fill="#6d48d1"/><path class="emblem-gem" d="M16.2 13l3.2 3.2-3.2 3.2-3.2-3.2Z"/></svg>
+      <span>Cadence</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#dial">Dial</a>
+      <a href="#features">Features</a>
+      <a href="#safety">Safety</a>
+      <a href="#looks">Looks</a>
+    </nav>
+    <div class="bar-end">
+      <button class="icon-btn theme" type="button" aria-label="Switch to light theme" data-press>
+        <svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 5.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M12.6 3.4l-.9.9M4.3 11.7l-.9.9"/></svg>
+        <svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 9.6A5.6 5.6 0 1 1 6.4 2.8a4.6 4.6 0 0 0 6.8 6.8Z"/></svg>
+      </button>
+      <a class="btn btn-sm" href="#download" data-press>Get Cadence</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-copy">
+      <h1 id="hero-title" data-enter="0">Your clicks, at the rate you&nbsp;set.</h1>
+      <p class="lede" data-enter="1">Cadence is an auto-clicker for Windows. It clicks, holds and moves the pointer for you, at an exact rate or along a path you lay out, with a panic stop always in reach.</p>
+      <div class="cta" data-enter="2">
+        <a class="btn btn-primary" href="#download" data-press>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5V10M5 7.3l3 2.9 3-2.9"/><path d="M2.8 9.5v2.7a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.5"/></svg>
+          Get Cadence for Windows
+        </a>
+        <a class="btn" href="#dial" data-press>Turn the dial</a>
+      </div>
+      <p class="fine" data-enter="3">No account, no sign-in, no connection needed.</p>
+    </div>
+
+    <figure class="wrap-wide hero-shot" data-enter="4">
+      <div class="frame">
+        <img src="img/studio-1080.webp" srcset="img/studio-720.webp 720w, img/studio-1080.webp 1080w, img/studio-1440.webp 1440w, img/studio-2160.webp 2160w" sizes="(min-width: 1560px) 1440px, (min-width: 800px) calc(100vw - 96px), calc(100vw - 32px)" width="2160" height="1350" alt="The Cadence Studio on its Stage tab: the rate dial set to 10 clicks a second, the Arm button, the click and limit settings and a 16-step groove" fetchpriority="high" decoding="async" data-img="studio">
+        <span class="glint" aria-hidden="true"></span>
+      </div>
+      <figcaption class="specs">
+        <div class="spec">
+          <span class="lead-line" aria-hidden="true"></span>
+          <span class="spec-fig"><span data-count="0.01">0.01</span> to <span data-count="10000">10,000</span></span>
+          <span class="spec-txt">clicks a second, set on the dial</span>
+        </div>
+        <div class="spec">
+          <span class="lead-line" aria-hidden="true"></span>
+          <span class="spec-fig"><span data-count="16">16</span> steps</span>
+          <span class="spec-txt">in a groove at 40 to 300 BPM, with swing</span>
+        </div>
+        <div class="spec">
+          <span class="lead-line" aria-hidden="true"></span>
+          <span class="spec-fig spec-keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Backspace</kbd></span>
+          <span class="spec-txt">stops everything, from any app</span>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="band dial-band" id="dial" aria-labelledby="dial-title">
+    <div class="wrap dial-grid">
+      <div class="dial-stage" data-reveal>
+        <div class="dial-host" id="live-dial" data-state="loading">
+          <noscript><img src="img/dial-still-1170.webp" srcset="img/dial-still-600.webp 600w, img/dial-still-1170.webp 1170w" sizes="(min-width: 1100px) 600px, calc(100vw - 32px)" width="1170" height="1170" alt="The rate dial set to 10 clicks a second" loading="lazy" decoding="async" data-img="dial-still" class="dial-still"></noscript>
+        </div>
+      </div>
+      <div class="dial-copy">
+        <h2 id="dial-title" data-reveal>The dial from the app, running in this page</h2>
+        <p data-reveal>This is Cadence's own rate dial, built from the same code. Drag around the scale to set a rate. Scroll over a digit to step it, or click the figure and type a rate, an interval or a tempo: <span class="nowrap">18.5 cps</span>, <span class="nowrap">54 ms</span>, <span class="nowrap">128 bpm</span>. Double-click to go back to 10.</p>
+        <div class="readout" data-reveal aria-live="polite" aria-atomic="true">
+          <div class="ro-row">
+            <span class="ro-label">Rate</span>
+            <span class="ro-fig"><span id="ro-cps">10.0</span> <span class="ro-unit">a second</span></span>
+          </div>
+          <div class="ro-row">
+            <span class="ro-label">One click every</span>
+            <span class="ro-fig" id="ro-iv">100 ms</span>
+          </div>
+          <div class="ro-row">
+            <span class="ro-label">In a minute</span>
+            <span class="ro-fig" id="ro-cpm">600</span>
+          </div>
+          <div class="ro-row">
+            <span class="ro-label">Zone</span>
+            <span class="ro-fig ro-zone" id="ro-zone">Human and gaming</span>
+          </div>
+        </div>
+        <div class="ruler" data-reveal aria-hidden="true">
+          <div class="ruler-scale"></div>
+          <span class="ruler-mark"></span>
+        </div>
+        <ul class="keys" data-reveal>
+          <li><kbd>Arrow keys</kbd> step the rate, with <kbd>Shift</kbd> for a finer step</li>
+          <li><kbd>Page Up</kbd><kbd>Page Down</kbd> jump to the next 1, 2 or 5</li>
+          <li><kbd>Home</kbd><kbd>End</kbd> go to 0.01 or 10,000</li>
+          <li><kbd>Enter</kbd> type a rate</li>
+        </ul>
+        <p class="fine" data-reveal>Nothing is clicked on this page; the dial only sets a number. <span class="wheel-note">Click the dial once and your mouse wheel turns it.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title" class="section-title" data-reveal>What Cadence does</h2>
+    </div>
+
+    <article class="wrap feature" aria-labelledby="f-rate">
+      <div class="feature-copy">
+        <h3 id="f-rate" data-reveal>Clicks at a set rate, or to a beat</h3>
+        <p data-reveal>Set any rate from one click every 100 seconds to 10,000 a second, choose the button, single or double clicks, and where they land. Stop after a number of clicks or a length of time.</p>
+        <p data-reveal>Or play a rhythm: a 16-step groove at 40 to 300 BPM with swing, where each step rests, clicks left, right or middle, double-clicks, holds or scrolls.</p>
+      </div>
+      <figure class="feature-shot" data-reveal>
+        <div class="frame"><img src="img/groove-858.webp" srcset="img/groove-574.webp 574w, img/groove-858.webp 858w" sizes="(min-width: 1100px) 574px, (min-width: 800px) 46vw, calc(100vw - 32px)" width="858" height="603" alt="The 16-step groove at 128 BPM with 18 percent swing: nine clicks and one scroll in a bar" loading="lazy" decoding="async" data-img="groove"></div>
+      </figure>
+    </article>
+
+    <article class="wrap feature flip" aria-labelledby="f-space">
+      <div class="feature-copy">
+        <h3 id="f-space" data-reveal>Places clicks in space</h3>
+        <p data-reveal>Follow the cursor, pin one point, or lay out a path of pins on a map of your screens. Each pin can scatter its clicks over a circle, an ellipse, a box or a shape you draw, and the pointer glides between pins along curves you bend.</p>
+        <p data-reveal>Pins can follow a window as it moves or resizes, a run can wait for one program to be in front, and a pixel watchdog holds the clicks until a spot on screen shows the colour you picked.</p>
+      </div>
+      <figure class="feature-shot" data-reveal>
+        <div class="frame"><img src="img/spatial-1491.webp" srcset="img/spatial-640.webp 640w, img/spatial-994.webp 994w, img/spatial-1491.webp 1491w" sizes="(min-width: 1100px) 640px, (min-width: 800px) 50vw, calc(100vw - 32px)" width="1491" height="1131" alt="The Spatial tab: five pins on a map of a 2560 by 1600 screen, joined by curved paths, with the list of pins beside it" loading="lazy" decoding="async" data-img="spatial"></div>
+      </figure>
+    </article>
+
+    <article class="wrap feature wide" aria-labelledby="f-flow">
+      <div class="feature-copy">
+        <h3 id="f-flow" data-reveal>Chains them into flows</h3>
+        <p data-reveal>Snap steps into a track: click, burst, hold, move, drag, wheel, key, wait, loop and gate. A loop repeats a group of steps; a gate waits until a pixel turns the colour you chose. Run the flow a set number of times, or until you stop it.</p>
+      </div>
+      <figure class="feature-shot" data-reveal>
+        <div class="frame"><img src="img/flow-1366.webp" srcset="img/flow-720.webp 720w, img/flow-1366.webp 1366w, img/flow-2046.webp 2046w" sizes="(min-width: 1360px) 1200px, calc(100vw - 32px)" width="2046" height="392" alt="The action track: a click, a random wait, a burst of 20, a loop of three, and a pixel gate, on a timeline of 7.8 seconds" loading="lazy" decoding="async" data-img="flow"></div>
+      </figure>
+    </article>
+
+    <article class="wrap feature wide" aria-labelledby="f-rec">
+      <div class="feature-copy">
+        <h3 id="f-rec" data-reveal>Records and replays</h3>
+        <p data-reveal>Tap Studio records your own clicks and cursor arcs. Stretch the take from 0.25&times; to 20&times;, simplify its curves, snap the presses to a grid or add a hand's wander, then play it back or turn it into steps. The recording itself is never changed.</p>
+      </div>
+      <figure class="feature-shot" data-reveal>
+        <div class="frame"><img src="img/tap-1366.webp" srcset="img/tap-720.webp 720w, img/tap-1366.webp 1366w, img/tap-2046.webp 2046w" sizes="(min-width: 1360px) 1200px, calc(100vw - 32px)" width="2046" height="843" alt="Tap Studio with a take of 3.6 seconds: seven presses joined by the cursor's path, and the time-stretch, simplify, quantize and jitter controls" loading="lazy" decoding="async" data-img="tap"></div>
+      </figure>
+    </article>
+
+    <article class="wrap feature" aria-labelledby="f-human">
+      <div class="feature-copy">
+        <h3 id="f-human" data-reveal>Gives the timing a human hand</h3>
+        <p data-reveal>Choose how the gaps between clicks vary: exactly the same, a uniform band, a bell, a reaction-time tail, a slow pink-noise drift, or a curve you paint. Shape how long each press is held, fire in bursts with rests, add a slow tremor around the target and gentle fatigue over a long run.</p>
+        <p data-reveal>What you see is what the engine fires, and a seed replays the same run exactly.</p>
+      </div>
+      <figure class="feature-shot" data-reveal>
+        <div class="frame"><img src="img/humanize-1370.webp" srcset="img/humanize-640.webp 640w, img/humanize-913.webp 913w, img/humanize-1370.webp 1370w" sizes="(min-width: 1100px) 640px, (min-width: 800px) 50vw, calc(100vw - 32px)" width="1370" height="1056" alt="The click interval chart: a log-normal spread around a 100 millisecond base, with an example run drawn underneath" loading="lazy" decoding="async" data-img="humanize"></div>
+      </figure>
+    </article>
+  </section>
+
+  <section class="band safety-band" id="safety" aria-labelledby="safety-title">
+    <div class="wrap">
+      <h2 id="safety-title" class="section-title" data-reveal>A stop is always in reach</h2>
+      <p class="section-lede" data-reveal>Cadence sends real input to your PC, so stopping it is never more than one move away.</p>
+      <div class="safety-grid">
+        <div class="card" data-reveal>
+          <h3>Panic stop</h3>
+          <p class="keyrow"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Backspace</kbd></p>
+          <p>Stops the run and disarms, whichever app is in front. No other shortcut is allowed to contain it.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Start and stop</h3>
+          <p class="keyrow"><kbd>F8</kbd></p>
+          <p>Press it anywhere to start or stop. You can choose another key in Settings.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Corner stop</h3>
+          <p class="corner" aria-hidden="true"><span></span></p>
+          <p>Push the pointer into the top-left corner of your desktop and hold it there for a moment: the run ends.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Limits and a cap</h3>
+          <p>Stop after a number of clicks or seconds. A safety cap in Settings ends every run, whatever a profile says, and the engine never sends more than 10,000 presses in any one second.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Pauses when you leave</h3>
+          <p>Lock a run to one program and it pauses the moment you Alt-Tab away, then resumes or waits for you when you come back.</p>
+        </div>
+        <div class="card" data-reveal>
+          <h3>Stays on your PC</h3>
+          <p>No account and no sign-in. Cadence needs no connection; your profiles and settings stay in a folder on your PC, and export as plain JSON when you want them.</p>
+        </div>
+      </div>
+      <div class="rules" data-reveal>
+        <figure class="rules-shot">
+          <div class="frame"><img src="img/run-858.webp" srcset="img/run-574.webp 574w, img/run-858.webp 858w" sizes="(min-width: 1100px) 574px, (min-width: 800px) 50vw, calc(100vw - 32px)" width="858" height="510" alt="A run in progress: Clicking, press F8 to stop, 17 clicks in one second, with Stop and Disarm, and the panic keys shown beneath" loading="lazy" decoding="async" data-img="run"></div>
+        </figure>
+        <div class="rules-copy">
+          <h3>It works with your rules, not around them</h3>
+          <p>Cadence has no feature for getting past anti-cheat or bot detection, by design. Human timing is there so long runs feel natural, not to hide anything. Where a game or a site forbids automation, leave Cadence off.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="looks" aria-labelledby="looks-title">
+    <div class="wrap">
+      <h2 id="looks-title" class="section-title" data-reveal>Eight looks, one shelf</h2>
+      <p class="section-lede" data-reveal>A look sets the glass, the accent colours, the ground, the click ripple and the dial's finish. Dark and light stay on the sun and moon button, and <kbd>G</kbd> opens the shelf from anywhere.</p>
+      <div class="looks" data-reveal>
+        <div class="seg" role="radiogroup" aria-label="Look shown">
+          <span class="seg-plate" aria-hidden="true"></span>
+          <button type="button" role="radio" aria-checked="true" data-look="studio" data-note="Frosted glass, dark">Mercury Frost</button>
+          <button type="button" role="radio" aria-checked="false" data-look="look-light" data-note="Frosted glass, light">Mercury light</button>
+          <button type="button" role="radio" aria-checked="false" data-look="look-liquid" data-note="Liquid glass, dark">Liquid Crystal</button>
+          <button type="button" role="radio" aria-checked="false" data-look="look-sharp" data-note="Sharp edge, dark">Tactical Chamfer</button>
+          <button type="button" role="radio" aria-checked="false" data-look="look-brass" data-note="Frosted glass, dark">Chronograph Brass</button>
+        </div>
+        <figure class="look-stage">
+          <div class="frame look-frame">
+            <img src="img/studio-1080.webp" srcset="img/studio-720.webp 720w, img/studio-1080.webp 1080w, img/studio-1440.webp 1440w, img/studio-2160.webp 2160w" sizes="(min-width: 1360px) 1200px, calc(100vw - 32px)" width="2160" height="1350" alt="The Stage tab in Mercury Frost, dark, with frosted glass" loading="lazy" decoding="async" data-img="studio" class="look-img is-on">
+          </div>
+          <figcaption class="look-note" aria-live="polite">Mercury Frost · <span id="look-note">Frosted glass, dark</span></figcaption>
+        </figure>
+        <template id="look-sources">
+          <img src="img/look-light-1080.webp" srcset="img/look-light-720.webp 720w, img/look-light-1080.webp 1080w, img/look-light-1440.webp 1440w, img/look-light-2160.webp 2160w" sizes="(min-width: 1360px) 1200px, calc(100vw - 32px)" width="2160" height="1350" alt="The Stage tab in Mercury Frost, light, with frosted glass" loading="lazy" decoding="async" data-img="look-light" class="look-img">
+          <img src="img/look-liquid-1080.webp" srcset="img/look-liquid-720.webp 720w, img/look-liquid-1080.webp 1080w, img/look-liquid-1440.webp 1440w, img/look-liquid-2160.webp 2160w" sizes="(min-width: 1360px) 1200px, calc(100vw - 32px)" width="2160" height="1350" alt="The Stage tab in Liquid Crystal, with liquid glass over a violet ground" loading="lazy" decoding="async" data-img="look-liquid" class="look-img">
+          <img src="img/look-sharp-1080.webp" srcset="img/look-sharp-720.webp 720w, img/look-sharp-1080.webp 1080w, img/look-sharp-1440.webp 1440w, img/look-sharp-2160.webp 2160w" sizes="(min-width: 1360px) 1200px, calc(100vw - 32px)" width="2160" height="1350" alt="The Stage tab in Tactical Chamfer, with sharp chamfered edges and amber accents" loading="lazy" decoding="async" data-img="look-sharp" class="look-img">
+          <img src="img/look-brass-1080.webp" srcset="img/look-brass-720.webp 720w, img/look-brass-1080.webp 1080w, img/look-brass-1440.webp 1440w, img/look-brass-2160.webp 2160w" sizes="(min-width: 1360px) 1200px, calc(100vw - 32px)" width="2160" height="1350" alt="The Stage tab in Chronograph Brass, with a gold dial on matte carbon" loading="lazy" decoding="async" data-img="look-brass" class="look-img">
+        </template>
+      </div>
+      <figure class="shelf" data-reveal>
+        <div class="frame"><img src="img/shelf-1366.webp" srcset="img/shelf-720.webp 720w, img/shelf-1366.webp 1366w, img/shelf-2046.webp 2046w" sizes="(min-width: 1360px) 1200px, calc(100vw - 32px)" width="2046" height="533" alt="The Looks shelf: Mercury Frost, Obsidian Phosphor, Liquid Crystal, Tactical Chamfer, Aurora Velvet, Ceramic Daylight, Chronograph Brass and a custom look" loading="lazy" decoding="async" data-img="shelf"></div>
+        <figcaption>All eight on the shelf, each with a live preview, plus a studio for your own accent pair.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="compact" aria-labelledby="compact-title">
+    <div class="wrap">
+      <h2 id="compact-title" class="section-title" data-reveal>Smaller when you need the screen</h2>
+      <div class="compact">
+        <div class="compact-card" data-reveal>
+          <div class="compact-view">
+            <img src="img/pill-760.webp" srcset="img/pill-380.webp 380w, img/pill-760.webp 760w" sizes="380px" width="760" height="264" alt="The HUD pill while clicking: 10.0 clicks a second against a target of 10.0, a line of target and delivered rate, and a Stop button" loading="lazy" decoding="async" data-img="pill" class="pill-img">
+          </div>
+          <h3>The HUD pill</h3>
+          <p>A 380 by 132 card that stays on top of a game or an editor: the live rate, a line of what was asked against what was sent, your profile, and Arm or Stop.</p>
+        </div>
+        <div class="compact-card" data-reveal>
+          <div class="compact-view orbs">
+            <figure><img src="img/orb-idle-176.webp" srcset="img/orb-idle-88.webp 88w, img/orb-idle-176.webp 176w" sizes="88px" width="176" height="176" alt="The orb at rest" loading="lazy" decoding="async" data-img="orb-idle" class="orb-img"><figcaption>At rest</figcaption></figure>
+            <figure><img src="img/orb-176.webp" srcset="img/orb-88.webp 88w, img/orb-176.webp 176w" sizes="88px" width="176" height="176" alt="The orb while clicking, with a ring of ticks" loading="lazy" decoding="async" data-img="orb" class="orb-img"><figcaption>Clicking</figcaption></figure>
+          </div>
+          <h3>The orb</h3>
+          <p>Park the Studio in an 88-pixel orb in a corner of the screen. Click it to open the Studio, hold it to arm or fire, drag it to another corner, right-click for more.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="launch" aria-labelledby="launch-title">
+    <div class="wrap launch">
+      <div class="launch-copy">
+        <h2 id="launch-title" class="section-title" data-reveal>How it opens</h2>
+        <p data-reveal>Each time it starts, the Studio assembles around the dial in about 1.6 seconds: a ring opens to the bezel, the dial's rings lock in register, the panels rise, and one pass of light crosses the glass. Any key or click ends it at once, and Calm Motion turns it into a short fade.</p>
+        <button class="btn" type="button" id="launch-play" data-press>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path class="fill" d="M5.2 3.3a.6.6 0 0 1 .9-.5l7 4.7a.6.6 0 0 1 0 1l-7 4.7a.6.6 0 0 1-.9-.5Z"/></svg>
+          <span>Play it again</span>
+        </button>
+      </div>
+      <figure class="launch-shot" data-reveal>
+        <div class="frame">
+          <img src="img/launch-poster-1440.webp" srcset="img/launch-poster-720.webp 720w, img/launch-poster-1440.webp 1440w" sizes="(min-width: 1000px) 66vw, calc(100vw - 32px)" width="1440" height="900" alt="The Studio once its launch sequence has finished" loading="lazy" decoding="async" data-img="launch-poster" class="launch-poster"><video class="launch-video" data-src="img/launch-1440.mp4" width="1440" height="900" muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="The Studio's launch sequence, recorded from the app"></video>
+        </div>
+        <ol class="strip" aria-label="Four moments of the launch">
+          <li><img src="img/launch-a-720.webp" srcset="img/launch-a-480.webp 480w, img/launch-a-720.webp 720w" sizes="(min-width: 1100px) 280px, 23vw" width="720" height="450" alt="A ring opening out of the dark" loading="lazy" decoding="async" data-img="launch-a"></li>
+          <li><img src="img/launch-b-720.webp" srcset="img/launch-b-480.webp 480w, img/launch-b-720.webp 720w" sizes="(min-width: 1100px) 280px, 23vw" width="720" height="450" alt="The dial's rings turning into register" loading="lazy" decoding="async" data-img="launch-b"></li>
+          <li><img src="img/launch-c-720.webp" srcset="img/launch-c-480.webp 480w, img/launch-c-720.webp 720w" sizes="(min-width: 1100px) 280px, 23vw" width="720" height="450" alt="The rail and the bar arriving" loading="lazy" decoding="async" data-img="launch-c"></li>
+          <li><img src="img/launch-d-720.webp" srcset="img/launch-d-480.webp 480w, img/launch-d-720.webp 720w" sizes="(min-width: 1100px) 280px, 23vw" width="720" height="450" alt="The panels rising beside the dial" loading="lazy" decoding="async" data-img="launch-d"></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band download-band" id="download" aria-labelledby="download-title">
+    <div class="wrap download">
+      <h2 id="download-title" class="section-title" data-reveal>Get Cadence</h2>
+      <p class="section-lede" data-reveal>Cadence is for Windows, 64-bit. A release is coming; when it is published, it will be on the releases page.</p>
+      <div class="cta" data-reveal>
+        <a class="btn btn-primary" href="https://github.com/iksamxul/cadence/releases/latest" data-press>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5V10M5 7.3l3 2.9 3-2.9"/><path d="M2.8 9.5v2.7a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1V9.5"/></svg>
+          Releases on GitHub
+        </a>
+        <a class="btn" href="https://github.com/iksamxul/cadence" data-press>The repository</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" role="contentinfo">
+  <div class="wrap foot-in">
+    <p class="foot-brand"><svg class="emblem" viewBox="2.5 2.5 19 19" width="18" height="18" aria-hidden="true"><path d="M3.5 3.5h10.5l6.5 6.5H10Z" fill="#179fd4"/><path d="M3.5 3.5L10 10v10.5L3.5 14Z" fill="#6d48d1"/><path class="emblem-gem" d="M16.2 13l3.2 3.2-3.2 3.2-3.2-3.2Z"/></svg> Cadence, made by <a href="https://github.com/iksamxul">iksamxul</a></p>
+    <p>Every picture on this page is a capture of the app itself. This page sets no cookies and loads nothing from other sites.</p>
+    <p>Set in Geist, Geist Mono and Big Shoulders Display, under the <a href="fonts/OFL-Geist.txt">SIL Open Font License</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

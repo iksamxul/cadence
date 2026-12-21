@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iksamxul.github.io/cadence/sitemap.xml
